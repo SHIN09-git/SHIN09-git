@@ -1,14 +1,12 @@
 # JIN HANZHE · SHIN09-git
 
-独立研究者（Independent Researcher, Chongqing, China）。长期关注**计算材料学与微观结构—性质极限、实验材料信息学基准可复现审计、晶体势能面与滑移力学、以及解析数论与统计物理中的严格界与形式化验证**。
-
-核心研究追求同一个问题：**给定有限观测、统计描述符或历史实验数据，我们究竟能把材料与物理性质锁定到多准？常用的经验阈值与外推在何处失效，又该如何用严格反例、稀疏探测证书或 Lean 4 形式化证明界定真实边界？**
+独立研究者（Independent Researcher, Chongqing, China）。研究方向自由开放，不框定于某一固定学科——目前已公开的仓库涵盖材料科学、数学、物理、AI 系统以及写作与游戏工具，未来也会随兴趣与具体问题持续拓展到其他领域。
 
 <!-- AUTO-STATS:START -->
-> 当前自动收录：材料学核心仓 **6** 个 · 数学与理论物理仓 **9** 个 · 软件与 AI 工具仓 **7** 个 · [延伸研究分支 **100** 条](https://github.com/SHIN09-git/SHIN09-git/blob/main/docs/MATERIALS_BRANCH_MAP.md)
+> 当前自动收录：材料学 **6** 个 · 数学与物理 **9** 个 · 软件与 AI 工具 **7** 个 · [延伸研究分支 **100** 条](https://github.com/SHIN09-git/SHIN09-git/blob/main/docs/MATERIALS_BRANCH_MAP.md)
 <!-- AUTO-STATS:END -->
 
-> **阅读与声明**：所有科研仓库均附离线复现入口与结论适用边界，**均为公开研究稿/审计报告，尚未经过期刊同行评审**。部分推导、代码与整理使用了 AI 工具辅助（详见各仓库 `AUTHORSHIP.md` / `VALIDATION.md`），不以 AI 署名。
+> **关于复现与 AI 署名**：所有研究仓库尽量保留可离线复现的代码、数据、证明与适用边界；除特别注明外均为公开研究稿或审计报告，尚未经过期刊同行评审。**本人支持 AI 署名与人机共同创作**，鼓励如实记录参与模型与协作贡献（较早部分仓库因当时投稿或归档惯例保留了历史说明，不代表反对 AI 署名）。
 
 ---
 
@@ -88,7 +86,7 @@
 
 ## 目录维护与后续成果接入 / How This Index Stays Updated
 
-本主页由纯 Python 标准库脚本与 GitHub Actions 自动同步，任何新增公开仓库或专题合集子目录只需附带 15 行的 `STUDY.yml`，即可自动归入对应领域与机器可读总表 [`catalog.json`](https://github.com/SHIN09-git/SHIN09-git/blob/main/catalog.json)：
+本主页由纯 Python 标准库脚本与 GitHub Actions 自动同步。**不限制学科分类**：任何新增公开仓库或专题合集子目录只需附带 15 行的 `STUDY.yml`（可使用既有 `domain` 或任意新领域标签，亦可选填 `authors` 记录人机共同署名），即可自动归入主页与机器可读总表 [`catalog.json`](https://github.com/SHIN09-git/SHIN09-git/blob/main/catalog.json)：
 
 - [成果三层归档制度与 `STUDY.yml` 规范](https://github.com/SHIN09-git/SHIN09-git/blob/main/docs/STUDY_SCHEMA.md) · [`templates/STUDY.yml`](https://github.com/SHIN09-git/SHIN09-git/blob/main/templates/STUDY.yml)
 - [成果对外宣传前 5 分钟检查清单](https://github.com/SHIN09-git/SHIN09-git/blob/main/docs/PROMOTION_CHECKLIST.md)

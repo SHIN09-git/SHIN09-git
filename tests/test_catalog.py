@@ -35,12 +35,13 @@ class TestValidateStudy(unittest.TestCase):
 # comment line
 id: test-2026-demo
 title_zh: "带冒号: 和 # 井号的标题"
-domain: materials-science
-subfield: electrochemistry
+domain: biology
+subfield: systems-biology
 level: L2
 status: frozen
 date: 2026-12-24
 promoted: true
+authors: [JIN HANZHE, Antigravity]
 verification:
   - lean4
   - python-exact
@@ -48,26 +49,45 @@ summary_zh: '单引号说明 # 不应被截断'
 """
         parsed = validate_study.parse_study_yaml(raw)
         self.assertEqual(validate_study.validate_study_dict(parsed), [])
+        self.assertEqual(parsed["domain"], "biology")
+        self.assertEqual(parsed["authors"], ["JIN HANZHE", "Antigravity"])
         self.assertEqual(parsed["title_zh"], "带冒号: 和 # 井号的标题")
         self.assertEqual(parsed["summary_zh"], "单引号说明 # 不应被截断")
         self.assertEqual(parsed["verification"], ["lean4", "python-exact"])
         self.assertIs(parsed["promoted"], True)
 
+    def test_extra_domain_renders_dedicated_section(self) -> None:
+        extra_repo = {
+            "repo": "demo-bio-study",
+            "title_zh": "示例生物系统研究",
+            "domain": "biology",
+            "subfield": "systems-biology",
+            "summary_zh": "自动生成新领域分区测试。",
+            "verification": ["python-exact"],
+            "date": "2026-12-24",
+            "url": "https://github.com/SHIN09-git/demo-bio-study",
+            "latest_release": None,
+        }
+        rendered = build_catalog.render_unclassified_section([extra_repo], [])
+        self.assertIn("## 其他方向 · `biology`", rendered)
+        self.assertIn("demo-bio-study", rendered)
+
     def test_rejects_invalid_fields(self) -> None:
         bad = {
             "id": "Bad ID!",
             "title_zh": "测试",
-            "domain": "unknown",
+            "domain": "Bad Domain!",
             "subfield": "x",
             "level": "L9",
             "status": "broken",
             "date": "2026/12/24",
+            "authors": "not-a-list",
             "verification": ["magic"],
             "promoted": "yes",
             "summary_zh": "ok",
         }
         errs = validate_study.validate_study_dict(bad)
-        self.assertGreaterEqual(len(errs), 6)
+        self.assertGreaterEqual(len(errs), 7)
 
 
 class TestBranchClassification(unittest.TestCase):

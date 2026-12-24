@@ -21,31 +21,24 @@
 | `id` | 是 | 字符串（`[a-z0-9-]+`） | 全账号唯一短标识 |
 | `title_zh` | 是 | 字符串 | 中文核心标题 |
 | `title_en` | 否 | 字符串 | 英文标题 |
-| `domain` | 是 | `materials-science` / `math-physics` / `software` | 主板块分类，决定主页分区 |
-| `subfield` | 是 | 见下表 | 子学科标签 |
+| `domain` | 是 | 任意小写标签（`[a-z0-9-]+`） | 主板块分类（**不限定学科**）。内置 `materials-science`、`math-physics`、`software`；填写任意新标签（如 `biology`、`chemistry`、`economics`）时主页会自动生成对应新分区 |
+| `subfield` | 是 | 字符串 | 细分方向标签，可按研究内容自由填写 |
 | `level` | 是 | `L1` / `L2` / `L2-hub` | 对应三层漏斗层级 |
 | `status` | 是 | `frozen` / `active` / `archived` | `frozen` 表示已封版冻结 |
 | `date` | 是 | `YYYY-MM-DD` | 成果提交或首版发布日期（UTC） |
-| `verification` | 否 | 字符串列表 | 可选：`lean4`、`interval-certificate`、`python-exact`、`empirical-audit`、`simulation` |
+| `authors` | 否 | 字符串列表 | 可选，按实际贡献记录署名（**支持人类与 AI 共同署名**） |
+| `verification` | 否 | 字符串列表 | 可选：`lean4`、`interval-certificate`、`integer-certificate`、`python-exact`、`empirical-audit`、`simulation` |
 | `promoted` | 否 | 布尔值（默认 `false`） | 设为 `true` 时自动高亮进入主页精选/宣传区 |
 | `entry` | 否 | 相对路径（默认 `README.md`） | 读者主阅读入口 |
 | `summary_zh` | 是 | 字符串 | 一句话结论与边界说明 |
 | `studies_dirs` | 仅 `L2-hub` | 字符串列表（默认 `[studies]`） | 告诉自动抓取脚本扫描哪些目录下的子研究 `STUDY.yml` |
 
-### 推荐 `subfield` 枚举
+### 常见 `subfield` 参考（可自由扩展）
 
-- **材料学 (`materials-science`)**：
-  - `micro-transport`（微结构—宏观输运极限与均质化）
-  - `crystallography`（晶体相图、势能面、滑移力学与声子）
-  - `materials-informatics`（材料数据库与 ML 基准审计）
-  - `electrochemistry`（电催化、PEM 电解、电池与阻抗反演）
-  - `porous-stokes-knudsen`（多孔介质、Stokes 渗透率、TPMS 与 Knudsen 扩散）
-  - `mechanics-metamaterials`（力学超材料、断裂、压痕与粘弹性）
-  - `thermal-defects`（热输运、声子、扩散、晶界与界面反演）
-- **数学与理论物理 (`math-physics`)**：
-  - `condensed-matter`、`statistical-physics`、`number-theory`、`probability`、`relativity-gravity`、`algorithms`
-- **软件与 AI 工具 (`software`)**：
-  - `ai-runtime`、`writing-tools`、`games`、`media-apps`
+- **材料学 (`materials-science`)**：`micro-transport`、`crystallography`、`materials-informatics`、`electrochemistry`、`porous-stokes-knudsen`、`mechanics-metamaterials`、`thermal-defects`
+- **数学与理论物理 (`math-physics`)**：`condensed-matter`、`statistical-physics`、`number-theory`、`probability`、`relativity-gravity`、`algorithms`
+- **软件与 AI 工具 (`software`)**：`ai-runtime`、`writing-tools`、`games`、`media-apps`
+- **其他任意新领域**：直接使用清晰的英文小写短横线标签即可（如 `domain: biology`、`subfield: systems-biology`）
 
 ## 三、本地校验与目录重建
 

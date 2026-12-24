@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-ALLOWED_DOMAINS = {"materials-science", "math-physics", "software"}
+CORE_DOMAINS = {"materials-science", "math-physics", "software"}
 ALLOWED_LEVELS = {"L1", "L2", "L2-hub"}
 ALLOWED_STATUS = {"frozen", "active", "archived"}
 ALLOWED_VERIFICATION = {
@@ -23,6 +23,7 @@ ALLOWED_VERIFICATION = {
 REQUIRED_STUDY_FIELDS = ("id", "title_zh", "domain", "subfield", "level", "status", "date", "summary_zh")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
+DOMAIN_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 
 
 def _strip_inline_comment(text: str) -> str:
@@ -137,8 +138,8 @@ def validate_study_dict(entry: dict[str, Any], source: str = "<memory>") -> list
         errors.append(f"{source}: invalid id '{study_id}' (use lowercase a-z, 0-9, '-', '_', '.')")
 
     domain = entry.get("domain")
-    if domain not in ALLOWED_DOMAINS:
-        errors.append(f"{source}: domain '{domain}' not in {sorted(ALLOWED_DOMAINS)}")
+    if not isinstance(domain, str) or not DOMAIN_RE.match(domain):
+        errors.append(f"{source}: domain '{domain}' must be a lowercase slug matching [a-z0-9-]+")
 
     level = entry.get("level")
     if level not in ALLOWED_LEVELS:
@@ -155,6 +156,11 @@ def validate_study_dict(entry: dict[str, Any], source: str = "<memory>") -> list
     updated = entry.get("updated")
     if updated is not None and (not isinstance(updated, str) or not DATE_RE.match(updated)):
         errors.append(f"{source}: updated '{updated}' must match YYYY-MM-DD")
+
+    authors = entry.get("authors")
+    if authors is not None:
+        if not isinstance(authors, list) or not all(isinstance(x, str) and x.strip() for x in authors):
+            errors.append(f"{source}: authors must be a list of non-empty strings")
 
     verif = entry.get("verification", [])
     if not isinstance(verif, list):

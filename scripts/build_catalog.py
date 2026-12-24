@@ -487,8 +487,13 @@ def render_domain_table(repos: list[dict[str, Any]], domain: str, include_verif:
 
 def render_unclassified_section(repos: list[dict[str, Any]], l2_studies: list[dict[str, Any]]) -> str:
     parts: list[str] = []
+    builtin = {"materials-science", "math-physics", "software", "unclassified"}
+    extra_domains = sorted({r.get("domain", "") for r in repos if r.get("domain") and r.get("domain") not in builtin})
+    for dom in extra_domains:
+        parts.append(f"\n---\n\n## 其他方向 · `{dom}`\n")
+        parts.append(render_domain_table(repos, dom, include_verif=True))
     if l2_studies:
-        parts.append("### 专题合集仓子研究（自动发现）\n")
+        parts.append("\n### 专题合集仓子研究（自动发现）\n")
         parts.append("| 成果 | 所属合集仓 | 子方向 | 验证 | 日期 |")
         parts.append("| :--- | :--- | :--- | :--- | :--- |")
         for s in l2_studies:
@@ -498,10 +503,10 @@ def render_unclassified_section(repos: list[dict[str, Any]], l2_studies: list[di
             )
     unclassified = [r for r in repos if r.get("domain") == "unclassified"]
     if unclassified:
-        parts.append("\n### 新发现待归类仓库（请补充 `STUDY.yml`）\n")
+        parts.append("\n### 新发现待归类仓库（可补充 `STUDY.yml`）\n")
         for r in unclassified:
             parts.append(f"- [**{r['repo']}**]({r['url']})（{r.get('date', '')}）：{r['summary_zh']}")
-    return "\n".join(parts).strip() if parts else "<!-- no unclassified repos or external L2 studies yet -->"
+    return "\n".join(parts).strip() if parts else "<!-- no extra domains, unclassified repos, or external L2 studies yet -->"
 
 
 def render_branch_map(branches_snapshot: dict[str, Any]) -> str:
@@ -596,12 +601,16 @@ def render_stats_line(repos: list[dict[str, Any]], l2_studies: list[dict[str, An
     mat_count = sum(1 for r in repos if r.get("domain") == "materials-science")
     mp_count = sum(1 for r in repos if r.get("domain") == "math-physics")
     sw_count = sum(1 for r in repos if r.get("domain") == "software")
+    other_count = sum(
+        1 for r in repos if r.get("domain") not in {"materials-science", "math-physics", "software", "unclassified"}
+    )
     total_branches = sum(len(v) for v in branches_snapshot.get("repos", {}).values())
+    other_part = f" · 其他新方向 **{other_count}** 个" if other_count else ""
     extra = f" · 专题合集子研究 **{len(l2_studies)}** 项" if l2_studies else ""
     map_url = f"https://github.com/{owner}/{owner}/blob/main/docs/MATERIALS_BRANCH_MAP.md"
     return (
-        f"> 当前自动收录：材料学核心仓 **{mat_count}** 个 · 数学与理论物理仓 **{mp_count}** 个 · "
-        f"软件与 AI 工具仓 **{sw_count}** 个 · [延伸研究分支 **{total_branches}** 条]({map_url}){extra}"
+        f"> 当前自动收录：材料学 **{mat_count}** 个 · 数学与物理 **{mp_count}** 个 · "
+        f"软件与 AI 工具 **{sw_count}** 个{other_part} · [延伸研究分支 **{total_branches}** 条]({map_url}){extra}"
     )
 
 
@@ -630,6 +639,9 @@ def build_all(mode: str, root: Path = ROOT_DIR) -> dict[str, Any]:
             "materials_science": sum(1 for r in repos if r.get("domain") == "materials-science"),
             "math_physics": sum(1 for r in repos if r.get("domain") == "math-physics"),
             "software": sum(1 for r in repos if r.get("domain") == "software"),
+            "other_domains": sum(
+                1 for r in repos if r.get("domain") not in {"materials-science", "math-physics", "software", "unclassified"}
+            ),
             "l2_studies": len(l2_studies),
             "tracked_research_branches": sum(len(v) for v in branches_snapshot.get("repos", {}).values()),
         },
