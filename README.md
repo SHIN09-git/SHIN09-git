@@ -3,7 +3,7 @@
 独立研究者（Independent Researcher, Chongqing, China）。本页索引已公开的研究手稿、可复现审计、形式化证明与软件项目，目前涵盖材料科学、数学、物理及 AI 工具等方向。
 
 <!-- AUTO-STATS:START -->
-> 当前自动收录：材料学 **6** 个 · 数学与物理 **9** 个 · 软件与 AI 工具 **7** 个 · [延伸研究分支 **100** 条](https://github.com/SHIN09-git/SHIN09-git/blob/main/docs/MATERIALS_BRANCH_MAP.md)
+> 当前自动收录：材料学 **7** 个 · 数学与物理 **9** 个 · 软件与 AI 工具 **7** 个 · L2 专题子研究 **755** 项 · [源研究分支 **100** 条](https://github.com/SHIN09-git/SHIN09-git/blob/main/docs/MATERIALS_BRANCH_MAP.md)
 <!-- AUTO-STATS:END -->
 
 > **说明**：除特别注明外，科研仓库均为公开研究稿或审计报告（附离线复现入口与适用边界），尚未经过期刊同行评审。支持透明的人机共同署名，各项目如实记录参与模型与贡献分工。
@@ -21,6 +21,7 @@
 | 微结构—输运极限 | **[二元方格交换降能概率 5/64 锐界、淬火分相与 1/3 窗口导电率反例](https://github.com/SHIN09-git/square-lattice-seven-site-bound)**<br>[`square-lattice-seven-site-bound`](https://github.com/SHIN09-git/square-lattice-seven-site-bound) — 证明全距离两点 + 7 点统计预测二元方格交换降能概率的锐界为 5/64，含 168 条淬火分相模拟与 2D 三分之一窗口导电率反例（也是微结构输运旗舰仓的上游源研究）。 | 精确复算 · 数值模拟 | 2026-11-29（更新 2026-12-16） |
 | 凝聚态多体 | **[空间关联无序晶格中 Hubbard 束缚对的二阶解离（Zenodo 预印本）](https://github.com/SHIN09-git/hubbard-pair-correlated-disorder)**<br>[`hubbard-pair-correlated-disorder`](https://github.com/SHIN09-git/hubbard-pair-correlated-disorder) — 18 页 Zenodo 预印本（DOI 10.5281/zenodo.23552352）+ Lean 4 证明：推导二阶解离核闭式表达、高通无序关闭窗口与端点幂律。 | Lean 4 · 精确复算 | 2026-10-22（更新 2026-12-18） |
 | AI 运行时与评测 | **[Context-Diet：可恢复的自主上下文管理运行时与预登记实验](https://github.com/SHIN09-git/Context-Diet)**<br>[`Context-Diet`](https://github.com/SHIN09-git/Context-Diet) — 检验模型能否自主管理下一轮上下文的可恢复运行时，含小说工作台、软件工程与账册实验的预登记与复现数据。 | 数据审计 | 2026-12-12（更新 2026-12-17） |
+| 微结构—输运极限 | **[材料微结构表征与多物理场反演可辨识性专题库（755 项研究）](https://github.com/SHIN09-git/materials-identifiability-studies)**<br>[`materials-identifiability-studies`](https://github.com/SHIN09-git/materials-identifiability-studies) — 无损汇聚 94 条多物理场研究分支中的 755 项专题研究（多孔 Stokes/Knudsen、扩散/晶界/CT、力学超材料/断裂、电化学/电池、热/声子/热电），原样保留全部内部互链与溯源信息。 | 精确复算 · Lean 4 | 2026-12-20（更新 2026-12-24） |
 <!-- AUTO-FEATURED:END -->
 
 ---
@@ -38,9 +39,11 @@
 | [**square-lattice-seven-site-bound**](https://github.com/SHIN09-git/square-lattice-seven-site-bound)<br>二元方格交换降能概率 5/64 锐界、淬火分相与 1/3 窗口导电率反例 | 微结构—输运极限 | 证明全距离两点 + 7 点统计预测二元方格交换降能概率的锐界为 5/64，含 168 条淬火分相模拟与 2D 三分之一窗口导电率反例（也是微结构输运旗舰仓的上游源研究）。 | 精确复算 · 数值模拟 · `v1.3.0` | 2026-11-29 |
 | [**pem-load-transfer-audit**](https://github.com/SHIN09-git/pem-load-transfer-audit)<br>PEM 水电解跨负载氢渗透预测与再校准审计（GRC_LoadTransfer_01） | 电化学与能源材料 | 基于 2,376 万行长期运行数据（Pt/C、PtBlack、PtNano、Reference）揭示高载仿射映射随漂移持续低估、弱于时间基线，并延伸至 EIS-DRT 双频可辨识性认证。 | 数据审计 · 精确复算 · `v1.0.0` | 2026-10-22 |
 | [**ocx24-her-co-selectivity**](https://github.com/SHIN09-git/ocx24-her-co-selectivity)<br>CO₂RR 电催化剂 OCx24：HER 前测对 CO 选择性预测的增量审计 | 电化学与能源材料 | 在 441 电极/48 元素组合上执行防泄漏分组验证与置换对照，以可复现负结果证伪“HER 前测可稳定改善 CO 法拉第效率预测与筛选”。 | 数据审计 · 精确复算 · `v1.0.0` | 2026-10-22 |
+| [**materials-identifiability-studies**](https://github.com/SHIN09-git/materials-identifiability-studies)<br>材料微结构表征与多物理场反演可辨识性专题库（755 项研究） | 微结构—输运极限 | 无损汇聚 94 条多物理场研究分支中的 755 项专题研究（多孔 Stokes/Knudsen、扩散/晶界/CT、力学超材料/断裂、电化学/电池、热/声子/热电），原样保留全部内部互链与溯源信息。 | 精确复算 · Lean 4 | 2026-12-20 |
 <!-- AUTO-MATERIALS-TABLE:END -->
 
-- **多物理场延伸研究分支总地图**：[`docs/MATERIALS_BRANCH_MAP.md`](https://github.com/SHIN09-git/SHIN09-git/blob/main/docs/MATERIALS_BRANCH_MAP.md)（按多孔 Stokes/TPMS/Knudsen、电池电化学 MIEC/PITT/DVA/DRT、力学超材料/断裂、热输运/声子、晶界/扩散五大方向分类索引全部未合入 `research/*` 专题分支）。
+- **L2 专题合集仓（推荐入口）**：[**materials-identifiability-studies**](https://github.com/SHIN09-git/materials-identifiability-studies)（将 94 条多物理场研究分支中的 **755 项专题**无损汇总到 `main/studies/`，按五大材料方向提供目录索引与全量 `index/studies.json`）。
+- **源研究分支总地图**：[`docs/MATERIALS_BRANCH_MAP.md`](https://github.com/SHIN09-git/SHIN09-git/blob/main/docs/MATERIALS_BRANCH_MAP.md)（含全部原始分支、LJ 声子稳定性分支及 Hubbard 延伸分支的直达对照）。
 
 ---
 

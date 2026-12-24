@@ -317,29 +317,64 @@ def fetch_live_state(seed: dict[str, Any]) -> tuple[list[dict[str, Any]], list[d
         entry.setdefault("entry", "README.md")
         merged_repos.append(entry)
 
-        # If this repository is an L2-hub, discover subdirectory STUDY.yml files in one Git Trees call
+        # If this repository is an L2-hub, prefer single-file catalog_file (scales to 1000+ studies in 1-2 API calls)
         if entry.get("level") == "L2-hub":
-            studies_dirs = [d.strip("/") for d in entry.get("studies_dirs", ["studies"])]
-            tree = client.get_json(f"repos/{owner}/{name}/git/trees/{default_branch}?recursive=1")
-            if isinstance(tree, dict) and isinstance(tree.get("tree"), list):
-                for node in tree["tree"]:
-                    path = node.get("path", "")
-                    if node.get("type") != "blob":
-                        continue
-                    fname = Path(path).name
-                    if fname not in {"STUDY.yml", "STUDY.yaml", "STUDY.json"}:
-                        continue
-                    parent = str(Path(path).parent)
-                    if parent == ".":
-                        continue
-                    if not any(parent == d or parent.startswith(d + "/") for d in studies_dirs):
-                        continue
-                    sub_study = client.fetch_study_file(owner, name, path_prefix=parent, ref=default_branch)
-                    if sub_study:
-                        sub_study["repo"] = name
-                        sub_study["subpath"] = parent
-                        sub_study["url"] = f"https://github.com/{owner}/{name}/tree/{default_branch}/{parent}"
-                        l2_studies.append(sub_study)
+            catalog_file = entry.get("catalog_file")
+            if isinstance(catalog_file, str) and catalog_file.strip():
+                cf_path = catalog_file.strip("/")
+                ref_q = f"?ref={urllib.parse.quote(default_branch, safe='')}"
+                cf_payload = client.get_json(f"repos/{owner}/{name}/contents/{urllib.parse.quote(cf_path, safe='/')}{ref_q}")
+                hub_json: dict[str, Any] | None = None
+                if isinstance(cf_payload, dict):
+                    if cf_payload.get("content"):
+                        hub_json = json.loads(base64.b64decode(cf_payload["content"]).decode("utf-8"))
+                    elif cf_payload.get("sha"):
+                        blob = client.get_json(f"repos/{owner}/{name}/git/blobs/{cf_payload['sha']}")
+                        if isinstance(blob, dict) and blob.get("content"):
+                            hub_json = json.loads(base64.b64decode(blob["content"]).decode("utf-8"))
+                if isinstance(hub_json, dict):
+                    counts = hub_json.get("counts") or {}
+                    studies_list = hub_json.get("studies") or []
+                    entry["hub_study_count"] = int(counts.get("total_studies", len(studies_list)))
+                    entry["hub_subfields"] = hub_json.get("subfields") or []
+                    for s in studies_list:
+                        if s.get("promoted"):
+                            sub_path = (s.get("path") or f"studies/{s.get('slug', '')}").strip("/")
+                            l2_studies.append(
+                                {
+                                    "id": s.get("id") or f"{name}-{s.get('slug', '')}",
+                                    "title_zh": s.get("title") or s.get("slug", ""),
+                                    "subfield": s.get("subfield", ""),
+                                    "summary_zh": s.get("summary_zh") or s.get("title", ""),
+                                    "verification": s.get("artifacts", []),
+                                    "date": s.get("date", ""),
+                                    "repo": name,
+                                    "subpath": sub_path,
+                                    "url": f"https://github.com/{owner}/{name}/tree/{default_branch}/{sub_path}",
+                                }
+                            )
+            else:
+                studies_dirs = [d.strip("/") for d in entry.get("studies_dirs", ["studies"])]
+                tree = client.get_json(f"repos/{owner}/{name}/git/trees/{default_branch}?recursive=1")
+                if isinstance(tree, dict) and isinstance(tree.get("tree"), list):
+                    for node in tree["tree"]:
+                        path = node.get("path", "")
+                        if node.get("type") != "blob":
+                            continue
+                        fname = Path(path).name
+                        if fname not in {"STUDY.yml", "STUDY.yaml", "STUDY.json"}:
+                            continue
+                        parent = str(Path(path).parent)
+                        if parent == ".":
+                            continue
+                        if not any(parent == d or parent.startswith(d + "/") for d in studies_dirs):
+                            continue
+                        sub_study = client.fetch_study_file(owner, name, path_prefix=parent, ref=default_branch)
+                        if sub_study:
+                            sub_study["repo"] = name
+                            sub_study["subpath"] = parent
+                            sub_study["url"] = f"https://github.com/{owner}/{name}/tree/{default_branch}/{parent}"
+                            l2_studies.append(sub_study)
 
     # Fetch tracked research/* branches via paginated GraphQL (1 call per 100 branches)
     branch_query = """
@@ -604,13 +639,15 @@ def render_stats_line(repos: list[dict[str, Any]], l2_studies: list[dict[str, An
     other_count = sum(
         1 for r in repos if r.get("domain") not in {"materials-science", "math-physics", "software", "unclassified"}
     )
+    hub_study_total = sum(int(r.get("hub_study_count", 0)) for r in repos)
+    total_l2 = hub_study_total if hub_study_total > 0 else len(l2_studies)
     total_branches = sum(len(v) for v in branches_snapshot.get("repos", {}).values())
     other_part = f" · 其他新方向 **{other_count}** 个" if other_count else ""
-    extra = f" · 专题合集子研究 **{len(l2_studies)}** 项" if l2_studies else ""
+    extra = f" · L2 专题子研究 **{total_l2}** 项" if total_l2 else ""
     map_url = f"https://github.com/{owner}/{owner}/blob/main/docs/MATERIALS_BRANCH_MAP.md"
     return (
         f"> 当前自动收录：材料学 **{mat_count}** 个 · 数学与物理 **{mp_count}** 个 · "
-        f"软件与 AI 工具 **{sw_count}** 个{other_part} · [延伸研究分支 **{total_branches}** 条]({map_url}){extra}"
+        f"软件与 AI 工具 **{sw_count}** 个{other_part}{extra} · [源研究分支 **{total_branches}** 条]({map_url})"
     )
 
 
@@ -629,6 +666,7 @@ def build_all(mode: str, root: Path = ROOT_DIR) -> dict[str, Any]:
         repos, l2_studies, branches_snapshot = load_offline_state(seed, snapshot_path)
 
     repos.sort(key=lambda r: (r.get("priority", 500), r.get("repo", "")))
+    hub_study_total = sum(int(r.get("hub_study_count", 0)) for r in repos)
 
     catalog = {
         "schema_version": seed.get("schema_version", "1.0"),
@@ -642,7 +680,8 @@ def build_all(mode: str, root: Path = ROOT_DIR) -> dict[str, Any]:
             "other_domains": sum(
                 1 for r in repos if r.get("domain") not in {"materials-science", "math-physics", "software", "unclassified"}
             ),
-            "l2_studies": len(l2_studies),
+            "l2_hub_studies": hub_study_total,
+            "promoted_l2_studies": len(l2_studies),
             "tracked_research_branches": sum(len(v) for v in branches_snapshot.get("repos", {}).values()),
         },
         "repositories": repos,

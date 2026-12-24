@@ -3,12 +3,13 @@
   "owner": "SHIN09-git",
   "mode": "live",
   "counts": {
-    "total_original_repos": 22,
-    "materials_science": 6,
+    "total_original_repos": 23,
+    "materials_science": 7,
     "math_physics": 9,
     "software": 7,
     "other_domains": 0,
-    "l2_studies": 0,
+    "l2_hub_studies": 755,
+    "promoted_l2_studies": 0,
     "tracked_research_branches": 100
   },
   "repositories": [
@@ -692,6 +693,78 @@
       "topics": [],
       "latest_release": null,
       "stars": 0
+    },
+    {
+      "id": "mat-identifiability-studies-hub",
+      "title_zh": "材料微结构表征与多物理场反演可辨识性专题库（755 项研究）",
+      "title_en": "Materials Microstructure & Multiphysics Identifiability Studies (L2 Hub)",
+      "domain": "materials-science",
+      "subfield": "micro-transport",
+      "level": "L2-hub",
+      "status": "active",
+      "date": "2026-12-20",
+      "updated": "2026-12-24",
+      "promoted": true,
+      "verification": [
+        "python-exact",
+        "lean4"
+      ],
+      "catalog_file": "index/studies.json",
+      "studies_dirs": [
+        "studies"
+      ],
+      "entry": "README.md",
+      "summary_zh": "无损汇聚 94 条多物理场研究分支中的 755 项专题研究（多孔 Stokes/Knudsen、扩散/晶界/CT、力学超材料/断裂、电化学/电池、热/声子/热电），原样保留全部内部互链与溯源信息。",
+      "metadata_source": "STUDY.yml",
+      "repo": "materials-identifiability-studies",
+      "url": "https://github.com/SHIN09-git/materials-identifiability-studies",
+      "default_branch": "main",
+      "pushed_at": "2026-12-24",
+      "created_at": "2026-12-24",
+      "topics": [
+        "electrochemistry",
+        "inverse-problems",
+        "materials-science",
+        "microstructure",
+        "reproducible-research",
+        "transport-phenomena"
+      ],
+      "latest_release": null,
+      "stars": 0,
+      "priority": 500,
+      "hub_study_count": 755,
+      "hub_subfields": [
+        {
+          "id": "diffusion-microstructure-inverse",
+          "title_zh": "扩散、晶界、Arrhenius、微结构 CT 与深度反演",
+          "count": 307,
+          "index_path": "index/diffusion-microstructure-inverse.md"
+        },
+        {
+          "id": "mechanics-metamaterials-fracture",
+          "title_zh": "力学超材料（拉胀/五模）、断裂、压痕与粘弹性",
+          "count": 147,
+          "index_path": "index/mechanics-metamaterials-fracture.md"
+        },
+        {
+          "id": "electrochemistry-batteries",
+          "title_zh": "电池、电化学阻抗（MIEC/PITT/DVA/DRT）与隔膜/电解液",
+          "count": 105,
+          "index_path": "index/electrochemistry-batteries.md"
+        },
+        {
+          "id": "porous-stokes-knudsen",
+          "title_zh": "多孔介质、Stokes 渗透率、TPMS 与 Knudsen 气体输运",
+          "count": 98,
+          "index_path": "index/porous-stokes-knudsen.md"
+        },
+        {
+          "id": "thermal-phonon-thermoelectric",
+          "title_zh": "热输运、声子平均自由程、热电与谱反演",
+          "count": 98,
+          "index_path": "index/thermal-phonon-thermoelectric.md"
+        }
+      ]
     }
   ],
   "l2_studies": [],
