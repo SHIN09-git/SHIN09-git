@@ -1,0 +1,1437 @@
+{
+  "schema_version": "1.0",
+  "owner": "SHIN09-git",
+  "mode": "live",
+  "counts": {
+    "total_original_repos": 22,
+    "materials_science": 6,
+    "math_physics": 9,
+    "software": 7,
+    "l2_studies": 0,
+    "tracked_research_branches": 100
+  },
+  "repositories": [
+    {
+      "repo": "microstructure-transport-limits",
+      "id": "mat-microstructure-transport-limits",
+      "title_zh": "2D/3D 微结构—宏观电导率极限与稀疏探测证书",
+      "title_en": "Continuum conductivity limits from microstructure data",
+      "domain": "materials-science",
+      "subfield": "micro-transport",
+      "level": "L1",
+      "status": "frozen",
+      "date": "2026-12-16",
+      "updated": "2026-12-21",
+      "priority": 1,
+      "promoted": true,
+      "verification": [
+        "python-exact",
+        "integer-certificate"
+      ],
+      "entry": "transport/zh.md",
+      "summary_zh": "256³ 周期复合材料仅改 24 体素、双相双渗流同最小割、8 点统计总变差 0.001144% 却电导率差 >54.83 倍（含容差 >38.48 倍），并给出 <1%/3% 定位稀疏探测证书。",
+      "metadata_source": "seed_catalog",
+      "url": "https://github.com/SHIN09-git/microstructure-transport-limits",
+      "default_branch": "main",
+      "pushed_at": "2026-12-21",
+      "created_at": "2026-12-16",
+      "topics": [],
+      "latest_release": null,
+      "stars": 0
+    },
+    {
+      "repo": "lj-two-site-phase-diagram",
+      "id": "mat-lj-two-site-phase-diagram",
+      "title_zh": "二维 Lennard–Jones 二原子晶体相图、驻点与滑移能垒",
+      "title_en": "Scale-relaxed planar two-site Lennard-Jones ground states",
+      "domain": "materials-science",
+      "subfield": "crystallography",
+      "level": "L1",
+      "status": "frozen",
+      "date": "2026-12-13",
+      "updated": "2026-12-18",
+      "priority": 2,
+      "promoted": true,
+      "verification": [
+        "interval-certificate",
+        "lean4"
+      ],
+      "entry": "README.md",
+      "summary_zh": "两篇完整预印本（23 页 + 26 页）：零温全局相图、4/5 类势能面驻点、非仿射弛豫降剪切能垒 48.60%、任意 N 排滑移精确极限（0.738115…）及小角相变豪斯多夫维数（0.485904）。",
+      "metadata_source": "seed_catalog",
+      "url": "https://github.com/SHIN09-git/lj-two-site-phase-diagram",
+      "default_branch": "main",
+      "pushed_at": "2026-12-18",
+      "created_at": "2026-12-11",
+      "topics": [],
+      "latest_release": null,
+      "stars": 0
+    },
+    {
+      "repo": "obelix-error-floor-audit",
+      "id": "mat-obelix-error-floor-audit",
+      "title_zh": "固态锂离子电解质数据库 OBELiX 误差下限审计（MARD-01）",
+      "title_en": "Reproducible audit of repeated-composition dispersion in OBELiX",
+      "domain": "materials-science",
+      "subfield": "materials-informatics",
+      "level": "L1",
+      "status": "frozen",
+      "date": "2026-10-22",
+      "updated": "2026-11-07",
+      "priority": 3,
+      "promoted": true,
+      "verification": [
+        "lean4",
+        "empirical-audit",
+        "python-exact"
+      ],
+      "entry": "README.md",
+      "summary_zh": "复现 0.4078 dex 组内 MAD，以 Lean 4 证明并结合 LATP 文献溯源说明其不能直接作为通用 ML 预测误差下限（全集/测试集组内常数最小 MAE 仅 0.083/0.030）。",
+      "metadata_source": "seed_catalog",
+      "url": "https://github.com/SHIN09-git/obelix-error-floor-audit",
+      "default_branch": "main",
+      "pushed_at": "2026-11-07",
+      "created_at": "2026-10-22",
+      "topics": [],
+      "latest_release": "v1.0.0",
+      "stars": 1
+    },
+    {
+      "repo": "square-lattice-seven-site-bound",
+      "id": "mat-square-lattice-seven-site-bound",
+      "title_zh": "二元方格交换降能概率 5/64 锐界、淬火分相与 1/3 窗口导电率反例",
+      "title_en": "Sharp 5/64 minimax bound for downhill nearest-neighbor exchange on the square lattice",
+      "domain": "materials-science",
+      "subfield": "micro-transport",
+      "level": "L1",
+      "status": "frozen",
+      "date": "2026-11-29",
+      "updated": "2026-12-16",
+      "priority": 4,
+      "promoted": true,
+      "verification": [
+        "python-exact",
+        "simulation"
+      ],
+      "entry": "README.md",
+      "summary_zh": "证明全距离两点 + 7 点统计预测二元方格交换降能概率的锐界为 5/64，含 168 条淬火分相模拟与 2D 三分之一窗口导电率反例（也是微结构输运旗舰仓的上游源研究）。",
+      "metadata_source": "seed_catalog",
+      "url": "https://github.com/SHIN09-git/square-lattice-seven-site-bound",
+      "default_branch": "main",
+      "pushed_at": "2026-12-16",
+      "created_at": "2026-11-29",
+      "topics": [],
+      "latest_release": "v1.3.0",
+      "stars": 0
+    },
+    {
+      "repo": "pem-load-transfer-audit",
+      "id": "mat-pem-load-transfer-audit",
+      "title_zh": "PEM 水电解跨负载氢渗透预测与再校准审计（GRC_LoadTransfer_01）",
+      "title_en": "Reproducible audit of high-to-low-load prediction in PEM water electrolysis",
+      "domain": "materials-science",
+      "subfield": "electrochemistry",
+      "level": "L1",
+      "status": "frozen",
+      "date": "2026-10-22",
+      "updated": "2026-12-19",
+      "priority": 5,
+      "promoted": false,
+      "verification": [
+        "empirical-audit",
+        "python-exact"
+      ],
+      "entry": "README.md",
+      "summary_zh": "基于 2,376 万行长期运行数据（Pt/C、PtBlack、PtNano、Reference）揭示高载仿射映射随漂移持续低估、弱于时间基线，并延伸至 EIS-DRT 双频可辨识性认证。",
+      "metadata_source": "seed_catalog",
+      "url": "https://github.com/SHIN09-git/pem-load-transfer-audit",
+      "default_branch": "main",
+      "pushed_at": "2026-12-19",
+      "created_at": "2026-10-22",
+      "topics": [],
+      "latest_release": "v1.0.0",
+      "stars": 0
+    },
+    {
+      "repo": "ocx24-her-co-selectivity",
+      "id": "mat-ocx24-her-co-selectivity",
+      "title_zh": "CO₂RR 电催化剂 OCx24：HER 前测对 CO 选择性预测的增量审计",
+      "title_en": "Reproducible grouped evaluation of HER premeasurement in OCx24",
+      "domain": "materials-science",
+      "subfield": "electrochemistry",
+      "level": "L1",
+      "status": "frozen",
+      "date": "2026-10-22",
+      "updated": "2026-10-22",
+      "priority": 6,
+      "promoted": false,
+      "verification": [
+        "empirical-audit",
+        "python-exact"
+      ],
+      "entry": "README.md",
+      "summary_zh": "在 441 电极/48 元素组合上执行防泄漏分组验证与置换对照，以可复现负结果证伪“HER 前测可稳定改善 CO 法拉第效率预测与筛选”。",
+      "metadata_source": "seed_catalog",
+      "url": "https://github.com/SHIN09-git/ocx24-her-co-selectivity",
+      "default_branch": "main",
+      "pushed_at": "2026-10-22",
+      "created_at": "2026-10-22",
+      "topics": [
+        "co2-reduction",
+        "electrocatalysis",
+        "negative-results",
+        "ocx24",
+        "reproducible-research"
+      ],
+      "latest_release": "v1.0.0",
+      "stars": 0
+    },
+    {
+      "repo": "hubbard-pair-correlated-disorder",
+      "id": "phys-hubbard-pair-correlated-disorder",
+      "title_zh": "空间关联无序晶格中 Hubbard 束缚对的二阶解离（Zenodo 预印本）",
+      "title_en": "Second-order dissociation of a Hubbard bound pair in a correlated lattice potential",
+      "domain": "math-physics",
+      "subfield": "condensed-matter",
+      "level": "L1",
+      "status": "frozen",
+      "date": "2026-10-22",
+      "updated": "2026-12-18",
+      "priority": 10,
+      "promoted": true,
+      "verification": [
+        "lean4",
+        "python-exact"
+      ],
+      "entry": "README.md",
+      "summary_zh": "18 页 Zenodo 预印本（DOI 10.5281/zenodo.23552352）+ Lean 4 证明：推导二阶解离核闭式表达、高通无序关闭窗口与端点幂律。",
+      "metadata_source": "seed_catalog",
+      "url": "https://github.com/SHIN09-git/hubbard-pair-correlated-disorder",
+      "default_branch": "main",
+      "pushed_at": "2026-12-18",
+      "created_at": "2026-10-22",
+      "topics": [],
+      "latest_release": "v1.0.0",
+      "stars": 0
+    },
+    {
+      "repo": "mirror3d-partial-ports",
+      "id": "phys-mirror3d-partial-ports",
+      "title_zh": "三维 Lorentz 镜模型的纯后向反射约化与部分端口穿越涨落",
+      "title_en": "Pure retroreflection and partial-port crossing fluctuations in the 3D Lorentz mirror model",
+      "domain": "math-physics",
+      "subfield": "statistical-physics",
+      "level": "L1",
+      "status": "frozen",
+      "date": "2026-11-03",
+      "updated": "2026-11-10",
+      "priority": 11,
+      "promoted": false,
+      "verification": [
+        "lean4",
+        "simulation"
+      ],
+      "entry": "README.md",
+      "summary_zh": "给出纯后向反射到全开参考图的精确约化、三维多端扩散计数条纹公式，并以 367 万无序样本与 Lean 证明核验。",
+      "metadata_source": "seed_catalog",
+      "url": "https://github.com/SHIN09-git/mirror3d-partial-ports",
+      "default_branch": "main",
+      "pushed_at": "2026-11-10",
+      "created_at": "2026-11-03",
+      "topics": [],
+      "latest_release": "v1.0.0",
+      "stars": 0
+    },
+    {
+      "repo": "dyadic-prime-mean-square",
+      "id": "math-dyadic-prime-mean-square",
+      "title_zh": "素数定理误差的二进均方界（Lean 4 证书）",
+      "title_en": "A dyadic mean-square bound in the prime number theorem",
+      "domain": "math-physics",
+      "subfield": "number-theory",
+      "level": "L1",
+      "status": "frozen",
+      "date": "2026-11-21",
+      "updated": "2026-12-18",
+      "priority": 12,
+      "promoted": false,
+      "verification": [
+        "lean4",
+        "interval-certificate"
+      ],
+      "entry": "README.md",
+      "summary_zh": "素数定理误差的二进均方界，附 Lean 4 形式化证书与可复现区间计算。",
+      "metadata_source": "seed_catalog",
+      "url": "https://github.com/SHIN09-git/dyadic-prime-mean-square",
+      "default_branch": "main",
+      "pushed_at": "2026-12-18",
+      "created_at": "2026-11-21",
+      "topics": [],
+      "latest_release": null,
+      "stars": 0
+    },
+    {
+      "repo": "prime-error-moment-oscillation",
+      "id": "math-prime-error-moment-oscillation",
+      "title_zh": "素数定理误差的高阶矩与振荡（双语预印本 + Lean 证明）",
+      "title_en": "Higher moments of the prime number theorem error",
+      "domain": "math-physics",
+      "subfield": "number-theory",
+      "level": "L1",
+      "status": "frozen",
+      "date": "2026-11-21",
+      "updated": "2026-12-18",
+      "priority": 13,
+      "promoted": false,
+      "verification": [
+        "lean4",
+        "interval-certificate"
+      ],
+      "entry": "README.md",
+      "summary_zh": "素数定理误差高阶矩的双语预印本、Lean 证明与可复现四阶矩证书。",
+      "metadata_source": "seed_catalog",
+      "url": "https://github.com/SHIN09-git/prime-error-moment-oscillation",
+      "default_branch": "main",
+      "pushed_at": "2026-12-18",
+      "created_at": "2026-11-21",
+      "topics": [],
+      "latest_release": null,
+      "stars": 0
+    },
+    {
+      "repo": "prime-sign-correlations",
+      "id": "math-prime-sign-correlations",
+      "title_zh": "从短区间素数计数符号关联恢复素数幂",
+      "title_en": "Recovering prime powers from sign correlations in short prime-counting intervals",
+      "domain": "math-physics",
+      "subfield": "number-theory",
+      "level": "L1",
+      "status": "frozen",
+      "date": "2026-11-21",
+      "updated": "2026-12-18",
+      "priority": 14,
+      "promoted": false,
+      "verification": [
+        "lean4",
+        "python-exact"
+      ],
+      "entry": "README.md",
+      "summary_zh": "短区间素数计数符号关联的双语预印本、Lean 证明与严格数值核验。",
+      "metadata_source": "seed_catalog",
+      "url": "https://github.com/SHIN09-git/prime-sign-correlations",
+      "default_branch": "main",
+      "pushed_at": "2026-12-18",
+      "created_at": "2026-11-21",
+      "topics": [],
+      "latest_release": null,
+      "stars": 0
+    },
+    {
+      "repo": "contact-process-matrix-obstruction",
+      "id": "math-contact-process-matrix-obstruction",
+      "title_zh": "一维接触过程存活证书的二维矩阵乘积排除定理",
+      "title_en": "Two-dimensional matrix-product survival certificates for the 1D contact process",
+      "domain": "math-physics",
+      "subfield": "probability",
+      "level": "L1",
+      "status": "frozen",
+      "date": "2026-11-21",
+      "updated": "2026-12-18",
+      "priority": 15,
+      "promoted": false,
+      "verification": [
+        "python-exact"
+      ],
+      "entry": "two_state_obstruction.pdf",
+      "summary_zh": "关于一维接触过程有统一上界次调和存活证书的二维矩阵乘积排除定理双语数学短文。",
+      "metadata_source": "seed_catalog",
+      "url": "https://github.com/SHIN09-git/contact-process-matrix-obstruction",
+      "default_branch": "main",
+      "pushed_at": "2026-12-18",
+      "created_at": "2026-11-21",
+      "topics": [],
+      "latest_release": null,
+      "stars": 0
+    },
+    {
+      "repo": "warp-wall-regularization",
+      "id": "phys-warp-wall-regularization",
+      "title_zh": "固定球舱曲速壁的极点奇性与梯度正则化代价",
+      "title_en": "Polar singularity and gradient regularization of a fixed-sphere Alcubierre wall",
+      "domain": "math-physics",
+      "subfield": "relativity-gravity",
+      "level": "L1",
+      "status": "frozen",
+      "date": "2026-12-06",
+      "updated": "2026-12-16",
+      "priority": 16,
+      "promoted": false,
+      "verification": [
+        "python-exact"
+      ],
+      "entry": "README.md",
+      "summary_zh": "接续 unsolved-science PR #3406（PHYS-0005），证明弱二次惩罚与逐点梯度上限下 Alcubierre 曲速壁负能量降幅的渐近阶与保留率。",
+      "metadata_source": "seed_catalog",
+      "url": "https://github.com/SHIN09-git/warp-wall-regularization",
+      "default_branch": "main",
+      "pushed_at": "2026-12-16",
+      "created_at": "2026-12-06",
+      "topics": [],
+      "latest_release": null,
+      "stars": 0
+    },
+    {
+      "repo": "null-cone-quantum-gravity-verification",
+      "id": "phys-null-cone-quantum-gravity-verification",
+      "title_zh": "arXiv:2611.34924v1 独立复现审计（跃迁振幅与闭粘合）",
+      "title_en": "Independent reproducibility studies of arXiv:2611.34924v1",
+      "domain": "math-physics",
+      "subfield": "relativity-gravity",
+      "level": "L1",
+      "status": "frozen",
+      "date": "2026-11-26",
+      "updated": "2026-12-18",
+      "priority": 17,
+      "promoted": false,
+      "verification": [
+        "python-exact"
+      ],
+      "entry": "README.md",
+      "summary_zh": "针对 arXiv:2611.34924v1 第 4.4 节跃迁振幅与第 5.2 节闭粘合有限维论证的独立复现检验。",
+      "metadata_source": "seed_catalog",
+      "url": "https://github.com/SHIN09-git/null-cone-quantum-gravity-verification",
+      "default_branch": "main",
+      "pushed_at": "2026-12-18",
+      "created_at": "2026-11-26",
+      "topics": [],
+      "latest_release": "v0.3.0-rc.1",
+      "stars": 0
+    },
+    {
+      "repo": "integer-mult-screening-audit",
+      "id": "math-integer-mult-screening-audit",
+      "title_zh": "整数乘法定价发票的二次筛选与精确回退审计",
+      "title_en": "Source-bound quadratic screening and exact-fallback audit for integer multiplication",
+      "domain": "math-physics",
+      "subfield": "algorithms",
+      "level": "L1",
+      "status": "frozen",
+      "date": "2026-10-22",
+      "updated": "2026-12-18",
+      "priority": 18,
+      "promoted": false,
+      "verification": [
+        "python-exact"
+      ],
+      "entry": "README.md",
+      "summary_zh": "面向 OpenAI #109 整数乘法下界框架的一份源码绑定二次筛选与精确回退审计。",
+      "metadata_source": "seed_catalog",
+      "url": "https://github.com/SHIN09-git/integer-mult-screening-audit",
+      "default_branch": "main",
+      "pushed_at": "2026-12-18",
+      "created_at": "2026-10-22",
+      "topics": [],
+      "latest_release": "v1.0.0",
+      "stars": 0
+    },
+    {
+      "repo": "Context-Diet",
+      "id": "sw-context-diet",
+      "title_zh": "Context-Diet：可恢复的自主上下文管理运行时与预登记实验",
+      "title_en": "Context-Diet: autonomous context management runtime and preregistered benchmarks",
+      "domain": "software",
+      "subfield": "ai-runtime",
+      "level": "L1",
+      "status": "active",
+      "date": "2026-12-12",
+      "updated": "2026-12-17",
+      "priority": 20,
+      "promoted": true,
+      "verification": [
+        "empirical-audit"
+      ],
+      "entry": "README.md",
+      "summary_zh": "检验模型能否自主管理下一轮上下文的可恢复运行时，含小说工作台、软件工程与账册实验的预登记与复现数据。",
+      "metadata_source": "seed_catalog",
+      "url": "https://github.com/SHIN09-git/Context-Diet",
+      "default_branch": "main",
+      "pushed_at": "2026-12-17",
+      "created_at": "2026-12-12",
+      "topics": [],
+      "latest_release": null,
+      "stars": 0
+    },
+    {
+      "repo": "riverside-journal-community",
+      "id": "sw-riverside-journal-community",
+      "title_zh": "流式游戏开发演示：像素 RPG《无名旅人拒绝终章》",
+      "title_en": "Streaming game development demo: pixel RPG",
+      "domain": "software",
+      "subfield": "games",
+      "level": "L1",
+      "status": "active",
+      "date": "2026-12-15",
+      "updated": "2026-12-22",
+      "priority": 21,
+      "promoted": false,
+      "verification": [],
+      "entry": "README.md",
+      "summary_zh": "“你在玩这一关，AI 在做下一关”的流式像素 RPG 原型，含本机开玩、离线回放与计时实验。",
+      "metadata_source": "seed_catalog",
+      "url": "https://github.com/SHIN09-git/riverside-journal-community",
+      "default_branch": "main",
+      "pushed_at": "2026-12-22",
+      "created_at": "2026-12-05",
+      "topics": [
+        "ai-agents",
+        "browser-game",
+        "game-development",
+        "interactive-fiction",
+        "pixel-art",
+        "procedural-content-generation",
+        "rpg",
+        "typescript"
+      ],
+      "latest_release": "v0.13.0",
+      "stars": 0
+    },
+    {
+      "repo": "novel",
+      "id": "sw-novel",
+      "title_zh": "本地优先 AI 长篇小说创作工作台",
+      "title_en": "Local-first AI long-form novel writing workbench",
+      "domain": "software",
+      "subfield": "writing-tools",
+      "level": "L1",
+      "status": "active",
+      "date": "2026-10-05",
+      "updated": "2026-12-21",
+      "priority": 22,
+      "promoted": false,
+      "verification": [],
+      "entry": "README.md",
+      "summary_zh": "支持章节、角色、伏笔、审稿与修订管理的本地优先 AI 长篇创作工作台。",
+      "metadata_source": "seed_catalog",
+      "url": "https://github.com/SHIN09-git/novel",
+      "default_branch": "main",
+      "pushed_at": "2026-12-21",
+      "created_at": "2026-04-27",
+      "topics": [],
+      "latest_release": "v0.1.6-preview.25",
+      "stars": 0
+    },
+    {
+      "repo": "doc-manager",
+      "id": "sw-doc-manager",
+      "title_zh": "本地优先中文文档管理与「执笔人」构建工作台",
+      "title_en": "Local-first Chinese document manager and writer workbench",
+      "domain": "software",
+      "subfield": "writing-tools",
+      "level": "L1",
+      "status": "active",
+      "date": "2026-05-14",
+      "updated": "2026-12-18",
+      "priority": 23,
+      "promoted": false,
+      "verification": [],
+      "entry": "README.md",
+      "summary_zh": "本地优先的中文文档管理、AI 起草与可复用写作规范构建工具。",
+      "metadata_source": "seed_catalog",
+      "url": "https://github.com/SHIN09-git/doc-manager",
+      "default_branch": "main",
+      "pushed_at": "2026-12-18",
+      "created_at": "2026-05-14",
+      "topics": [],
+      "latest_release": "v0.1.0-20261031",
+      "stars": 0
+    },
+    {
+      "repo": "zhibiren-skill-builder",
+      "id": "sw-zhibiren-skill-builder",
+      "title_zh": "执笔人 Skill 构建器",
+      "title_en": "Codex skill builder for reusable Chinese writing rules",
+      "domain": "software",
+      "subfield": "writing-tools",
+      "level": "L1",
+      "status": "active",
+      "date": "2026-05-23",
+      "updated": "2026-12-18",
+      "priority": 24,
+      "promoted": false,
+      "verification": [],
+      "entry": "README.md",
+      "summary_zh": "从多篇同类中文文档中提炼可复用写作规则的 Codex Skill。",
+      "metadata_source": "seed_catalog",
+      "url": "https://github.com/SHIN09-git/zhibiren-skill-builder",
+      "default_branch": "main",
+      "pushed_at": "2026-12-18",
+      "created_at": "2026-05-23",
+      "topics": [],
+      "latest_release": null,
+      "stars": 0
+    },
+    {
+      "repo": "AI-Photoshoots-from-Home",
+      "id": "sw-ai-photoshoots",
+      "title_zh": "本地 AI 摄影棚 Alpha（Next.js + Prisma + SQLite）",
+      "title_en": "Local AI Photoshoot Studio Alpha",
+      "domain": "software",
+      "subfield": "media-apps",
+      "level": "L1",
+      "status": "active",
+      "date": "2026-10-05",
+      "updated": "2026-12-21",
+      "priority": 25,
+      "promoted": false,
+      "verification": [],
+      "entry": "README.md",
+      "summary_zh": "基于 Next.js、Prisma 与 SQLite 的本地 AI 摄影棚，支持 Mock 与 OpenAI 图像生成。",
+      "metadata_source": "seed_catalog",
+      "url": "https://github.com/SHIN09-git/AI-Photoshoots-from-Home",
+      "default_branch": "main",
+      "pushed_at": "2026-12-21",
+      "created_at": "2026-05-21",
+      "topics": [],
+      "latest_release": null,
+      "stars": 0
+    },
+    {
+      "repo": "nut",
+      "id": "sw-nut",
+      "title_zh": "Godot 4.7.1 养蚁观察游戏灰盒",
+      "title_en": "Godot 4.7.1 ant colony simulation graybox",
+      "domain": "software",
+      "subfield": "games",
+      "level": "L1",
+      "status": "active",
+      "date": "2026-07-22",
+      "updated": "2026-10-05",
+      "priority": 26,
+      "promoted": false,
+      "verification": [],
+      "entry": "README.md",
+      "summary_zh": "固定步长模拟、生命周期与自动化测试的 Godot 4.7.1 养蚁观察游戏灰盒。",
+      "metadata_source": "seed_catalog",
+      "url": "https://github.com/SHIN09-git/nut",
+      "default_branch": "main",
+      "pushed_at": "2026-10-05",
+      "created_at": "2026-07-22",
+      "topics": [],
+      "latest_release": null,
+      "stars": 0
+    }
+  ],
+  "l2_studies": [],
+  "research_branches": {
+    "microstructure-transport-limits": [
+      {
+        "name": "research/ct-transport-audit-20261220",
+        "sha": "80dfd2e",
+        "date": "2026-12-21",
+        "headline": "Recover unknown flat interface position from three Gaussian interval …",
+        "bucket": "diffusion-microstructure-inverse",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/ct-transport-audit-20261220"
+      },
+      {
+        "name": "research/winterbottom-inverse-20261220",
+        "sha": "c8a0227",
+        "date": "2026-12-20",
+        "headline": "Characterize the exact cubic facet-identifiability threshold and its …",
+        "bucket": "diffusion-microstructure-inverse",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/winterbottom-inverse-20261220"
+      },
+      {
+        "name": "research/wall-slip-layer-inverse-20261220",
+        "sha": "fcc958b",
+        "date": "2026-12-20",
+        "headline": "Extract the shear-wave coefficient from three stationary-wall gap reads",
+        "bucket": "porous-stokes-knudsen",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/wall-slip-layer-inverse-20261220"
+      },
+      {
+        "name": "research/viscoelastic-memory-identifiability-20261220",
+        "sha": "689e983",
+        "date": "2026-12-20",
+        "headline": "Quantify loss of even time-moment information without plateau calibra…",
+        "bucket": "mechanics-metamaterials-fracture",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/viscoelastic-memory-identifiability-20261220"
+      },
+      {
+        "name": "research/thermoelectric-sign-20261220",
+        "sha": "119aed6",
+        "date": "2026-12-20",
+        "headline": "Determine the minimum sequential laminate depth for Seebeck reversal",
+        "bucket": "thermal-phonon-thermoelectric",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/thermoelectric-sign-20261220"
+      },
+      {
+        "name": "research/thermal-phase-sheet-contact-20261220",
+        "sha": "ca40330",
+        "date": "2026-12-20",
+        "headline": "Recover an unknown thermal sheet and stratified substrate from two ph…",
+        "bucket": "thermal-phonon-thermoelectric",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/thermal-phase-sheet-contact-20261220"
+      },
+      {
+        "name": "research/thermal-phase-modal-identifiability-20261220",
+        "sha": "fbc0108",
+        "date": "2026-12-20",
+        "headline": "Prove modal phase-only thermal identifiability and exact finite-sampl…",
+        "bucket": "thermal-phonon-thermoelectric",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/thermal-phase-modal-identifiability-20261220"
+      },
+      {
+        "name": "research/thermal-phase-gaussian-two-widths-20261220",
+        "sha": "f3776cc",
+        "date": "2026-12-20",
+        "headline": "Prove smooth stratified thermal recovery from two calibrated Gaussian…",
+        "bucket": "thermal-phonon-thermoelectric",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/thermal-phase-gaussian-two-widths-20261220"
+      },
+      {
+        "name": "research/thermal-desorption-identifiability-20261220",
+        "sha": "200ecfa",
+        "date": "2026-12-20",
+        "headline": "Close joint narrow-temperature and bounded-duration desorption minima…",
+        "bucket": "thermal-phonon-thermoelectric",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/thermal-desorption-identifiability-20261220"
+      },
+      {
+        "name": "research/texture-diffraction-inverse-20261220",
+        "sha": "748a0df",
+        "date": "2026-12-20",
+        "headline": "Audit conflicting literal and filename labels in pinned public steel …",
+        "bucket": "diffusion-microstructure-inverse",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/texture-diffraction-inverse-20261220"
+      },
+      {
+        "name": "research/surface-membrane-connectivity-20261220",
+        "sha": "1f4f2b8",
+        "date": "2026-12-20",
+        "headline": "Identify the trace-curvature penalty cutoff of the sharp membrane fold",
+        "bucket": "porous-stokes-knudsen",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/surface-membrane-connectivity-20261220"
+      },
+      {
+        "name": "research/surface-admittance-depth-20261219",
+        "sha": "18cab60",
+        "date": "2026-12-20",
+        "headline": "Quantify all-mode electrical depth instability with screened compleme…",
+        "bucket": "diffusion-microstructure-inverse",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/surface-admittance-depth-20261219"
+      },
+      {
+        "name": "research/stokes-reach-winding-spectral-sharpness-20261220",
+        "sha": "aafb510",
+        "date": "2026-12-20",
+        "headline": "Add author-checked Stokes reach and winding spectral bounds",
+        "bucket": "porous-stokes-knudsen",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/stokes-reach-winding-spectral-sharpness-20261220"
+      },
+      {
+        "name": "research/stokes-porosity-winding-spectrum-20261220",
+        "sha": "a0b4dab",
+        "date": "2026-12-20",
+        "headline": "Quantify sharp porosity and reach dependence of the Stokes spectrum",
+        "bucket": "porous-stokes-knudsen",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/stokes-porosity-winding-spectrum-20261220"
+      },
+      {
+        "name": "research/stokes-pisot-middle-eigenvalue-20261220",
+        "sha": "ad05dd7",
+        "date": "2026-12-20",
+        "headline": "Certify the sharp middle Stokes eigenvalue reach exponent",
+        "bucket": "porous-stokes-knudsen",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/stokes-pisot-middle-eigenvalue-20261220"
+      },
+      {
+        "name": "research/stokes-matched-area-reach-20261220",
+        "sha": "a5541cc",
+        "date": "2026-12-20",
+        "headline": "Add author-checked area and volume matched Stokes reach examples",
+        "bucket": "porous-stokes-knudsen",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/stokes-matched-area-reach-20261220"
+      },
+      {
+        "name": "research/stokes-axis-quantitative-rigidity-20261220",
+        "sha": "475f3ef",
+        "date": "2026-12-20",
+        "headline": "Quantify geometric rigidity at the exact axial Stokes shape optimum",
+        "bucket": "porous-stokes-knudsen",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/stokes-axis-quantitative-rigidity-20261220"
+      },
+      {
+        "name": "research/spinodal-inverse-probes-20261220",
+        "sha": "cbf9200",
+        "date": "2026-12-20",
+        "headline": "Test spinodal fluctuation-dissipation without assuming stationarity",
+        "bucket": "diffusion-microstructure-inverse",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/spinodal-inverse-probes-20261220"
+      },
+      {
+        "name": "research/short-bridge-bounded-area-20261220",
+        "sha": "205c373",
+        "date": "2026-12-20",
+        "headline": "Identify the exact mixed Darcy–Forchheimer logarithmic cutoff",
+        "bucket": "porous-stokes-knudsen",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/short-bridge-bounded-area-20261220"
+      },
+      {
+        "name": "research/robin-relaxation-inverse-20261220",
+        "sha": "4d735b9",
+        "date": "2026-12-20",
+        "headline": "Make doubled plates clock-identifying even with asymmetric faces",
+        "bucket": "diffusion-microstructure-inverse",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/robin-relaxation-inverse-20261220"
+      },
+      {
+        "name": "research/pitt-particle-inverse-20261220",
+        "sha": "8db73a8",
+        "date": "2026-12-20",
+        "headline": "Identify correlated particle kinetics under calibrated common multipl…",
+        "bucket": "electrochemistry-batteries",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/pitt-particle-inverse-20261220"
+      },
+      {
+        "name": "research/pinned-crack-readout-20261220",
+        "sha": "1409575",
+        "date": "2026-12-20",
+        "headline": "Calibrate damage length from one interior profile and two endpoint fl…",
+        "bucket": "mechanics-metamaterials-fracture",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/pinned-crack-readout-20261220"
+      },
+      {
+        "name": "research/phonon-mfp-inverse-20261220",
+        "sha": "4025bbe",
+        "date": "2026-12-20",
+        "headline": "Prove single-trace identifiability under open spectral curve priors",
+        "bucket": "thermal-phonon-thermoelectric",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/phonon-mfp-inverse-20261220"
+      },
+      {
+        "name": "research/periodic-stokes-thin-pore-certificates-20261220",
+        "sha": "eeba535",
+        "date": "2026-12-20",
+        "headline": "Certify resistance and exact shape-observation ambiguity in slender S…",
+        "bucket": "porous-stokes-knudsen",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/periodic-stokes-thin-pore-certificates-20261220"
+      },
+      {
+        "name": "research/pentamode-bundles-positive-transport-20261220",
+        "sha": "816cbd8",
+        "date": "2026-12-20",
+        "headline": "Construct an exactly isotropic conducting near-pentamode from resolve…",
+        "bucket": "mechanics-metamaterials-fracture",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/pentamode-bundles-positive-transport-20261220"
+      },
+      {
+        "name": "research/patterned-thermal-face-20261220",
+        "sha": "d1d30d3",
+        "date": "2026-12-20",
+        "headline": "Classify and fix the finite anisotropic thermal-stack depth gauge",
+        "bucket": "thermal-phonon-thermoelectric",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/patterned-thermal-face-20261220"
+      },
+      {
+        "name": "research/parallel-diffusion-geometry-20261220",
+        "sha": "a0c9253",
+        "date": "2026-12-20",
+        "headline": "Quantify near-alias instability below the diffusion doubling threshold",
+        "bucket": "diffusion-microstructure-inverse",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/parallel-diffusion-geometry-20261220"
+      },
+      {
+        "name": "research/nmr-pore-inverse-20261220",
+        "sha": "6c7bc0e",
+        "date": "2026-12-20",
+        "headline": "Prove finite stable acquisition for a known sparse pore catalog",
+        "bucket": "porous-stokes-knudsen",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/nmr-pore-inverse-20261220"
+      },
+      {
+        "name": "research/mixed-boundary-diffusion-20261220",
+        "sha": "f310cb3",
+        "date": "2026-12-20",
+        "headline": "Quantify selectivity versus noise in calibrated paired diffusion spectra",
+        "bucket": "diffusion-microstructure-inverse",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/mixed-boundary-diffusion-20261220"
+      },
+      {
+        "name": "research/miec-impedance-inverse-20261220",
+        "sha": "ed7909a",
+        "date": "2026-12-20",
+        "headline": "Prove two-tone identification and cubic low-frequency noise limits",
+        "bucket": "electrochemistry-batteries",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/miec-impedance-inverse-20261220"
+      },
+      {
+        "name": "research/miec-contact-identifiability-20261220",
+        "sha": "adc4085",
+        "date": "2026-12-20",
+        "headline": "Show selective high-frequency coefficient measures local surface tran…",
+        "bucket": "electrochemistry-batteries",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/miec-contact-identifiability-20261220"
+      },
+      {
+        "name": "research/microkinetic-identifiability-20261220",
+        "sha": "66f5c06",
+        "date": "2026-12-20",
+        "headline": "Identify irreversible cycle kinetics with an unknown bias-dependent a…",
+        "bucket": "electrochemistry-batteries",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/microkinetic-identifiability-20261220"
+      },
+      {
+        "name": "research/matsubara-resolution-20261220",
+        "sha": "a3a3db5",
+        "date": "2026-12-20",
+        "headline": "Certify which ACTest moment constraint changes a finite gap decision",
+        "bucket": "thermal-phonon-thermoelectric",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/matsubara-resolution-20261220"
+      },
+      {
+        "name": "research/layered-contact-depth-20261220",
+        "sha": "e45472c",
+        "date": "2026-12-20",
+        "headline": "Separate a grounded film and unknown contact using three spatial modes",
+        "bucket": "diffusion-microstructure-inverse",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/layered-contact-depth-20261220"
+      },
+      {
+        "name": "research/interface-stable-cost-20261220",
+        "sha": "d39732a",
+        "date": "2026-12-20",
+        "headline": "Remove the rational exponent restriction on mixed-load distribution s…",
+        "bucket": "mechanics-metamaterials-fracture",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/interface-stable-cost-20261220"
+      },
+      {
+        "name": "research/indentation-passive-identifiability-20261220",
+        "sha": "3e6d527",
+        "date": "2026-12-20",
+        "headline": "Break the joint Biot gauge with confined normal compliance",
+        "bucket": "mechanics-metamaterials-fracture",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/indentation-passive-identifiability-20261220"
+      },
+      {
+        "name": "research/hall-weak-contrast-20261220",
+        "sha": "a25a464",
+        "date": "2026-12-20",
+        "headline": "Quantify Hall reversal with an independent sparse active-phase budget",
+        "bucket": "diffusion-microstructure-inverse",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/hall-weak-contrast-20261220"
+      },
+      {
+        "name": "research/grain-boundary-junction-20261220",
+        "sha": "285abc9",
+        "date": "2026-12-20",
+        "headline": "Certify finite continuum examples of the grain junction crossover",
+        "bucket": "diffusion-microstructure-inverse",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/grain-boundary-junction-20261220"
+      },
+      {
+        "name": "research/grain-boundary-inverse-20261220",
+        "sha": "d074e44",
+        "date": "2026-12-20",
+        "headline": "Design size and temperature sweeps for serial disconnection waits",
+        "bucket": "diffusion-microstructure-inverse",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/grain-boundary-inverse-20261220"
+      },
+      {
+        "name": "research/grain-boundary-dc-20261220",
+        "sha": "90fa44a",
+        "date": "2026-12-20",
+        "headline": "Certify graded-mesh continuum bounds across the checkerboard transition",
+        "bucket": "diffusion-microstructure-inverse",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/grain-boundary-dc-20261220"
+      },
+      {
+        "name": "research/graded-removal-inverse-20261220",
+        "sha": "3ac9366",
+        "date": "2026-12-20",
+        "headline": "Characterize the exact opposed-scan depth-coordinate gauge",
+        "bucket": "diffusion-microstructure-inverse",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/graded-removal-inverse-20261220"
+      },
+      {
+        "name": "research/graded-indentation-readout-20261220",
+        "sha": "c144714",
+        "date": "2026-12-20",
+        "headline": "Locate onset depth from the high-wavenumber compliance defect",
+        "bucket": "mechanics-metamaterials-fracture",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/graded-indentation-readout-20261220"
+      },
+      {
+        "name": "research/fracture-strain-contour-20261220",
+        "sha": "8351b61",
+        "date": "2026-12-20",
+        "headline": "Prove the axial view count for frozen crack release",
+        "bucket": "mechanics-metamaterials-fracture",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/fracture-strain-contour-20261220"
+      },
+      {
+        "name": "research/flexoelectric-readout-20261220",
+        "sha": "7a57190",
+        "date": "2026-12-20",
+        "headline": "Establish sharp force-free flexoelectric boundary identifiability and…",
+        "bucket": "mechanics-metamaterials-fracture",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/flexoelectric-readout-20261220"
+      },
+      {
+        "name": "research/fiber-avalanche-edges-20261220",
+        "sha": "9d0e676",
+        "date": "2026-12-20",
+        "headline": "Compute sharp entropy rates and conditional trigger selection on the …",
+        "bucket": "mechanics-metamaterials-fracture",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/fiber-avalanche-edges-20261220"
+      },
+      {
+        "name": "research/electrothermal-harmonic-geometry-20261220",
+        "sha": "9133760",
+        "date": "2026-12-20",
+        "headline": "Establish sharp integral contrast threshold for thermal hotspot infer…",
+        "bucket": "thermal-phonon-thermoelectric",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/electrothermal-harmonic-geometry-20261220"
+      },
+      {
+        "name": "research/electrolyte-transport-inverse-20261220",
+        "sha": "481cb28",
+        "date": "2026-12-20",
+        "headline": "Recover nonlinear electrolyte voltage from two endpoint pairings",
+        "bucket": "electrochemistry-batteries",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/electrolyte-transport-inverse-20261220"
+      },
+      {
+        "name": "research/electrode-rail-depth-identifiability-20261220",
+        "sha": "a94695d",
+        "date": "2026-12-20",
+        "headline": "Bound finite counterflow calibration of an unknown layered shunt",
+        "bucket": "electrochemistry-batteries",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/electrode-rail-depth-identifiability-20261220"
+      },
+      {
+        "name": "research/eigenstrain-axial-design-20261220",
+        "sha": "4044696",
+        "date": "2026-12-20",
+        "headline": "Separate incompressibility from a true single-slip diffraction prior",
+        "bucket": "mechanics-metamaterials-fracture",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/eigenstrain-axial-design-20261220"
+      },
+      {
+        "name": "research/dva-absolute-inventory-20261220",
+        "sha": "b252d3f",
+        "date": "2026-12-20",
+        "headline": "Show bounded-baseline alternatives survive a multiband voltage refit",
+        "bucket": "electrochemistry-batteries",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/dva-absolute-inventory-20261220"
+      },
+      {
+        "name": "research/diffusion-sphere-planar-alias-20261220",
+        "sha": "a49dda1",
+        "date": "2026-12-20",
+        "headline": "Construct exact sphere-to-planar diffusion spectra aliases and two se…",
+        "bucket": "diffusion-microstructure-inverse",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/diffusion-sphere-planar-alias-20261220"
+      },
+      {
+        "name": "research/diffusion-kinetic-phase-sweep-20261220",
+        "sha": "10baa78",
+        "date": "2026-12-20",
+        "headline": "Identify mixed diffusion geometries by a calibrated local kinetic pha…",
+        "bucket": "diffusion-microstructure-inverse",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/diffusion-kinetic-phase-sweep-20261220"
+      },
+      {
+        "name": "research/descriptor-matched-brinkman-control-20261220",
+        "sha": "0693d93",
+        "date": "2026-12-20",
+        "headline": "Realize exact Stokes tensors with matched descriptors via critical Br…",
+        "bucket": "porous-stokes-knudsen",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/descriptor-matched-brinkman-control-20261220"
+      },
+      {
+        "name": "research/darken-marker-inverse-20261220",
+        "sha": "40dc4a1",
+        "date": "2026-12-20",
+        "headline": "Extend ternary tracer ambiguity to identical volume-frame PDEs",
+        "bucket": "diffusion-microstructure-inverse",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/darken-marker-inverse-20261220"
+      },
+      {
+        "name": "research/cycling-pressure-waveform-20261220",
+        "sha": "9bad388",
+        "date": "2026-12-20",
+        "headline": "Prove adaptive harmonic count limits and the cost of thinning a calib…",
+        "bucket": "electrochemistry-batteries",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/cycling-pressure-waveform-20261220"
+      },
+      {
+        "name": "research/connected-perforated-stokes-obstruction-20261220",
+        "sha": "0ae21f2",
+        "date": "2026-12-20",
+        "headline": "Match connected pore descriptors exactly while suppressing no-slip St…",
+        "bucket": "porous-stokes-knudsen",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/connected-perforated-stokes-obstruction-20261220"
+      },
+      {
+        "name": "research/conductivity-matched-elastic-shear-20261220",
+        "sha": "ae63ff5",
+        "date": "2026-12-20",
+        "headline": "Match conductivity, wall area and elastic bulk while separating 3D shear",
+        "bucket": "mechanics-metamaterials-fracture",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/conductivity-matched-elastic-shear-20261220"
+      },
+      {
+        "name": "research/collocated-thermal-wave-20261220",
+        "sha": "cc42235",
+        "date": "2026-12-20",
+        "headline": "Add contact-robust phase-only volumetric Cattaneo test",
+        "bucket": "thermal-phonon-thermoelectric",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/collocated-thermal-wave-20261220"
+      },
+      {
+        "name": "research/cohesive-offplane-inverse-20261220",
+        "sha": "1cccbe9",
+        "date": "2026-12-20",
+        "headline": "Bound pre-failure integrability of the published FRP envelope",
+        "bucket": "mechanics-metamaterials-fracture",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/cohesive-offplane-inverse-20261220"
+      },
+      {
+        "name": "research/chemoelastic-particle-inverse-20261220",
+        "sha": "556456a",
+        "date": "2026-12-20",
+        "headline": "Propose a reciprocal closure test for fixture-induced impedance shifts",
+        "bucket": "electrochemistry-batteries",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/chemoelastic-particle-inverse-20261220"
+      },
+      {
+        "name": "research/both-conductivities-bulk-shear-20261220",
+        "sha": "a13d1be",
+        "date": "2026-12-20",
+        "headline": "Match both complementary conductivities and bulk while retaining shar…",
+        "bucket": "mechanics-metamaterials-fracture",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/both-conductivities-bulk-shear-20261220"
+      },
+      {
+        "name": "research/auxetic-readout-certificates-20261220",
+        "sha": "7ce18d9",
+        "date": "2026-12-20",
+        "headline": "Quantify the sharp five-mixed-load tradeoff for spatial auxetic readout",
+        "bucket": "mechanics-metamaterials-fracture",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/auxetic-readout-certificates-20261220"
+      },
+      {
+        "name": "research/arrhenius-transport-geometry-20261220",
+        "sha": "f0c8975",
+        "date": "2026-12-20",
+        "headline": "Prove sharp high-contrast isotropic activation ambiguity",
+        "bucket": "diffusion-microstructure-inverse",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/arrhenius-transport-geometry-20261220"
+      },
+      {
+        "name": "research/arrhenius-crossover-20261220",
+        "sha": "4395be2",
+        "date": "2026-12-20",
+        "headline": "Match the logarithmic contrast budget for robust cubic-isotropic acti…",
+        "bucket": "diffusion-microstructure-inverse",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/arrhenius-crossover-20261220"
+      },
+      {
+        "name": "research/affine-separator-transport-20261220",
+        "sha": "8f87fa3",
+        "date": "2026-12-20",
+        "headline": "Test affine-compatible multi-reading separator curves by exact moments",
+        "bucket": "electrochemistry-batteries",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/affine-separator-transport-20261220"
+      },
+      {
+        "name": "research/tpms-phase-inversion-stokes-void-20261219",
+        "sha": "0df91a8",
+        "date": "2026-12-19",
+        "headline": "Tighten full-cell TPMS void bounds using exact phase interchange",
+        "bucket": "porous-stokes-knudsen",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/tpms-phase-inversion-stokes-void-20261219"
+      },
+      {
+        "name": "research/thin-tube-isotropic-stokes-graphs-20261219",
+        "sha": "d7d4444",
+        "date": "2026-12-19",
+        "headline": "Bound isotropic permeability of fixed networks and solve minimal tube…",
+        "bucket": "porous-stokes-knudsen",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/thin-tube-isotropic-stokes-graphs-20261219"
+      },
+      {
+        "name": "research/stratified-three-band-registration-20261219",
+        "sha": "ed3a14c",
+        "date": "2026-12-19",
+        "headline": "Register stratified electrical string profiles across three temporal …",
+        "bucket": "diffusion-microstructure-inverse",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/stratified-three-band-registration-20261219"
+      },
+      {
+        "name": "research/stratified-depth-log-instability-20261219",
+        "sha": "f588b24",
+        "date": "2026-12-19",
+        "headline": "Bound stable stratified depth recovery under complete modal and tempo…",
+        "bucket": "diffusion-microstructure-inverse",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/stratified-depth-log-instability-20261219"
+      },
+      {
+        "name": "research/stokes-two-band-3d-graph-channels-20261219",
+        "sha": "ece945c",
+        "date": "2026-12-19",
+        "headline": "Extend Fourier-predicted permeability to 3D vector Stokes graph channels",
+        "bucket": "porous-stokes-knudsen",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/stokes-two-band-3d-graph-channels-20261219"
+      },
+      {
+        "name": "research/stokes-thin-axial-tradeoff-20261219",
+        "sha": "7974b6e",
+        "date": "2026-12-19",
+        "headline": "Prove a thin-pore axial versus transverse Stokes tradeoff",
+        "bucket": "porous-stokes-knudsen",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/stokes-thin-axial-tradeoff-20261219"
+      },
+      {
+        "name": "research/stokes-smooth-fourier-indistinguishability-20261219",
+        "sha": "53697f4",
+        "date": "2026-12-19",
+        "headline": "Separate smooth slit permeability despite exactly matching low phase …",
+        "bucket": "porous-stokes-knudsen",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/stokes-smooth-fourier-indistinguishability-20261219"
+      },
+      {
+        "name": "research/stokes-sharp-slit-fourier-observations-20261219",
+        "sha": "5f48ae3",
+        "date": "2026-12-19",
+        "headline": "Match sharp axial permeability observation rates for bounded-curvatur…",
+        "bucket": "porous-stokes-knudsen",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/stokes-sharp-slit-fourier-observations-20261219"
+      },
+      {
+        "name": "research/stokes-known-reach-fourier-bracket-20261219",
+        "sha": "3e0cc16",
+        "date": "2026-12-19",
+        "headline": "Bracket periodic transport from noisy Fourier data under certified reach",
+        "bucket": "porous-stokes-knudsen",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/stokes-known-reach-fourier-bracket-20261219"
+      },
+      {
+        "name": "research/stokes-fourier-gram-upper-20261219",
+        "sha": "5e17d36",
+        "date": "2026-12-19",
+        "headline": "Certify Stokes permeability upper matrices by finite phase Fourier Gr…",
+        "bucket": "porous-stokes-knudsen",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/stokes-fourier-gram-upper-20261219"
+      },
+      {
+        "name": "research/schwarz-exact-formation-20261219",
+        "sha": "91877b1",
+        "date": "2026-12-19",
+        "headline": "Certify formation-factor gaps for exact Schwarz P and D surfaces",
+        "bucket": "porous-stokes-knudsen",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/schwarz-exact-formation-20261219"
+      },
+      {
+        "name": "research/scaffold-wetted-area-audit-20261219",
+        "sha": "8d85604",
+        "date": "2026-12-19",
+        "headline": "Separate nominal strut descriptors from wetted scaffold area",
+        "bucket": "porous-stokes-knudsen",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/scaffold-wetted-area-audit-20261219"
+      },
+      {
+        "name": "research/scaffold-sharp-reach-area-20261219",
+        "sha": "57498e1",
+        "date": "2026-12-19",
+        "headline": "Decouple scaffold surface area at a sharp positive reach budget",
+        "bucket": "porous-stokes-knudsen",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/scaffold-sharp-reach-area-20261219"
+      },
+      {
+        "name": "research/scaffold-pore-diameter-decoupling-20261219",
+        "sha": "fd0f216",
+        "date": "2026-12-19",
+        "headline": "Decouple largest pore diameter at equal volume and wall area",
+        "bucket": "porous-stokes-knudsen",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/scaffold-pore-diameter-decoupling-20261219"
+      },
+      {
+        "name": "research/scaffold-cubic-budget-audit-20261219",
+        "sha": "3a1d8d2",
+        "date": "2026-12-19",
+        "headline": "Add cubic scaffold constitutive budgets and exact public-data replay",
+        "bucket": "porous-stokes-knudsen",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/scaffold-cubic-budget-audit-20261219"
+      },
+      {
+        "name": "research/knudsen-visible-patch-bracket-20261219",
+        "sha": "984be55",
+        "date": "2026-12-19",
+        "headline": "Bracket Knudsen capacity from visible patches and one scalar flight s…",
+        "bucket": "porous-stokes-knudsen",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/knudsen-visible-patch-bracket-20261219"
+      },
+      {
+        "name": "research/knudsen-positive-wall-stability-20261219",
+        "sha": "e690047",
+        "date": "2026-12-19",
+        "headline": "Bound Knudsen capacity under registered positive-reach wall changes",
+        "bucket": "porous-stokes-knudsen",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/knudsen-positive-wall-stability-20261219"
+      },
+      {
+        "name": "research/knudsen-matched-flight-law-20261219",
+        "sha": "48b0bf7",
+        "date": "2026-12-19",
+        "headline": "Prove a matched single-flight-law Knudsen counterexample",
+        "bucket": "porous-stokes-knudsen",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/knudsen-matched-flight-law-20261219"
+      },
+      {
+        "name": "research/knudsen-matched-chord-20261219",
+        "sha": "1e147ba",
+        "date": "2026-12-19",
+        "headline": "Construct a matched-chord Knudsen transmission counterexample",
+        "bucket": "porous-stokes-knudsen",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/knudsen-matched-chord-20261219"
+      },
+      {
+        "name": "research/knudsen-finite-flight-histories-20261219",
+        "sha": "baa7837",
+        "date": "2026-12-19",
+        "headline": "Extend Knudsen non-identifiability to arbitrary finite flight histories",
+        "bucket": "porous-stokes-knudsen",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/knudsen-finite-flight-histories-20261219"
+      },
+      {
+        "name": "research/knudsen-covariance-gap-20261219",
+        "sha": "68559e3",
+        "date": "2026-12-19",
+        "headline": "Certify Knudsen collision covariance from lags and a mixing gap",
+        "bucket": "porous-stokes-knudsen",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/knudsen-covariance-gap-20261219"
+      },
+      {
+        "name": "research/gyroid-phase-inversion-stokes-20261219",
+        "sha": "4036765",
+        "date": "2026-12-19",
+        "headline": "Certify an exact-geometry Gyroid Stokes upper bound",
+        "bucket": "porous-stokes-knudsen",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/gyroid-phase-inversion-stokes-20261219"
+      },
+      {
+        "name": "research/elastic-soft-phase-stokes-tradeoff-20261219",
+        "sha": "f173948",
+        "date": "2026-12-19",
+        "headline": "Extend the stiffness–Stokes tradeoff to finite elastic phase contrast",
+        "bucket": "porous-stokes-knudsen",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/elastic-soft-phase-stokes-tradeoff-20261219"
+      },
+      {
+        "name": "research/elastic-hs-stokes-cross-property-20261219",
+        "sha": "3031576",
+        "date": "2026-12-19",
+        "headline": "Prove a direct hydrostatic stiffness–Stokes permeability tradeoff",
+        "bucket": "porous-stokes-knudsen",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/elastic-hs-stokes-cross-property-20261219"
+      },
+      {
+        "name": "research/dilute-stokes-shape-stability-20261219",
+        "sha": "b989f43",
+        "date": "2026-12-19",
+        "headline": "Document dilute periodic Stokes shape stability",
+        "bucket": "porous-stokes-knudsen",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/dilute-stokes-shape-stability-20261219"
+      },
+      {
+        "name": "research/contact-free-onset-depth-20261219",
+        "sha": "e6b1e79",
+        "date": "2026-12-19",
+        "headline": "Estimate a depth onset from four modes while canceling unknown series…",
+        "bucket": "diffusion-microstructure-inverse",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/contact-free-onset-depth-20261219"
+      },
+      {
+        "name": "research/axial-stokes-shape-optimum-20261219",
+        "sha": "84dbd8a",
+        "date": "2026-12-19",
+        "headline": "Derive the exact low-porosity axial Stokes shape optimum",
+        "bucket": "porous-stokes-knudsen",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/axial-stokes-shape-optimum-20261219"
+      },
+      {
+        "name": "research/voxel-contact-scales-20261218",
+        "sha": "13e13ee",
+        "date": "2026-12-18",
+        "headline": "Add log-free conductivity queries with bounded position error",
+        "bucket": "diffusion-microstructure-inverse",
+        "url": "https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/voxel-contact-scales-20261218"
+      }
+    ],
+    "lj-two-site-phase-diagram": [
+      {
+        "name": "research/six-well-wall-metric-stage-20261218",
+        "sha": "e913aea",
+        "date": "2026-12-18",
+        "headline": "Record author-checked stage draft on six-well wall metric",
+        "bucket": "repo-extension",
+        "url": "https://github.com/SHIN09-git/lj-two-site-phase-diagram/tree/research/six-well-wall-metric-stage-20261218"
+      },
+      {
+        "name": "research/phonon-stability-20261218",
+        "sha": "7d4a615",
+        "date": "2026-12-18",
+        "headline": "Verify the exact three-colour Fourier algebra in Lean",
+        "bucket": "repo-extension",
+        "url": "https://github.com/SHIN09-git/lj-two-site-phase-diagram/tree/research/phonon-stability-20261218"
+      }
+    ],
+    "square-lattice-seven-site-bound": [
+      {
+        "name": "research/subhalf-windows-20261216",
+        "sha": "c92b17f",
+        "date": "2026-12-16",
+        "headline": "Archive verified multiphase-channel bounds and quench inversion suppl…",
+        "bucket": "repo-extension",
+        "url": "https://github.com/SHIN09-git/square-lattice-seven-site-bound/tree/research/subhalf-windows-20261216"
+      },
+      {
+        "name": "research/conductivity-frontiers-20261216",
+        "sha": "3a046fa",
+        "date": "2026-12-16",
+        "headline": "Add registered sparse-probe certificates for perturbed five-port media",
+        "bucket": "repo-extension",
+        "url": "https://github.com/SHIN09-git/square-lattice-seven-site-bound/tree/research/conductivity-frontiers-20261216"
+      }
+    ],
+    "pem-load-transfer-audit": [
+      {
+        "name": "research/drt-band-identifiability-20261219",
+        "sha": "4e92317",
+        "date": "2026-12-19",
+        "headline": "Certify asymmetric two-frequency DRT band bounds",
+        "bucket": "electrochemistry-batteries",
+        "url": "https://github.com/SHIN09-git/pem-load-transfer-audit/tree/research/drt-band-identifiability-20261219"
+      }
+    ],
+    "hubbard-pair-correlated-disorder": [
+      {
+        "name": "research/periodic-superlattice-20261218",
+        "sha": "715d8fa",
+        "date": "2026-12-18",
+        "headline": "Add Lean verification for finite atomic readout foundations",
+        "bucket": "repo-extension",
+        "url": "https://github.com/SHIN09-git/hubbard-pair-correlated-disorder/tree/research/periodic-superlattice-20261218"
+      },
+      {
+        "name": "research/higher-orders-20261216",
+        "sha": "6a58fbb",
+        "date": "2026-12-15",
+        "headline": "Research: integrated weights, quadratic zeros, and double-touch tapers",
+        "bucket": "repo-extension",
+        "url": "https://github.com/SHIN09-git/hubbard-pair-correlated-disorder/tree/research/higher-orders-20261216"
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+# 成果元数据（放在独立仓根目录，或 L2 合集仓各专题子目录）
+id: example-2026-topic-slug
+title_zh: "一句话中文标题（不超过 36 字）"
+title_en: "Concise English title"
+domain: materials-science          # materials-science | math-physics | software
+subfield: micro-transport          # 见 docs/STUDY_SCHEMA.md
+level: L1                          # L1 (独立旗舰仓) | L2 (专题子研究) | L2-hub (专题合集仓)
+status: frozen                     # frozen | active | archived
+date: 2026-12-24                   # YYYY-MM-DD（核心成果定稿或首发布日期）
+verification: [python-exact]       # lean4 | interval-certificate | python-exact | empirical-audit | simulation
+promoted: false                    # true 时自动出现在个人主页精选/宣传栏
+entry: README.md                   # 主阅读入口相对路径
+summary_zh: "一句话核心结论与适用边界（不超过 80 字）。"
