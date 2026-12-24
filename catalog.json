@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "owner": "SHIN09-git",
-  "mode": "offline",
+  "mode": "live",
   "used_live_snapshot": true,
   "counts": {
     "total_original_repos": 23,
