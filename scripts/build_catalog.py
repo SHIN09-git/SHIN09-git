@@ -496,15 +496,19 @@ def load_offline_state(
                     "date",
                     "updated",
                     "priority",
+                    "featured_priority",
                     "promoted",
                     "verification",
                     "entry",
                     "reproduce_entry",
+                    "featured_links",
                     "featured_pitch_zh",
                     "summary_zh",
                 ):
                     if key in s:
                         merged[key] = s[key]
+                    elif key in ("featured_priority", "featured_links", "featured_pitch_zh", "reproduce_entry"):
+                        merged.pop(key, None)
             repos.append(merged)
         return repos, list(snap.get("l2_studies", [])), branches_snapshot, True
 
@@ -528,6 +532,8 @@ def _verif_badges(tags: list[str]) -> str:
 
 
 def _blob_link(repo_entry: dict[str, Any], rel_path: str) -> str:
+    if rel_path.startswith(("http://", "https://")):
+        return rel_path
     url = repo_entry["url"]
     if not rel_path or rel_path == "README.md":
         return url
@@ -563,17 +569,31 @@ def render_hubs_callout(repos: list[dict[str, Any]]) -> str:
 
 def render_featured_section(repos: list[dict[str, Any]]) -> str:
     featured = [r for r in repos if r.get("promoted") and r.get("level") != "L2-hub"]
-    featured.sort(key=lambda r: (r.get("priority", 500), r.get("repo", "")))
+    featured.sort(
+        key=lambda r: (
+            r.get("featured_priority", r.get("priority", 500)),
+            r.get("priority", 500),
+            r.get("repo", ""),
+        )
+    )
     lines = [
-        "| 方向 | 代表成果（一句话结论） | 论文 / 复算入口 | 状态与日期 |",
+        "| 方向 | 代表成果（一句话结论） | 论文 / 核验入口 | 状态与日期 |",
         "| :--- | :--- | :--- | :--- |",
     ]
     for r in featured:
         sub = SUBFIELD_LABELS.get(r.get("subfield", ""), r.get("subfield", ""))
         pitch = r.get("featured_pitch_zh") or r["summary_zh"]
-        entry_links = [f"[报告/导读]({_blob_link(r, r.get('entry', 'README.md'))})"]
-        if r.get("reproduce_entry"):
-            entry_links.append(f"[复算说明]({_blob_link(r, r['reproduce_entry'])})")
+        raw_links = r.get("featured_links")
+        if isinstance(raw_links, list) and raw_links:
+            entry_links = [
+                f"[{item['label']}]({_blob_link(r, item['url'])})"
+                for item in raw_links
+                if isinstance(item, dict) and item.get("label") and item.get("url")
+            ]
+        else:
+            entry_links = [f"[报告/导读]({_blob_link(r, r.get('entry', 'README.md'))})"]
+            if r.get("reproduce_entry"):
+                entry_links.append(f"[复算说明]({_blob_link(r, r['reproduce_entry'])})")
         status_str = f"{_status_release_badge(r)}<br>{r.get('date', '')}"
         lines.append(
             f"| {sub} | [**{r['repo']}**]({r['url']})<br>{pitch} | {' · '.join(entry_links)} | {status_str} |"

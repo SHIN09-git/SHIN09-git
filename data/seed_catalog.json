@@ -24,11 +24,16 @@
       "date": "2026-12-16",
       "updated": "2026-12-24",
       "priority": 1,
+      "featured_priority": 1,
       "promoted": true,
       "verification": ["python-exact", "integer-certificate"],
       "entry": "transport/zh.md",
       "reproduce_entry": "transport/REPRODUCE.md",
-      "featured_pitch_zh": "256³ 仅改 24 体素、8 点统计几乎重合却导电率差 >54.83 倍；附 <1%/3% 定位稀疏探测证书。",
+      "featured_links": [
+        {"label": "中文导读", "url": "transport/zh.md"},
+        {"label": "复算说明", "url": "transport/REPRODUCE.md"}
+      ],
+      "featured_pitch_zh": "在两相电导率相差 100 万倍的周期模型中，两个 256³ 样本仅有 24 个体素不同，有效电导率之比却超过 54.83。",
       "summary_zh": "256³ 周期复合材料仅改 24 体素、双相双渗流同最小割、8 点统计总变差 0.001144% 却电导率差 >54.83 倍（含容差 >38.48 倍），并给出 <1%/3% 定位稀疏探测证书。"
     },
     {
@@ -43,11 +48,16 @@
       "date": "2026-12-13",
       "updated": "2026-12-24",
       "priority": 2,
+      "featured_priority": 2,
       "promoted": true,
       "verification": ["interval-certificate", "lean4"],
       "entry": "output/pdf/two-site-landscape.pdf",
       "reproduce_entry": "REPRODUCE.md",
-      "featured_pitch_zh": "零温全局相图、非仿射弛豫降剪切能垒 48.60%、任意 N 排滑移极限（0.738115…）与区间证明。",
+      "featured_links": [
+        {"label": "英文预印本", "url": "output/pdf/two-site-landscape.pdf"},
+        {"label": "复算说明", "url": "REPRODUCE.md"}
+      ],
+      "featured_pitch_zh": "对任意给定的二维晶胞形状，同时优化胞内两个原子的相对位置和晶胞整体尺度，给出零温基态的全局相图。",
       "summary_zh": "两篇完整预印本（23 页 + 26 页）：零温全局相图、4/5 类势能面驻点、非仿射弛豫降剪切能垒 48.60%、任意 N 排滑移精确极限（0.738115…）及小角相变豪斯多夫维数（0.485904）。"
     },
     {
@@ -62,11 +72,16 @@
       "date": "2026-10-22",
       "updated": "2026-11-07",
       "priority": 3,
+      "featured_priority": 5,
       "promoted": true,
       "verification": ["lean4", "empirical-audit", "python-exact"],
       "entry": "output/pdf/obelix_error_floor_audit.pdf",
       "reproduce_entry": "REPRODUCIBILITY.md",
-      "featured_pitch_zh": "复现 0.4078 dex 组内 MAD，以 Lean 4 证明并溯源 LATP 文献区间说明其不能充当通用 ML 误差下限。",
+      "featured_links": [
+        {"label": "英文短文", "url": "output/pdf/obelix_error_floor_audit.pdf"},
+        {"label": "复算说明", "url": "REPRODUCIBILITY.md"}
+      ],
+      "featured_pitch_zh": "复现 OBELiX 重复记录中相对组内中位数的平均绝对偏差（0.4078 dex），并说明为什么仅凭这个数无法推出通用的预测误差下限。",
       "summary_zh": "复现 0.4078 dex 组内 MAD，以 Lean 4 证明并结合 LATP 文献溯源说明其不能直接作为通用 ML 预测误差下限（全集/测试集组内常数最小 MAE 仅 0.083/0.030）。"
     },
     {
@@ -132,11 +147,10 @@
       "date": "2026-10-22",
       "updated": "2026-12-24",
       "priority": 10,
-      "promoted": true,
+      "promoted": false,
       "verification": ["lean4", "python-exact"],
       "entry": "paper/manuscript.pdf",
       "reproduce_entry": "reproducibility/README.md",
-      "featured_pitch_zh": "18 页 Zenodo 预印本（DOI 10.5281/zenodo.23552352）+ Lean 4 证明，给出二阶解离核闭式表达与关闭判据。",
       "summary_zh": "18 页 Zenodo 预印本（DOI 10.5281/zenodo.23552352）+ Lean 4 证明：推导二阶解离核闭式表达、高通无序关闭窗口与端点幂律。"
     },
     {
@@ -185,9 +199,15 @@
       "date": "2026-11-21",
       "updated": "2026-12-24",
       "priority": 13,
-      "promoted": false,
+      "featured_priority": 3,
+      "promoted": true,
       "verification": ["lean4", "interval-certificate"],
-      "entry": "README.md",
+      "entry": "paper-chinese.pdf",
+      "featured_links": [
+        {"label": "中文论文", "url": "paper-chinese.pdf"},
+        {"label": "核验范围及复算说明", "url": "https://github.com/SHIN09-git/prime-error-moment-oscillation#proof-and-verification"}
+      ],
+      "featured_pitch_zh": "以黎曼 ζ 函数的非平凡零点均在临界线上为前提，对任意 p > 0 和固定 r > 1，当 X → ∞ 时，ψ(x)−x 在 [X, rX] 上的归一化 p 阶绝对矩的极限点构成一个非退化闭区间（零点性质为外部输入，Lean 核验部分论证）。",
       "summary_zh": "素数定理误差高阶矩的双语预印本、Lean 证明与可复现四阶矩证书。"
     },
     {
@@ -219,9 +239,15 @@
       "date": "2026-11-21",
       "updated": "2026-12-24",
       "priority": 15,
-      "promoted": false,
+      "featured_priority": 4,
+      "promoted": true,
       "verification": ["python-exact"],
       "entry": "two_state_obstruction.pdf",
+      "featured_links": [
+        {"label": "二维原稿", "url": "two_state_obstruction.pdf"},
+        {"label": "有限维续稿（研究快照）", "url": "https://github.com/SHIN09-git/contact-process-matrix-obstruction/tree/b498df6813ced28896fa2ff883e8dbec24cf5f11/supplements/finite-state-exclusion"}
+      ],
+      "featured_pitch_zh": "对采用固定填充边界和两个固定矩阵的一类存活证书，原稿排除了二维情形，续稿将排除结果推广到任意有限维（仅排除此类证书，不能据此断言接触过程灭绝）。",
       "summary_zh": "关于一维接触过程有统一上界次调和存活证书的二维矩阵乘积排除定理双语数学短文。"
     },
     {

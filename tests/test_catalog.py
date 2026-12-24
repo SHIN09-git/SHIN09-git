@@ -145,6 +145,37 @@ class TestOfflineParityAndSafety(unittest.TestCase):
             self.assertGreaterEqual(cat1["counts"]["materials_science"], 7)
             self.assertGreaterEqual(cat1["counts"]["l2_hub_studies"], 755)
 
+    def test_featured_section_has_exact_five_items_and_preserved_urls(self) -> None:
+        seed = json.loads((ROOT / "data" / "seed_catalog.json").read_text(encoding="utf-8"))
+        repos, _, _, _ = build_catalog.load_offline_state(
+            seed,
+            ROOT / "data" / "live_repos_snapshot.json",
+            ROOT / "data" / "branches_snapshot.json",
+        )
+        rendered = build_catalog.render_featured_section(repos)
+        rows = [ln for ln in rendered.splitlines()[2:] if ln.startswith("|")]
+        self.assertEqual(len(rows), 5)
+        expected_order = [
+            "microstructure-transport-limits",
+            "lj-two-site-phase-diagram",
+            "prime-error-moment-oscillation",
+            "contact-process-matrix-obstruction",
+            "obelix-error-floor-audit",
+        ]
+        for row, expected_repo in zip(rows, expected_order):
+            self.assertIn(f"[**{expected_repo}**]", row)
+        self.assertNotIn("hubbard-pair-correlated-disorder", rendered)
+        # Ensure full external URLs are preserved verbatim (not wrapped under /blob/main/)
+        self.assertIn(
+            "(https://github.com/SHIN09-git/prime-error-moment-oscillation#proof-and-verification)",
+            rendered,
+        )
+        self.assertIn(
+            "(https://github.com/SHIN09-git/contact-process-matrix-obstruction/tree/b498df6813ced28896fa2ff883e8dbec24cf5f11/supplements/finite-state-exclusion)",
+            rendered,
+        )
+        self.assertNotIn("/blob/main/https://", rendered)
+
     def test_missing_live_snapshot_writes_to_preview_without_overwriting_readme(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             dst = Path(tmp) / "repo"
