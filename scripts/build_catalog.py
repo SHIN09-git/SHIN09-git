@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Build catalog.json, docs/MATERIALS_BRANCH_MAP.md, and auto-managed sections of README.md.
+"""Build catalog.json, branch maps, and auto-managed sections of README.md.
 
 Uses Python 3.10+ standard library only.
 Modes:
-  --offline : rebuild deterministically from data/seed_catalog.json and data/branches_snapshot.json
-  --live    : query GitHub API (via GITHUB_TOKEN or `gh api`) to discover new repos, STUDY.yml files,
-              L2-hub subdirectories, releases, topics, and research/* branches.
+  --live    : query GitHub API (via GITHUB_TOKEN or `gh api`) across all public non-fork repos,
+              persist data/live_repos_snapshot.json & data/branches_snapshot.json, and rebuild outputs.
+  --offline : rebuild deterministically from data/live_repos_snapshot.json & data/branches_snapshot.json
+              (matching --live output). If live_repos_snapshot.json is missing, writes safely to
+              --output-dir (default: preview/) instead of overwriting the production homepage.
 """
 
 from __future__ import annotations
@@ -37,6 +39,12 @@ VERIFICATION_LABELS = {
     "python-exact": "精确复算",
     "empirical-audit": "数据审计",
     "simulation": "数值模拟",
+}
+
+DOMAIN_LABELS = {
+    "materials-science": "材料科学",
+    "math-physics": "数学与理论物理",
+    "software": "软件与 AI 工具",
 }
 
 SUBFIELD_LABELS = {
@@ -161,12 +169,7 @@ class GitHubClient:
     def get_json(self, endpoint: str) -> Any:
         endpoint = endpoint.lstrip("/")
         if self.use_gh:
-            proc = subprocess.run(
-                ["gh", "api", endpoint],
-                capture_output=True,
-                text=True,
-                check=False,
-            )
+            proc = subprocess.run(["gh", "api", endpoint], capture_output=True, text=True, check=False)
             if proc.returncode != 0:
                 if "404" in proc.stderr or "Not Found" in proc.stderr:
                     return None
@@ -189,7 +192,9 @@ class GitHubClient:
         except urllib.error.HTTPError as err:
             if err.code == 404:
                 return None
-            raise RuntimeError(f"GitHub API {endpoint} returned HTTP {err.code}: {err.read().decode('utf-8', 'ignore')}") from err
+            raise RuntimeError(
+                f"GitHub API {endpoint} returned HTTP {err.code}: {err.read().decode('utf-8', 'ignore')}"
+            ) from err
 
     def get_paginated(self, endpoint: str) -> list[Any]:
         results: list[Any] = []
@@ -197,9 +202,7 @@ class GitHubClient:
         page = 1
         while True:
             batch = self.get_json(f"{endpoint}{sep}per_page=100&page={page}")
-            if not batch:
-                break
-            if not isinstance(batch, list):
+            if not batch or not isinstance(batch, list):
                 break
             results.extend(batch)
             if len(batch) < 100:
@@ -252,10 +255,15 @@ class GitHubClient:
         return None
 
 
+def _get_materials_branch_repos(seed: dict[str, Any]) -> list[str]:
+    return list(seed.get("materials_branch_repos") or seed.get("tracked_branch_repos") or [])
+
+
 def fetch_live_state(seed: dict[str, Any]) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
-    """Query GitHub for all public non-fork repos, STUDY.yml files, L2 studies, and research branches."""
+    """Query GitHub for all public non-fork repos, STUDY.yml files, L2 hubs, and all research/* branches."""
     owner = seed["owner"]
     excluded = set(seed.get("excluded_repos", []))
+    materials_branch_set = set(_get_materials_branch_repos(seed))
     client = GitHubClient()
 
     live_repos_raw = client.get_paginated(f"users/{owner}/repos?type=owner&sort=pushed")
@@ -317,7 +325,6 @@ def fetch_live_state(seed: dict[str, Any]) -> tuple[list[dict[str, Any]], list[d
         entry.setdefault("entry", "README.md")
         merged_repos.append(entry)
 
-        # If this repository is an L2-hub, prefer single-file catalog_file (scales to 1000+ studies in 1-2 API calls)
         if entry.get("level") == "L2-hub":
             catalog_file = entry.get("catalog_file")
             if isinstance(catalog_file, str) and catalog_file.strip():
@@ -361,8 +368,7 @@ def fetch_live_state(seed: dict[str, Any]) -> tuple[list[dict[str, Any]], list[d
                         path = node.get("path", "")
                         if node.get("type") != "blob":
                             continue
-                        fname = Path(path).name
-                        if fname not in {"STUDY.yml", "STUDY.yaml", "STUDY.json"}:
+                        if Path(path).name not in {"STUDY.yml", "STUDY.yaml", "STUDY.json"}:
                             continue
                         parent = str(Path(path).parent)
                         if parent == ".":
@@ -376,11 +382,11 @@ def fetch_live_state(seed: dict[str, Any]) -> tuple[list[dict[str, Any]], list[d
                             sub_study["url"] = f"https://github.com/{owner}/{name}/tree/{default_branch}/{parent}"
                             l2_studies.append(sub_study)
 
-    # Fetch tracked research/* branches via paginated GraphQL (1 call per 100 branches)
+    # Scan research/* branches across ALL public non-fork repositories via paginated GraphQL
     branch_query = """
     query($owner: String!, $name: String!, $cursor: String) {
       repository(owner: $owner, name: $name) {
-        refs(refPrefix: "refs/heads/", first: 100, after: $cursor) {
+        refs(refPrefix: "refs/heads/research/", first: 100, after: $cursor) {
           pageInfo { hasNextPage endCursor }
           nodes {
             name
@@ -390,9 +396,14 @@ def fetch_live_state(seed: dict[str, Any]) -> tuple[list[dict[str, Any]], list[d
       }
     }
     """
-    tracked = seed.get("tracked_branch_repos", [])
-    branches_snapshot: dict[str, Any] = {"owner": owner, "repos": {}}
-    for repo_name in tracked:
+    branches_snapshot: dict[str, Any] = {
+        "owner": owner,
+        "materials_branch_repos": _get_materials_branch_repos(seed),
+        "repos": {},
+    }
+    for entry in sorted(merged_repos, key=lambda r: r["repo"]):
+        repo_name = entry["repo"]
+        default_branch = entry.get("default_branch") or "main"
         nodes: list[dict[str, Any]] = []
         cursor: str | None = None
         while True:
@@ -407,36 +418,98 @@ def fetch_live_state(seed: dict[str, Any]) -> tuple[list[dict[str, Any]], list[d
                 break
             cursor = page_info.get("endCursor")
 
-        research_branches = []
+        if not nodes:
+            continue
+
+        research_branches: list[dict[str, Any]] = []
+        compute_ahead = len(nodes) <= 10
         for node in nodes:
-            bname = node["name"]
-            if not bname.startswith("research/"):
-                continue
+            short = node["name"]
+            full_name = short if short.startswith("research/") else f"research/{short}"
             target = node.get("target") or {}
-            research_branches.append(
-                {
-                    "name": bname,
-                    "sha": (target.get("oid") or "")[:7],
-                    "date": (target.get("committedDate") or "")[:10],
-                    "headline": target.get("messageHeadline") or "",
-                    "bucket": (
-                        classify_materials_branch(bname)
-                        if repo_name in {"microstructure-transport-limits", "pem-load-transfer-audit"}
-                        else "repo-extension"
-                    ),
-                    "url": f"https://github.com/{owner}/{repo_name}/tree/{urllib.parse.quote(bname, safe='/')}",
-                }
-            )
+            ahead_by: int | None = None
+            if compute_ahead:
+                cmp = client.get_json(
+                    f"repos/{owner}/{repo_name}/compare/{urllib.parse.quote(default_branch, safe='')}...{urllib.parse.quote(full_name, safe='/')}"
+                )
+                if isinstance(cmp, dict) and isinstance(cmp.get("ahead_by"), int):
+                    ahead_by = cmp["ahead_by"]
+            rec: dict[str, Any] = {
+                "name": full_name,
+                "sha": (target.get("oid") or "")[:7],
+                "date": (target.get("committedDate") or "")[:10],
+                "headline": target.get("messageHeadline") or "",
+                "domain": entry.get("domain", "unclassified"),
+                "in_materials_map": repo_name in materials_branch_set,
+                "bucket": (
+                    classify_materials_branch(full_name)
+                    if repo_name in {"microstructure-transport-limits", "pem-load-transfer-audit"}
+                    else "repo-extension"
+                ),
+                "url": f"https://github.com/{owner}/{repo_name}/tree/{urllib.parse.quote(full_name, safe='/')}",
+            }
+            if ahead_by is not None:
+                rec["ahead_by"] = ahead_by
+            research_branches.append(rec)
+
         research_branches.sort(key=lambda x: (x["date"], x["name"]), reverse=True)
         branches_snapshot["repos"][repo_name] = research_branches
 
     l2_studies.sort(key=lambda x: (x.get("date", ""), x.get("id", "")), reverse=True)
+    merged_repos.sort(key=lambda r: (r.get("priority", 500), r.get("repo", "")))
     return merged_repos, l2_studies, branches_snapshot
 
 
-def load_offline_state(seed: dict[str, Any], snapshot_path: Path) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
+def load_offline_state(
+    seed: dict[str, Any],
+    live_snapshot_path: Path,
+    branches_snapshot_path: Path,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any], bool]:
+    """Load state from persisted live snapshots when available so offline matches live output.
+
+    Returns (repos, l2_studies, branches_snapshot, used_live_snapshot).
+    """
     owner = seed["owner"]
-    repos: list[dict[str, Any]] = []
+    branches_snapshot = (
+        json.loads(branches_snapshot_path.read_text(encoding="utf-8"))
+        if branches_snapshot_path.exists()
+        else {"owner": owner, "materials_branch_repos": _get_materials_branch_repos(seed), "repos": {}}
+    )
+    branches_snapshot.setdefault("materials_branch_repos", _get_materials_branch_repos(seed))
+
+    if live_snapshot_path.exists():
+        snap = json.loads(live_snapshot_path.read_text(encoding="utf-8"))
+        seed_by_repo = {item["repo"]: dict(item) for item in seed["repositories"]}
+        repos: list[dict[str, Any]] = []
+        for r in snap.get("repositories", []):
+            merged = dict(r)
+            if merged.get("metadata_source") != "STUDY.yml" and merged["repo"] in seed_by_repo:
+                # Overlay curated seed prose/priority while preserving live releases/topics/pushed_at
+                s = seed_by_repo[merged["repo"]]
+                for key in (
+                    "title_zh",
+                    "title_en",
+                    "domain",
+                    "subfield",
+                    "level",
+                    "status",
+                    "date",
+                    "updated",
+                    "priority",
+                    "promoted",
+                    "verification",
+                    "entry",
+                    "reproduce_entry",
+                    "featured_pitch_zh",
+                    "summary_zh",
+                ):
+                    if key in s:
+                        merged[key] = s[key]
+            repos.append(merged)
+        return repos, list(snap.get("l2_studies", [])), branches_snapshot, True
+
+    # Fallback when no live snapshot exists (caller routes to preview dir rather than overwriting prod)
+    repos = []
     for item in seed["repositories"]:
         entry = dict(item)
         entry["url"] = f"https://github.com/{owner}/{entry['repo']}"
@@ -445,11 +518,7 @@ def load_offline_state(seed: dict[str, Any], snapshot_path: Path) -> tuple[list[
         entry.setdefault("latest_release", None)
         entry.setdefault("metadata_source", "seed_catalog")
         repos.append(entry)
-    if snapshot_path.exists():
-        branches_snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
-    else:
-        branches_snapshot = {"owner": owner, "repos": {}}
-    return repos, [], branches_snapshot
+    return repos, [], branches_snapshot, False
 
 
 def _verif_badges(tags: list[str]) -> str:
@@ -458,36 +527,57 @@ def _verif_badges(tags: list[str]) -> str:
     return " · ".join(VERIFICATION_LABELS.get(t, t) for t in tags)
 
 
-def _entry_link(repo_entry: dict[str, Any]) -> str:
+def _blob_link(repo_entry: dict[str, Any], rel_path: str) -> str:
     url = repo_entry["url"]
-    entry = repo_entry.get("entry") or "README.md"
-    if entry and entry != "README.md":
-        branch = repo_entry.get("default_branch") or "main"
-        return f"{url}/blob/{branch}/{entry}"
-    return url
+    if not rel_path or rel_path == "README.md":
+        return url
+    branch = repo_entry.get("default_branch") or "main"
+    return f"{url}/blob/{branch}/{rel_path.lstrip('/')}"
 
 
-def _release_badge(repo_entry: dict[str, Any]) -> str:
+def _status_release_badge(repo_entry: dict[str, Any]) -> str:
     rel = repo_entry.get("latest_release")
-    return f"`{rel}`" if rel else "—"
+    if rel:
+        return f"[`{rel}`]({repo_entry['url']}/releases/tag/{urllib.parse.quote(rel, safe='')})"
+    if repo_entry.get("level") == "L2-hub":
+        n = repo_entry.get("hub_study_count")
+        return f"L2 合集 · {n} 项" if n else "L2 合集"
+    if repo_entry.get("status") == "frozen":
+        return "已冻结（未打 Release）"
+    return "持续更新"
+
+
+def render_hubs_callout(repos: list[dict[str, Any]]) -> str:
+    hubs = [r for r in repos if r.get("level") == "L2-hub"]
+    if not hubs:
+        return "<!-- no L2 hubs registered yet -->"
+    lines: list[str] = []
+    for h in hubs:
+        n = h.get("hub_study_count")
+        count_txt = f"（当前 **{n}** 项专题，含 5 分区中文入门导读）" if n else ""
+        lines.append(
+            f"> **专题库直达**：[**{h['repo']}**]({h['url']}){count_txt} — {h['summary_zh']}"
+        )
+    return "\n".join(lines)
 
 
 def render_featured_section(repos: list[dict[str, Any]]) -> str:
-    featured = [r for r in repos if r.get("promoted")]
+    featured = [r for r in repos if r.get("promoted") and r.get("level") != "L2-hub"]
     featured.sort(key=lambda r: (r.get("priority", 500), r.get("repo", "")))
     lines = [
-        "| 领域 | 代表成果 | 验证方式 | 提交 / 更新 |",
+        "| 方向 | 代表成果（一句话结论） | 论文 / 复算入口 | 状态与日期 |",
         "| :--- | :--- | :--- | :--- |",
     ]
     for r in featured:
         sub = SUBFIELD_LABELS.get(r.get("subfield", ""), r.get("subfield", ""))
-        link = f"[{r['title_zh']}]({_entry_link(r)})"
-        repo_tag = f"[`{r['repo']}`]({r['url']})"
-        verif = _verif_badges(r.get("verification", []))
-        date_str = r.get("date", "")
-        if r.get("updated") and r["updated"] != date_str:
-            date_str = f"{date_str}（更新 {r['updated']}）"
-        lines.append(f"| {sub} | **{link}**<br>{repo_tag} — {r['summary_zh']} | {verif} | {date_str} |")
+        pitch = r.get("featured_pitch_zh") or r["summary_zh"]
+        entry_links = [f"[报告/导读]({_blob_link(r, r.get('entry', 'README.md'))})"]
+        if r.get("reproduce_entry"):
+            entry_links.append(f"[复算说明]({_blob_link(r, r['reproduce_entry'])})")
+        status_str = f"{_status_release_badge(r)}<br>{r.get('date', '')}"
+        lines.append(
+            f"| {sub} | [**{r['repo']}**]({r['url']})<br>{pitch} | {' · '.join(entry_links)} | {status_str} |"
+        )
     return "\n".join(lines)
 
 
@@ -496,27 +586,53 @@ def render_domain_table(repos: list[dict[str, Any]], domain: str, include_verif:
     subset.sort(key=lambda r: (r.get("priority", 500), r.get("date", ""), r.get("repo", "")))
     if include_verif:
         lines = [
-            "| 仓库与成果 | 子方向 | 核心内容 | 验证与版本 | 日期 |",
+            "| 仓库与成果 | 子方向 | 核心内容 | 验证与版本/状态 | 日期 |",
             "| :--- | :--- | :--- | :--- | :--- |",
         ]
         for r in subset:
             sub = SUBFIELD_LABELS.get(r.get("subfield", ""), r.get("subfield", ""))
             verif = _verif_badges(r.get("verification", []))
-            rel = _release_badge(r)
-            vr = verif if rel == "—" else f"{verif} · {rel}"
+            sr = _status_release_badge(r)
+            vr = sr if verif == "—" else f"{verif}<br>{sr}"
+            title = r["title_zh"]
+            if r.get("level") == "L2-hub" and r.get("hub_study_count"):
+                title = f"{title}（{r['hub_study_count']} 项）"
             lines.append(
-                f"| [**{r['repo']}**]({r['url']})<br>{r['title_zh']} | {sub} | {r['summary_zh']} | {vr} | {r.get('date', '')} |"
+                f"| [**{r['repo']}**]({r['url']})<br>{title} | {sub} | {r['summary_zh']} | {vr} | {r.get('date', '')} |"
             )
     else:
         lines = [
-            "| 仓库 | 类型 | 简介 | 版本 | 最近更新 |",
+            "| 仓库 | 类型 | 简介 | 版本 / 状态 | 最近更新 |",
             "| :--- | :--- | :--- | :--- | :--- |",
         ]
         for r in subset:
             sub = SUBFIELD_LABELS.get(r.get("subfield", ""), r.get("subfield", ""))
             lines.append(
-                f"| [**{r['repo']}**]({r['url']}) | {sub} | {r['summary_zh']} | {_release_badge(r)} | {r.get('updated', r.get('date', ''))} |"
+                f"| [**{r['repo']}**]({r['url']}) | {sub} | {r['summary_zh']} | {_status_release_badge(r)} | {r.get('updated', r.get('date', ''))} |"
             )
+    return "\n".join(lines)
+
+
+def render_materials_links(repos: list[dict[str, Any]], branches_snapshot: dict[str, Any]) -> str:
+    owner = branches_snapshot.get("owner", "SHIN09-git")
+    mat_repos = set(branches_snapshot.get("materials_branch_repos") or [])
+    repos_map = branches_snapshot.get("repos") or {}
+    mat_branch_count = sum(len(v) for k, v in repos_map.items() if k in mat_repos)
+    all_branch_count = sum(len(v) for v in repos_map.values())
+    hub = next((r for r in repos if r.get("repo") == "materials-identifiability-studies"), None)
+    lines: list[str] = []
+    if hub:
+        n = hub.get("hub_study_count")
+        cnt = f"**{n}** 项" if n else "全部"
+        lines.append(
+            f"- **L2 专题合集仓**：[**materials-identifiability-studies**]({hub['url']})（当前收录 {cnt}多物理场专题，按 5 个子方向提供目录与中文入门导读）。"
+        )
+    lines.append(
+        f"- **材料学 5 仓源分支地图**：[`docs/MATERIALS_BRANCH_MAP.md`](https://github.com/{owner}/{owner}/blob/main/docs/MATERIALS_BRANCH_MAP.md)（已跟踪 {len(mat_repos)} 个材料/凝聚态仓共 **{mat_branch_count}** 条 `research/*` 分支）。"
+    )
+    lines.append(
+        f"- **全账号研究分支总索引**：[`docs/ALL_RESEARCH_BRANCHES.md`](https://github.com/{owner}/{owner}/blob/main/docs/ALL_RESEARCH_BRANCHES.md)（覆盖全部公开非派生仓共 **{all_branch_count}** 条 `research/*` 分支）。"
+    )
     return "\n".join(lines)
 
 
@@ -528,7 +644,7 @@ def render_unclassified_section(repos: list[dict[str, Any]], l2_studies: list[di
         parts.append(f"\n---\n\n## 其他方向 · `{dom}`\n")
         parts.append(render_domain_table(repos, dom, include_verif=True))
     if l2_studies:
-        parts.append("\n### 专题合集仓子研究（自动发现）\n")
+        parts.append("\n### 精选专题子研究（自动发现）\n")
         parts.append("| 成果 | 所属合集仓 | 子方向 | 验证 | 日期 |")
         parts.append("| :--- | :--- | :--- | :--- | :--- |")
         for s in l2_studies:
@@ -541,42 +657,42 @@ def render_unclassified_section(repos: list[dict[str, Any]], l2_studies: list[di
         parts.append("\n### 新发现待归类仓库（可补充 `STUDY.yml`）\n")
         for r in unclassified:
             parts.append(f"- [**{r['repo']}**]({r['url']})（{r.get('date', '')}）：{r['summary_zh']}")
-    return "\n".join(parts).strip() if parts else "<!-- no extra domains, unclassified repos, or external L2 studies yet -->"
+    return "\n".join(parts).strip() if parts else "<!-- no extra domains, unclassified repos, or promoted L2 studies yet -->"
 
 
-def render_branch_map(branches_snapshot: dict[str, Any]) -> str:
+def render_materials_branch_map(branches_snapshot: dict[str, Any]) -> str:
     owner = branches_snapshot.get("owner", "SHIN09-git")
-    repos_map: dict[str, list[dict[str, Any]]] = branches_snapshot.get("repos", {})
+    mat_repo_order = list(branches_snapshot.get("materials_branch_repos") or [])
+    all_repos_map: dict[str, list[dict[str, Any]]] = branches_snapshot.get("repos", {})
+    repos_map = {r: all_repos_map[r] for r in mat_repo_order if all_repos_map.get(r)}
     mtl_branches = repos_map.get("microstructure-transport-limits", [])
-    total_all = sum(len(v) for v in repos_map.values())
+    total_mat = sum(len(v) for v in repos_map.values())
+    total_all = sum(len(v) for v in all_repos_map.values())
 
     lines: list[str] = [
-        "# 材料学延伸研究分支总地图（自动索引）",
+        "# 材料学与凝聚态 5 仓源分支地图（自动索引）",
         "",
-        f"本页由 [`scripts/build_catalog.py`](../scripts/build_catalog.py) 自动生成，集中索引各材料学及交叉研究仓库中尚未合入 `main` 的 **{total_all} 条 `research/*` 专题分支**，避免新成果“隐身”在分支列表中。",
+        f"本页由 [`scripts/build_catalog.py`](../scripts/build_catalog.py) 自动生成，索引已跟踪的 **{len(repos_map)} 个材料/凝聚态仓库**中尚未合入 `main` 的 **{total_mat} 条 `research/*` 源分支**。全账号全部公开项目的 **{total_all} 条**研究分支见 [`docs/ALL_RESEARCH_BRANCHES.md`](ALL_RESEARCH_BRANCHES.md)。",
         "",
-        "> **说明**：各分支均对应独立问题、假设与复现脚本，不代表已合入对应仓库 `main` 冻结预印本。拟对外宣传或长期维护的专题，建议按 [三层归档制度](STUDY_SCHEMA.md) 迁入 L2 专题合集仓 `main` 或升级为 L1 独立仓。",
+        "> **说明**：`microstructure-transport-limits`（93 条）与 `pem-load-transfer-audit`（1 条）的 94 条分支内容已无损汇总至 L2 合集仓 [materials-identifiability-studies](https://github.com/SHIN09-git/materials-identifiability-studies)。本页保留全部原始分支直达入口与跨仓对照。",
         "",
-        "## 一、总览统计",
+        "## 一、5 仓总览",
         "",
         "| 仓库 | `research/*` 分支数 | 主线主题 |",
         "| :--- | :---: | :--- |",
     ]
     repo_notes = {
-        "microstructure-transport-limits": "多物理场微结构表征与反演可辨识性集群（多孔/电化学/力学/热/扩散）",
+        "microstructure-transport-limits": "多物理场微结构表征与反演可辨识性集群（已无损汇总至 L2 合集仓）",
         "lj-two-site-phase-diagram": "二维三角晶格声子稳定性（Lean 证书）与六势阱壁度量",
         "square-lattice-seven-site-bound": "导电率前沿上游源分支（已汇总至 microstructure-transport-limits）与次半窗口",
-        "pem-load-transfer-audit": "电化学阻抗谱弛豫时间分布（DRT）双频带可辨识性认证",
+        "pem-load-transfer-audit": "电化学阻抗谱弛豫时间分布（DRT）双频带可辨识性认证（已无损汇总至 L2 合集仓）",
         "hubbard-pair-correlated-disorder": "高阶微扰与周期超晶格有限原子读出 Lean 形式化",
     }
     for rname, blist in repos_map.items():
-        if not blist:
-            continue
         lines.append(
             f"| [`{rname}`](https://github.com/{owner}/{rname}/branches/all) | **{len(blist)}** | {repo_notes.get(rname, '延伸研究分支')} |"
         )
 
-    # Section 2: MTL 93 branches grouped by subfield
     if mtl_branches:
         lines.extend(
             [
@@ -605,20 +721,92 @@ def render_branch_map(branches_snapshot: dict[str, Any]) -> str:
                 lines.append(f"| [`{short_name}`]({item['url']}) | {item.get('date', '')} | {headline} |")
             lines.append("")
 
-    # Section 3: Other repos' research branches
-    other_repos = [(r, bl) for r, bl in repos_map.items() if r != "microstructure-transport-limits" and bl]
-    if other_repos:
-        lines.append("## 三、其他研究仓库的延伸分支")
+    other_mat = [(r, bl) for r, bl in repos_map.items() if r != "microstructure-transport-limits" and bl]
+    if other_mat:
+        lines.append("## 三、其余 4 仓的延伸分支")
         lines.append("")
         lines.append("| 仓库 | 分支 | 提交日期 | 核心成果摘要 |")
         lines.append("| :--- | :--- | :--- | :--- |")
-        for rname, blist in other_repos:
+        for rname, blist in other_mat:
             for item in sorted(blist, key=lambda x: (x.get("date", ""), x["name"]), reverse=True):
                 short_name = item["name"].removeprefix("research/")
                 headline = item.get("headline", "").replace("|", "\\|")
-                lines.append(f"| [`{rname}`](https://github.com/{owner}/{rname}) | [`{short_name}`]({item['url']}) | {item.get('date', '')} | {headline} |")
+                lines.append(
+                    f"| [`{rname}`](https://github.com/{owner}/{rname}) | [`{short_name}`]({item['url']}) | {item.get('date', '')} | {headline} |"
+                )
         lines.append("")
 
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def render_all_research_branches(repos: list[dict[str, Any]], branches_snapshot: dict[str, Any]) -> str:
+    """Render full-account research/* branch index across ALL public non-fork repositories."""
+    owner = branches_snapshot.get("owner", "SHIN09-git")
+    mat_set = set(branches_snapshot.get("materials_branch_repos") or [])
+    repos_map: dict[str, list[dict[str, Any]]] = branches_snapshot.get("repos", {})
+    repo_domain = {r["repo"]: r.get("domain", "unclassified") for r in repos}
+    total_all = sum(len(v) for v in repos_map.values())
+    non_mat_entries: list[tuple[str, dict[str, Any]]] = []
+    for rname, blist in sorted(repos_map.items()):
+        if rname not in mat_set:
+            for b in blist:
+                non_mat_entries.append((rname, b))
+
+    lines: list[str] = [
+        f"# 全账号公开研究分支总索引（共 {total_all} 条）",
+        "",
+        f"本页由 [`scripts/build_catalog.py`](../scripts/build_catalog.py) 自动扫描 `SHIN09-git` 下**全部公开非派生仓库**的 `research/*` 分支生成（共覆盖 **{len(repos_map)} 个仓库、{total_all} 条分支**）。注：分支数不直接等同于独立论文或结论数；各分支独立于各自仓库的冻结 `main` 版本。",
+        "",
+        "## 一、各仓库分支汇总",
+        "",
+        "| 领域 | 仓库 | `research/*` 分支数 | 详细入口 |",
+        "| :--- | :--- | :---: | :--- |",
+    ]
+
+    domain_order = ["materials-science", "math-physics", "software"]
+    ordered_repos = sorted(
+        repos_map.keys(),
+        key=lambda r: (
+            domain_order.index(repo_domain.get(r, "z")) if repo_domain.get(r) in domain_order else 99,
+            -len(repos_map[r]),
+            r,
+        ),
+    )
+    for rname in ordered_repos:
+        dom = DOMAIN_LABELS.get(repo_domain.get(rname, ""), repo_domain.get(rname, "未分类"))
+        detail = "[材料 5 仓地图](MATERIALS_BRANCH_MAP.md)" if rname in mat_set else "见下方第二节"
+        lines.append(
+            f"| {dom} | [`{rname}`](https://github.com/{owner}/{rname}/branches/all) | **{len(repos_map[rname])}** | {detail} |"
+        )
+
+    lines.extend(
+        [
+            "",
+            f"## 二、材料 5 仓之外的数理与软件研究分支（共 {len(non_mat_entries)} 条）",
+            "",
+            "| 领域 | 仓库 | 分支 | 领先 `main` 提交数 | 提交日期 | 最新提交摘要 |",
+            "| :--- | :--- | :--- | :---: | :--- | :--- |",
+        ]
+    )
+    non_mat_entries.sort(key=lambda pair: (-(pair[1].get("ahead_by") or 0), pair[0], pair[1]["name"]))
+    for rname, item in non_mat_entries:
+        dom = DOMAIN_LABELS.get(repo_domain.get(rname, ""), repo_domain.get(rname, "未分类"))
+        short_name = item["name"].removeprefix("research/")
+        ahead = str(item["ahead_by"]) if item.get("ahead_by") is not None else "—"
+        headline = item.get("headline", "").replace("|", "\\|")
+        lines.append(
+            f"| {dom} | [`{rname}`](https://github.com/{owner}/{rname}) | [`{short_name}`]({item['url']}) | {ahead} | {item.get('date', '')} | {headline} |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "## 三、材料与凝聚态 5 仓研究分支",
+            "",
+            "- 完整分类清单见 [`docs/MATERIALS_BRANCH_MAP.md`](MATERIALS_BRANCH_MAP.md)；其中 `microstructure-transport-limits`（93 条）与 `pem-load-transfer-audit`（1 条）的全部专题已无损归档至 [materials-identifiability-studies](https://github.com/SHIN09-git/materials-identifiability-studies)。",
+            "",
+        ]
+    )
     return "\n".join(lines).rstrip() + "\n"
 
 
@@ -641,37 +829,72 @@ def render_stats_line(repos: list[dict[str, Any]], l2_studies: list[dict[str, An
     )
     hub_study_total = sum(int(r.get("hub_study_count", 0)) for r in repos)
     total_l2 = hub_study_total if hub_study_total > 0 else len(l2_studies)
-    total_branches = sum(len(v) for v in branches_snapshot.get("repos", {}).values())
-    other_part = f" · 其他新方向 **{other_count}** 个" if other_count else ""
-    extra = f" · L2 专题子研究 **{total_l2}** 项" if total_l2 else ""
-    map_url = f"https://github.com/{owner}/{owner}/blob/main/docs/MATERIALS_BRANCH_MAP.md"
+    total_all_branches = sum(len(v) for v in branches_snapshot.get("repos", {}).values())
+    other_part = f" · 其他方向 **{other_count}** 个" if other_count else ""
+    l2_part = f" · L2 专题 **{total_l2}** 项" if total_l2 else ""
+    all_br_url = f"https://github.com/{owner}/{owner}/blob/main/docs/ALL_RESEARCH_BRANCHES.md"
     return (
-        f"> 当前自动收录：材料学 **{mat_count}** 个 · 数学与物理 **{mp_count}** 个 · "
-        f"软件与 AI 工具 **{sw_count}** 个{other_part}{extra} · [源研究分支 **{total_branches}** 条]({map_url})"
+        f"> 当前自动收录：材料学 **{mat_count}** 仓 · 数学与物理 **{mp_count}** 仓 · "
+        f"软件与 AI 工具 **{sw_count}** 仓{other_part}{l2_part} · [全账号研究分支 **{total_all_branches}** 条]({all_br_url})"
     )
 
 
-def build_all(mode: str, root: Path = ROOT_DIR) -> dict[str, Any]:
+def build_all(mode: str, root: Path = ROOT_DIR, output_dir: Path | None = None) -> dict[str, Any]:
     seed_path = root / "data" / "seed_catalog.json"
-    snapshot_path = root / "data" / "branches_snapshot.json"
-    readme_path = root / "README.md"
-    branch_map_path = root / "docs" / "MATERIALS_BRANCH_MAP.md"
-    catalog_path = root / "catalog.json"
+    live_snapshot_path = root / "data" / "live_repos_snapshot.json"
+    branches_snapshot_path = root / "data" / "branches_snapshot.json"
+    readme_src = root / "README.md"
 
     seed = json.loads(seed_path.read_text(encoding="utf-8"))
+    used_live_snapshot = True
     if mode == "live":
         repos, l2_studies, branches_snapshot = fetch_live_state(seed)
-        snapshot_path.write_text(json.dumps(branches_snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        live_snapshot_path.write_text(
+            json.dumps(
+                {
+                    "schema_version": seed.get("schema_version", "1.0"),
+                    "owner": seed["owner"],
+                    "repositories": repos,
+                    "l2_studies": l2_studies,
+                },
+                ensure_ascii=False,
+                indent=2,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+        branches_snapshot_path.write_text(json.dumps(branches_snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     else:
-        repos, l2_studies, branches_snapshot = load_offline_state(seed, snapshot_path)
+        repos, l2_studies, branches_snapshot, used_live_snapshot = load_offline_state(
+            seed, live_snapshot_path, branches_snapshot_path
+        )
+
+    # Safety guard: if offline mode lacks live_repos_snapshot.json, never overwrite production root files
+    target_root = output_dir if output_dir is not None else root
+    if mode == "offline" and not used_live_snapshot and output_dir is None:
+        target_root = root / "preview"
+        print(
+            f"WARN: {live_snapshot_path} not found; writing offline seed preview to {target_root} "
+            "instead of overwriting production README.md.",
+            file=sys.stderr,
+        )
+
+    (target_root / "docs").mkdir(parents=True, exist_ok=True)
+    readme_dst = target_root / "README.md"
+    mat_branch_map_dst = target_root / "docs" / "MATERIALS_BRANCH_MAP.md"
+    all_branch_map_dst = target_root / "docs" / "ALL_RESEARCH_BRANCHES.md"
+    catalog_dst = target_root / "catalog.json"
 
     repos.sort(key=lambda r: (r.get("priority", 500), r.get("repo", "")))
     hub_study_total = sum(int(r.get("hub_study_count", 0)) for r in repos)
+    mat_repo_set = set(branches_snapshot.get("materials_branch_repos") or [])
+    repos_map = branches_snapshot.get("repos") or {}
 
     catalog = {
         "schema_version": seed.get("schema_version", "1.0"),
         "owner": seed["owner"],
         "mode": mode,
+        "used_live_snapshot": used_live_snapshot,
         "counts": {
             "total_original_repos": len(repos),
             "materials_science": sum(1 for r in repos if r.get("domain") == "materials-science"),
@@ -682,25 +905,28 @@ def build_all(mode: str, root: Path = ROOT_DIR) -> dict[str, Any]:
             ),
             "l2_hub_studies": hub_study_total,
             "promoted_l2_studies": len(l2_studies),
-            "tracked_research_branches": sum(len(v) for v in branches_snapshot.get("repos", {}).values()),
+            "materials_tracked_branches": sum(len(v) for k, v in repos_map.items() if k in mat_repo_set),
+            "all_research_branches": sum(len(v) for v in repos_map.values()),
         },
         "repositories": repos,
         "l2_studies": l2_studies,
-        "research_branches": branches_snapshot.get("repos", {}),
+        "research_branches": repos_map,
     }
-    catalog_path.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    catalog_dst.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    branch_map_md = render_branch_map(branches_snapshot)
-    branch_map_path.write_text(branch_map_md, encoding="utf-8")
+    mat_branch_map_dst.write_text(render_materials_branch_map(branches_snapshot), encoding="utf-8")
+    all_branch_map_dst.write_text(render_all_research_branches(repos, branches_snapshot), encoding="utf-8")
 
-    readme = readme_path.read_text(encoding="utf-8")
+    readme = readme_src.read_text(encoding="utf-8")
     readme = replace_marker(readme, "STATS", render_stats_line(repos, l2_studies, branches_snapshot))
+    readme = replace_marker(readme, "HUBS", render_hubs_callout(repos))
     readme = replace_marker(readme, "FEATURED", render_featured_section(repos))
     readme = replace_marker(readme, "MATERIALS-TABLE", render_domain_table(repos, "materials-science", include_verif=True))
+    readme = replace_marker(readme, "MATERIALS-LINKS", render_materials_links(repos, branches_snapshot))
     readme = replace_marker(readme, "MATH-PHYSICS-TABLE", render_domain_table(repos, "math-physics", include_verif=True))
     readme = replace_marker(readme, "SOFTWARE-TABLE", render_domain_table(repos, "software", include_verif=False))
     readme = replace_marker(readme, "UNCLASSIFIED", render_unclassified_section(repos, l2_studies))
-    readme_path.write_text(readme, encoding="utf-8")
+    readme_dst.write_text(readme, encoding="utf-8")
     return catalog
 
 
@@ -708,11 +934,12 @@ def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description="Build SHIN09-git research catalog and profile README.")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--live", action="store_true", help="Query live GitHub API for repos, STUDY.yml, and branches.")
-    group.add_argument("--offline", action="store_true", help="Rebuild deterministically from local data/ snapshots.")
+    group.add_argument("--offline", action="store_true", help="Rebuild deterministically from persisted data/ snapshots.")
+    parser.add_argument("--output-dir", type=Path, default=None, help="Optional preview directory instead of overwriting root.")
     args = parser.parse_args(argv[1:])
 
     mode = "live" if args.live else "offline"
-    catalog = build_all(mode=mode)
+    catalog = build_all(mode=mode, output_dir=args.output_dir)
     ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     print(f"[{ts}] Rebuilt catalog ({mode}): {json.dumps(catalog['counts'], ensure_ascii=False)}")
     return 0

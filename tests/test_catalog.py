@@ -67,10 +67,11 @@ summary_zh: '单引号说明 # 不应被截断'
             "date": "2026-12-24",
             "url": "https://github.com/SHIN09-git/demo-bio-study",
             "latest_release": None,
+            "status": "frozen",
         }
         rendered = build_catalog.render_unclassified_section([extra_repo], [])
         self.assertIn("## 其他方向 · `biology`", rendered)
-        self.assertIn("demo-bio-study", rendered)
+        self.assertIn("已冻结（未打 Release）", rendered)
 
     def test_rejects_invalid_fields(self) -> None:
         bad = {
@@ -103,9 +104,23 @@ class TestBranchClassification(unittest.TestCase):
         ]
         self.assertEqual(unclassified, [], f"Unexpected unclassified branches: {unclassified}")
 
+    def test_all_account_branches_include_non_materials_repos(self) -> None:
+        snap = ROOT / "data" / "branches_snapshot.json"
+        if not snap.exists():
+            self.skipTest("branches_snapshot.json not yet generated")
+        data = json.loads(snap.read_text(encoding="utf-8"))
+        all_count = sum(len(v) for v in data["repos"].values())
+        self.assertGreaterEqual(all_count, 107)
+        self.assertIn("contact-process-matrix-obstruction", data["repos"])
 
-class TestOfflineBuildIdempotency(unittest.TestCase):
-    def test_offline_build_in_tempdir_is_idempotent(self) -> None:
+
+class TestOfflineParityAndSafety(unittest.TestCase):
+    def test_offline_matches_live_snapshot_and_is_idempotent(self) -> None:
+        live_snap = ROOT / "data" / "live_repos_snapshot.json"
+        if not live_snap.exists():
+            self.skipTest("live_repos_snapshot.json not yet generated")
+        live_catalog = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
+
         with tempfile.TemporaryDirectory() as tmp:
             dst = Path(tmp) / "repo"
             shutil.copytree(ROOT / "data", dst / "data")
@@ -114,17 +129,38 @@ class TestOfflineBuildIdempotency(unittest.TestCase):
 
             cat1 = build_catalog.build_all(mode="offline", root=dst)
             readme1 = (dst / "README.md").read_text(encoding="utf-8")
-            map1 = (dst / "docs" / "MATERIALS_BRANCH_MAP.md").read_text(encoding="utf-8")
-            json1 = (dst / "catalog.json").read_text(encoding="utf-8")
+            mat1 = (dst / "docs" / "MATERIALS_BRANCH_MAP.md").read_text(encoding="utf-8")
+            all1 = (dst / "docs" / "ALL_RESEARCH_BRANCHES.md").read_text(encoding="utf-8")
 
             cat2 = build_catalog.build_all(mode="offline", root=dst)
             self.assertEqual(cat1, cat2)
             self.assertEqual(readme1, (dst / "README.md").read_text(encoding="utf-8"))
-            self.assertEqual(map1, (dst / "docs" / "MATERIALS_BRANCH_MAP.md").read_text(encoding="utf-8"))
-            self.assertEqual(json1, (dst / "catalog.json").read_text(encoding="utf-8"))
-            self.assertEqual(cat1["counts"]["materials_science"], 6)
-            self.assertEqual(cat1["counts"]["math_physics"], 9)
-            self.assertEqual(cat1["counts"]["software"], 7)
+            self.assertEqual(mat1, (dst / "docs" / "MATERIALS_BRANCH_MAP.md").read_text(encoding="utf-8"))
+            self.assertEqual(all1, (dst / "docs" / "ALL_RESEARCH_BRANCHES.md").read_text(encoding="utf-8"))
+
+            # Strict online vs offline parity check
+            self.assertEqual(cat1["counts"], live_catalog["counts"])
+            self.assertEqual([r["repo"] for r in cat1["repositories"]], [r["repo"] for r in live_catalog["repositories"]])
+            self.assertGreaterEqual(cat1["counts"]["total_original_repos"], 23)
+            self.assertGreaterEqual(cat1["counts"]["materials_science"], 7)
+            self.assertGreaterEqual(cat1["counts"]["l2_hub_studies"], 755)
+
+    def test_missing_live_snapshot_writes_to_preview_without_overwriting_readme(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            dst = Path(tmp) / "repo"
+            shutil.copytree(ROOT / "data", dst / "data")
+            shutil.copytree(ROOT / "docs", dst / "docs")
+            shutil.copy2(ROOT / "README.md", dst / "README.md")
+            snap = dst / "data" / "live_repos_snapshot.json"
+            if snap.exists():
+                snap.unlink()
+            sentinel = (dst / "README.md").read_text(encoding="utf-8")
+
+            cat = build_catalog.build_all(mode="offline", root=dst)
+            self.assertFalse(cat["used_live_snapshot"])
+            # Production README must remain untouched; preview/README.md receives output
+            self.assertEqual((dst / "README.md").read_text(encoding="utf-8"), sentinel)
+            self.assertTrue((dst / "preview" / "README.md").is_file())
 
 
 if __name__ == "__main__":

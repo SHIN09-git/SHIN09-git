@@ -43,7 +43,10 @@
 ## 三、本地校验与目录重建
 
 ```bash
-python3 scripts/validate_study.py templates/STUDY.yml
-python3 scripts/build_catalog.py --offline
-python3 scripts/build_catalog.py --live   # 需配置 GITHUB_TOKEN 或已登录 gh CLI
+python3 scripts/validate_study.py templates/STUDY.yml data/seed_catalog.json
+python3 scripts/build_catalog.py --offline                     # 复用 data/live_repos_snapshot.json 与在线模式保持完全一致
+python3 scripts/build_catalog.py --offline --output-dir preview # 写入预览目录，不改动正式首页
+python3 scripts/build_catalog.py --live                        # 需配置 GITHUB_TOKEN 或已登录 gh CLI，并同步刷新快照
 ```
+
+> 若本地缺少 `data/live_repos_snapshot.json`，`--offline` 会自动输出到 `preview/` 而不是覆盖正式 `README.md`，避免漏掉在线发现的新仓库与 L2 专题库。

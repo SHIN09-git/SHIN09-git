@@ -1,7 +1,7 @@
 {
   "owner": "SHIN09-git",
   "schema_version": "1.0",
-  "tracked_branch_repos": [
+  "materials_branch_repos": [
     "microstructure-transport-limits",
     "lj-two-site-phase-diagram",
     "square-lattice-seven-site-bound",
@@ -22,11 +22,13 @@
       "level": "L1",
       "status": "frozen",
       "date": "2026-12-16",
-      "updated": "2026-12-21",
+      "updated": "2026-12-24",
       "priority": 1,
       "promoted": true,
       "verification": ["python-exact", "integer-certificate"],
       "entry": "transport/zh.md",
+      "reproduce_entry": "transport/REPRODUCE.md",
+      "featured_pitch_zh": "256³ 仅改 24 体素、8 点统计几乎重合却导电率差 >54.83 倍；附 <1%/3% 定位稀疏探测证书。",
       "summary_zh": "256³ 周期复合材料仅改 24 体素、双相双渗流同最小割、8 点统计总变差 0.001144% 却电导率差 >54.83 倍（含容差 >38.48 倍），并给出 <1%/3% 定位稀疏探测证书。"
     },
     {
@@ -39,11 +41,13 @@
       "level": "L1",
       "status": "frozen",
       "date": "2026-12-13",
-      "updated": "2026-12-18",
+      "updated": "2026-12-24",
       "priority": 2,
       "promoted": true,
       "verification": ["interval-certificate", "lean4"],
-      "entry": "README.md",
+      "entry": "output/pdf/two-site-landscape.pdf",
+      "reproduce_entry": "REPRODUCE.md",
+      "featured_pitch_zh": "零温全局相图、非仿射弛豫降剪切能垒 48.60%、任意 N 排滑移极限（0.738115…）与区间证明。",
       "summary_zh": "两篇完整预印本（23 页 + 26 页）：零温全局相图、4/5 类势能面驻点、非仿射弛豫降剪切能垒 48.60%、任意 N 排滑移精确极限（0.738115…）及小角相变豪斯多夫维数（0.485904）。"
     },
     {
@@ -60,7 +64,9 @@
       "priority": 3,
       "promoted": true,
       "verification": ["lean4", "empirical-audit", "python-exact"],
-      "entry": "README.md",
+      "entry": "output/pdf/obelix_error_floor_audit.pdf",
+      "reproduce_entry": "REPRODUCIBILITY.md",
+      "featured_pitch_zh": "复现 0.4078 dex 组内 MAD，以 Lean 4 证明并溯源 LATP 文献区间说明其不能充当通用 ML 误差下限。",
       "summary_zh": "复现 0.4078 dex 组内 MAD，以 Lean 4 证明并结合 LATP 文献溯源说明其不能直接作为通用 ML 预测误差下限（全集/测试集组内常数最小 MAE 仅 0.083/0.030）。"
     },
     {
@@ -75,7 +81,7 @@
       "date": "2026-11-29",
       "updated": "2026-12-16",
       "priority": 4,
-      "promoted": true,
+      "promoted": false,
       "verification": ["python-exact", "simulation"],
       "entry": "README.md",
       "summary_zh": "证明全距离两点 + 7 点统计预测二元方格交换降能概率的锐界为 5/64，含 168 条淬火分相模拟与 2D 三分之一窗口导电率反例（也是微结构输运旗舰仓的上游源研究）。"
@@ -124,11 +130,13 @@
       "level": "L1",
       "status": "frozen",
       "date": "2026-10-22",
-      "updated": "2026-12-18",
+      "updated": "2026-12-24",
       "priority": 10,
       "promoted": true,
       "verification": ["lean4", "python-exact"],
-      "entry": "README.md",
+      "entry": "paper/manuscript.pdf",
+      "reproduce_entry": "reproducibility/README.md",
+      "featured_pitch_zh": "18 页 Zenodo 预印本（DOI 10.5281/zenodo.23552352）+ Lean 4 证明，给出二阶解离核闭式表达与关闭判据。",
       "summary_zh": "18 页 Zenodo 预印本（DOI 10.5281/zenodo.23552352）+ Lean 4 证明：推导二阶解离核闭式表达、高通无序关闭窗口与端点幂律。"
     },
     {
@@ -158,7 +166,7 @@
       "level": "L1",
       "status": "frozen",
       "date": "2026-11-21",
-      "updated": "2026-12-18",
+      "updated": "2026-12-24",
       "priority": 12,
       "promoted": false,
       "verification": ["lean4", "interval-certificate"],
@@ -175,7 +183,7 @@
       "level": "L1",
       "status": "frozen",
       "date": "2026-11-21",
-      "updated": "2026-12-18",
+      "updated": "2026-12-24",
       "priority": 13,
       "promoted": false,
       "verification": ["lean4", "interval-certificate"],
@@ -192,7 +200,7 @@
       "level": "L1",
       "status": "frozen",
       "date": "2026-11-21",
-      "updated": "2026-12-18",
+      "updated": "2026-12-24",
       "priority": 14,
       "promoted": false,
       "verification": ["lean4", "python-exact"],
@@ -209,7 +217,7 @@
       "level": "L1",
       "status": "frozen",
       "date": "2026-11-21",
-      "updated": "2026-12-18",
+      "updated": "2026-12-24",
       "priority": 15,
       "promoted": false,
       "verification": ["python-exact"],
@@ -243,11 +251,11 @@
       "level": "L1",
       "status": "frozen",
       "date": "2026-11-26",
-      "updated": "2026-12-18",
+      "updated": "2026-12-24",
       "priority": 17,
       "promoted": false,
       "verification": ["python-exact"],
-      "entry": "README.md",
+      "entry": "START-HERE.md",
       "summary_zh": "针对 arXiv:2611.34924v1 第 4.4 节跃迁振幅与第 5.2 节闭粘合有限维论证的独立复现检验。"
     },
     {
@@ -260,7 +268,7 @@
       "level": "L1",
       "status": "frozen",
       "date": "2026-10-22",
-      "updated": "2026-12-18",
+      "updated": "2026-12-24",
       "priority": 18,
       "promoted": false,
       "verification": ["python-exact"],
@@ -279,7 +287,7 @@
       "date": "2026-12-12",
       "updated": "2026-12-17",
       "priority": 20,
-      "promoted": true,
+      "promoted": false,
       "verification": ["empirical-audit"],
       "entry": "README.md",
       "summary_zh": "检验模型能否自主管理下一轮上下文的可恢复运行时，含小说工作台、软件工程与账册实验的预登记与复现数据。"

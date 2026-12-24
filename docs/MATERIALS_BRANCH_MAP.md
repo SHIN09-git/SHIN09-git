@@ -1,17 +1,17 @@
-# 材料学延伸研究分支总地图（自动索引）
+# 材料学与凝聚态 5 仓源分支地图（自动索引）
 
-本页由 [`scripts/build_catalog.py`](../scripts/build_catalog.py) 自动生成，集中索引各材料学及交叉研究仓库中尚未合入 `main` 的 **100 条 `research/*` 专题分支**，避免新成果“隐身”在分支列表中。
+本页由 [`scripts/build_catalog.py`](../scripts/build_catalog.py) 自动生成，索引已跟踪的 **5 个材料/凝聚态仓库**中尚未合入 `main` 的 **100 条 `research/*` 源分支**。全账号全部公开项目的 **107 条**研究分支见 [`docs/ALL_RESEARCH_BRANCHES.md`](ALL_RESEARCH_BRANCHES.md)。
 
-> **说明**：各分支均对应独立问题、假设与复现脚本，不代表已合入对应仓库 `main` 冻结预印本。拟对外宣传或长期维护的专题，建议按 [三层归档制度](STUDY_SCHEMA.md) 迁入 L2 专题合集仓 `main` 或升级为 L1 独立仓。
+> **说明**：`microstructure-transport-limits`（93 条）与 `pem-load-transfer-audit`（1 条）的 94 条分支内容已无损汇总至 L2 合集仓 [materials-identifiability-studies](https://github.com/SHIN09-git/materials-identifiability-studies)。本页保留全部原始分支直达入口与跨仓对照。
 
-## 一、总览统计
+## 一、5 仓总览
 
 | 仓库 | `research/*` 分支数 | 主线主题 |
 | :--- | :---: | :--- |
-| [`microstructure-transport-limits`](https://github.com/SHIN09-git/microstructure-transport-limits/branches/all) | **93** | 多物理场微结构表征与反演可辨识性集群（多孔/电化学/力学/热/扩散） |
+| [`microstructure-transport-limits`](https://github.com/SHIN09-git/microstructure-transport-limits/branches/all) | **93** | 多物理场微结构表征与反演可辨识性集群（已无损汇总至 L2 合集仓） |
 | [`lj-two-site-phase-diagram`](https://github.com/SHIN09-git/lj-two-site-phase-diagram/branches/all) | **2** | 二维三角晶格声子稳定性（Lean 证书）与六势阱壁度量 |
 | [`square-lattice-seven-site-bound`](https://github.com/SHIN09-git/square-lattice-seven-site-bound/branches/all) | **2** | 导电率前沿上游源分支（已汇总至 microstructure-transport-limits）与次半窗口 |
-| [`pem-load-transfer-audit`](https://github.com/SHIN09-git/pem-load-transfer-audit/branches/all) | **1** | 电化学阻抗谱弛豫时间分布（DRT）双频带可辨识性认证 |
+| [`pem-load-transfer-audit`](https://github.com/SHIN09-git/pem-load-transfer-audit/branches/all) | **1** | 电化学阻抗谱弛豫时间分布（DRT）双频带可辨识性认证（已无损汇总至 L2 合集仓） |
 | [`hubbard-pair-correlated-disorder`](https://github.com/SHIN09-git/hubbard-pair-correlated-disorder/branches/all) | **2** | 高阶微扰与周期超晶格有限原子读出 Lean 形式化 |
 
 ## 二、`microstructure-transport-limits` 多物理场专题分支（共 93 条）
@@ -134,7 +134,7 @@
 | [`electrothermal-harmonic-geometry-20261220`](https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/electrothermal-harmonic-geometry-20261220) | 2026-12-20 | Establish sharp integral contrast threshold for thermal hotspot infer… |
 | [`collocated-thermal-wave-20261220`](https://github.com/SHIN09-git/microstructure-transport-limits/tree/research/collocated-thermal-wave-20261220) | 2026-12-20 | Add contact-robust phase-only volumetric Cattaneo test |
 
-## 三、其他研究仓库的延伸分支
+## 三、其余 4 仓的延伸分支
 
 | 仓库 | 分支 | 提交日期 | 核心成果摘要 |
 | :--- | :--- | :--- | :--- |

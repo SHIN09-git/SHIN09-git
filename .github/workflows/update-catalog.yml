@@ -31,14 +31,17 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/build_catalog.py --live
 
+      - name: Re-run unit tests against live-rebuilt state
+        run: python3 -m unittest discover -s tests -v
+
       - name: Commit updated catalog if changed
         run: |
-          if git diff --quiet -- README.md catalog.json docs/MATERIALS_BRANCH_MAP.md data/branches_snapshot.json; then
+          if git diff --quiet -- README.md catalog.json docs/MATERIALS_BRANCH_MAP.md docs/ALL_RESEARCH_BRANCHES.md data/branches_snapshot.json data/live_repos_snapshot.json; then
             echo "No catalog changes detected."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md catalog.json docs/MATERIALS_BRANCH_MAP.md data/branches_snapshot.json
-          git commit -m "chore(catalog): sync research index and branch map"
+          git add README.md catalog.json docs/MATERIALS_BRANCH_MAP.md docs/ALL_RESEARCH_BRANCHES.md data/branches_snapshot.json data/live_repos_snapshot.json
+          git commit -m "chore(catalog): sync research index, snapshots, and branch maps"
           git push
