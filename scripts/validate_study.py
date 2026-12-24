@@ -174,6 +174,11 @@ def validate_study_dict(entry: dict[str, Any], source: str = "<memory>") -> list
     if not isinstance(promoted, bool):
         errors.append(f"{source}: promoted must be boolean true/false")
 
+    for opt_str in ("title_en", "summary_en", "entry", "entry_en", "entry_zh"):
+        val = entry.get(opt_str)
+        if val is not None and not isinstance(val, str):
+            errors.append(f"{source}: {opt_str} must be a string")
+
     studies_dirs = entry.get("studies_dirs")
     if studies_dirs is not None:
         if not isinstance(studies_dirs, list) or not all(isinstance(x, str) and x for x in studies_dirs):

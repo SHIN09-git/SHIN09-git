@@ -21,6 +21,7 @@
         "integer-certificate"
       ],
       "entry": "transport/zh.md",
+      "entry_en": "README.md",
       "reproduce_entry": "transport/REPRODUCE.md",
       "featured_links": [
         {
@@ -32,8 +33,20 @@
           "url": "transport/REPRODUCE.md"
         }
       ],
+      "featured_links_en": [
+        {
+          "label": "Overview",
+          "url": "README.md"
+        },
+        {
+          "label": "Reproduce",
+          "url": "transport/REPRODUCE.md"
+        }
+      ],
       "featured_pitch_zh": "在两相电导率相差 100 万倍的周期模型中，两个 256³ 样本仅有 24 个体素不同，有效电导率之比却超过 54.83。",
+      "featured_pitch_en": "In a periodic two-phase model with 10⁶:1 local phase contrast, two 256³ cells differ at only 24 voxels yet have an effective conductivity ratio strictly above 54.83.",
       "summary_zh": "256³ 周期复合材料仅改 24 体素、双相双渗流同最小割、8 点统计总变差 0.001144% 却电导率差 >54.83 倍（含容差 >38.48 倍），并给出 <1%/3% 定位稀疏探测证书。",
+      "summary_en": "Two 256³ bipercolating periodic cells with matched volume fraction, winding cuts, and 8-point TV distance 3/262144 still differ by >54.83× in effective conductivity at 10⁶ contrast (>38.48× under perturbation), with <1%/3% registered sparse-probe certificates.",
       "metadata_source": "seed_catalog",
       "url": "https://github.com/SHIN09-git/microstructure-transport-limits",
       "default_branch": "main",
@@ -53,7 +66,7 @@
       "repo": "lj-two-site-phase-diagram",
       "id": "mat-lj-two-site-phase-diagram",
       "title_zh": "二维 Lennard–Jones 二原子晶体相图、驻点与滑移能垒",
-      "title_en": "Scale-relaxed planar two-site Lennard-Jones ground states",
+      "title_en": "Scale-relaxed planar two-site Lennard–Jones ground states",
       "domain": "materials-science",
       "subfield": "crystallography",
       "level": "L1",
@@ -68,6 +81,7 @@
         "lean4"
       ],
       "entry": "output/pdf/two-site-landscape.pdf",
+      "entry_en": "output/pdf/two-site-landscape.pdf",
       "reproduce_entry": "REPRODUCE.md",
       "featured_links": [
         {
@@ -79,8 +93,20 @@
           "url": "REPRODUCE.md"
         }
       ],
+      "featured_links_en": [
+        {
+          "label": "Preprint (PDF)",
+          "url": "output/pdf/two-site-landscape.pdf"
+        },
+        {
+          "label": "Reproduce",
+          "url": "REPRODUCE.md"
+        }
+      ],
       "featured_pitch_zh": "对任意给定的二维晶胞形状，同时优化胞内两个原子的相对位置和晶胞整体尺度，给出零温基态的全局相图。",
+      "featured_pitch_en": "Global zero-temperature ground-state phase diagram for any planar two-site Lennard–Jones unit cell with both relative atomic shift and overall scale relaxed.",
       "summary_zh": "两篇完整预印本（23 页 + 26 页）：零温全局相图、4/5 类势能面驻点、非仿射弛豫降剪切能垒 48.60%、任意 N 排滑移精确极限（0.738115…）及小角相变豪斯多夫维数（0.485904）。",
+      "summary_en": "Two full English preprints (23 pp + 26 pp) with interval certificates: global ground-state phase diagram, stationary-point classification, 48.60% non-affine shear-barrier drop, exact N-row slip limit (0.738115…), and small-angle switching Hausdorff dimension (0.485904).",
       "metadata_source": "seed_catalog",
       "url": "https://github.com/SHIN09-git/lj-two-site-phase-diagram",
       "default_branch": "main",
@@ -116,6 +142,7 @@
         "python-exact"
       ],
       "entry": "output/pdf/obelix_error_floor_audit.pdf",
+      "entry_en": "README.en.md",
       "reproduce_entry": "REPRODUCIBILITY.md",
       "featured_links": [
         {
@@ -127,8 +154,20 @@
           "url": "REPRODUCIBILITY.md"
         }
       ],
+      "featured_links_en": [
+        {
+          "label": "Paper (PDF)",
+          "url": "output/pdf/obelix_error_floor_audit.pdf"
+        },
+        {
+          "label": "Reproduce",
+          "url": "REPRODUCIBILITY.md"
+        }
+      ],
       "featured_pitch_zh": "复现 OBELiX 重复记录中相对组内中位数的平均绝对偏差（0.4078 dex），并说明为什么仅凭这个数无法推出通用的预测误差下限。",
+      "featured_pitch_en": "Reproduces the 0.4078 dex mean absolute deviation around group medians in OBELiX repeated records and explains why that statistic alone does not imply a universal prediction-error floor.",
       "summary_zh": "复现 0.4078 dex 组内 MAD，以 Lean 4 证明并结合 LATP 文献溯源说明其不能直接作为通用 ML 预测误差下限（全集/测试集组内常数最小 MAE 仅 0.083/0.030）。",
+      "summary_en": "Reproduces the 0.4078 dex within-group MAD in OBELiX, proves via Lean 4 and a LATP source case why it does not identify a universal ML error floor (exact group-constant min MAE is 0.083 overall / 0.030 on test).",
       "metadata_source": "seed_catalog",
       "url": "https://github.com/SHIN09-git/obelix-error-floor-audit",
       "default_branch": "main",
@@ -162,7 +201,9 @@
         "simulation"
       ],
       "entry": "README.md",
+      "entry_en": "README.md",
       "summary_zh": "证明全距离两点 + 7 点统计预测二元方格交换降能概率的锐界为 5/64，含 168 条淬火分相模拟与 2D 三分之一窗口导电率反例（也是微结构输运旗舰仓的上游源研究）。",
+      "summary_en": "Proves a sharp 5/64 minimax absolute error bound for predicting downhill nearest-neighbor exchange from all-distance pair and 7-site local statistics, with 168 quench trajectories and 2D one-third-window conductivity counterexamples.",
       "metadata_source": "seed_catalog",
       "url": "https://github.com/SHIN09-git/square-lattice-seven-site-bound",
       "default_branch": "main",
@@ -196,7 +237,9 @@
         "python-exact"
       ],
       "entry": "README.md",
+      "entry_en": "README.en.md",
       "summary_zh": "基于 2,376 万行长期运行数据（Pt/C、PtBlack、PtNano、Reference）揭示高载仿射映射随漂移持续低估、弱于时间基线，并延伸至 EIS-DRT 双频可辨识性认证。",
+      "summary_en": "Audits 23.76M-row PEM electrolysis trajectories (Pt/C, PtBlack, PtNano, Reference): fixed high-load affine maps systematically underpredict late low-load H₂ crossover and underperform simple time baselines; evaluates sparse recalibration limits.",
       "metadata_source": "seed_catalog",
       "url": "https://github.com/SHIN09-git/pem-load-transfer-audit",
       "default_branch": "main",
@@ -229,7 +272,9 @@
         "python-exact"
       ],
       "entry": "README.md",
+      "entry_en": "README.en.md",
       "summary_zh": "在 441 电极/48 元素组合上执行防泄漏分组验证与置换对照，以可复现负结果证伪“HER 前测可稳定改善 CO 法拉第效率预测与筛选”。",
+      "summary_en": "Leakage-controlled grouped evaluation across 441 electrode pairs (48 elemental families) in OCx24; reproducible negative result showing HER premeasurement does not reliably improve CO Faradaic efficiency prediction.",
       "metadata_source": "seed_catalog",
       "url": "https://github.com/SHIN09-git/ocx24-her-co-selectivity",
       "default_branch": "main",
@@ -263,8 +308,10 @@
         "python-exact"
       ],
       "entry": "paper/manuscript.pdf",
+      "entry_en": "README.md",
       "reproduce_entry": "reproducibility/README.md",
       "summary_zh": "18 页 Zenodo 预印本（DOI 10.5281/zenodo.23552352）+ Lean 4 证明：推导二阶解离核闭式表达、高通无序关闭窗口与端点幂律。",
+      "summary_en": "18-page Zenodo preprint (DOI 10.5281/zenodo.23552352) with Lean 4 proofs: closed-form second-order dissociation kernel, high-pass disorder closure windows, and endpoint power laws in a 1D Bose–Hubbard chain.",
       "metadata_source": "seed_catalog",
       "url": "https://github.com/SHIN09-git/hubbard-pair-correlated-disorder",
       "default_branch": "main",
@@ -297,7 +344,9 @@
         "simulation"
       ],
       "entry": "README.md",
+      "entry_en": "README.md",
       "summary_zh": "给出纯后向反射到全开参考图的精确约化、三维多端扩散计数条纹公式，并以 367 万无序样本与 Lean 证明核验。",
+      "summary_en": "Exact pathwise reduction for pure retroreflection (verified in Lean 4), 3D multiterminal diffusive stripe formulas, and locally preregistered numerical checks across 3.67M disorder environments.",
       "metadata_source": "seed_catalog",
       "url": "https://github.com/SHIN09-git/mirror3d-partial-ports",
       "default_branch": "main",
@@ -330,7 +379,9 @@
         "interval-certificate"
       ],
       "entry": "README.md",
+      "entry_en": "dyadic-mean-square-english.pdf",
       "summary_zh": "素数定理误差的二进均方界，附 Lean 4 形式化证书与可复现区间计算。",
+      "summary_en": "Bilingual preprint establishing a dyadic mean-square bound for the prime-counting error, with Lean 4 certificates and reproducible interval computations.",
       "metadata_source": "seed_catalog",
       "url": "https://github.com/SHIN09-git/dyadic-prime-mean-square",
       "default_branch": "main",
@@ -364,6 +415,7 @@
         "interval-certificate"
       ],
       "entry": "paper-chinese.pdf",
+      "entry_en": "paper-english.pdf",
       "featured_links": [
         {
           "label": "中文论文",
@@ -374,8 +426,20 @@
           "url": "https://github.com/SHIN09-git/prime-error-moment-oscillation#proof-and-verification"
         }
       ],
+      "featured_links_en": [
+        {
+          "label": "English Paper",
+          "url": "paper-english.pdf"
+        },
+        {
+          "label": "Proof & Verification",
+          "url": "https://github.com/SHIN09-git/prime-error-moment-oscillation#proof-and-verification"
+        }
+      ],
       "featured_pitch_zh": "以黎曼 ζ 函数的非平凡零点均在临界线上为前提，对任意 p > 0 和固定 r > 1，当 X → ∞ 时，ψ(x)−x 在 [X, rX] 上的归一化 p 阶绝对矩的极限点构成一个非退化闭区间（零点性质为外部输入，Lean 核验部分论证）。",
+      "featured_pitch_en": "Assuming all nontrivial zeros of ζ lie on the critical line, for any p > 0 and fixed r > 1, the limit points of normalized p-th absolute moments of ψ(x) − x on [X, rX] as X → ∞ form a nondegenerate closed interval (zero hypothesis is an external input; Lean verifies part of the argument).",
       "summary_zh": "素数定理误差高阶矩的双语预印本、Lean 证明与可复现四阶矩证书。",
+      "summary_en": "Bilingual preprint on subsequential limits and oscillation of normalized higher moments of the prime-counting error, with Lean 4 proofs and fourth-moment certificates.",
       "metadata_source": "seed_catalog",
       "url": "https://github.com/SHIN09-git/prime-error-moment-oscillation",
       "default_branch": "main",
@@ -408,7 +472,9 @@
         "python-exact"
       ],
       "entry": "README.md",
+      "entry_en": "paper-english.pdf",
       "summary_zh": "短区间素数计数符号关联的双语预印本、Lean 证明与严格数值核验。",
+      "summary_en": "Bilingual preprint on short-interval prime-counting sign correlations and first reversals, with Lean 4 proofs and rigorous numerical checks.",
       "metadata_source": "seed_catalog",
       "url": "https://github.com/SHIN09-git/prime-sign-correlations",
       "default_branch": "main",
@@ -427,7 +493,7 @@
       "repo": "contact-process-matrix-obstruction",
       "id": "math-contact-process-matrix-obstruction",
       "title_zh": "一维接触过程存活证书的二维矩阵乘积排除定理",
-      "title_en": "Two-dimensional matrix-product survival certificates for the 1D contact process",
+      "title_en": "Matrix-product survival certificate obstructions for the 1D contact process",
       "domain": "math-physics",
       "subfield": "probability",
       "level": "L1",
@@ -441,6 +507,7 @@
         "python-exact"
       ],
       "entry": "two_state_obstruction.pdf",
+      "entry_en": "two_state_obstruction.pdf",
       "featured_links": [
         {
           "label": "二维原稿",
@@ -451,8 +518,20 @@
           "url": "https://github.com/SHIN09-git/contact-process-matrix-obstruction/tree/b498df6813ced28896fa2ff883e8dbec24cf5f11/supplements/finite-state-exclusion"
         }
       ],
+      "featured_links_en": [
+        {
+          "label": "2D Note (PDF)",
+          "url": "two_state_obstruction.pdf"
+        },
+        {
+          "label": "Finite-Dim Supplement (Snapshot)",
+          "url": "https://github.com/SHIN09-git/contact-process-matrix-obstruction/tree/b498df6813ced28896fa2ff883e8dbec24cf5f11/supplements/finite-state-exclusion"
+        }
+      ],
       "featured_pitch_zh": "对采用固定填充边界和两个固定矩阵的一类存活证书，原稿排除了二维情形，续稿将排除结果推广到任意有限维（仅排除此类证书，不能据此断言接触过程灭绝）。",
+      "featured_pitch_en": "For survival certificates built from fixed padding boundaries and two fixed matrices, the original note rules out 2D certificates and the supplement extends the obstruction to arbitrary finite dimension (excludes this certificate class only; does not prove extinction).",
       "summary_zh": "关于一维接触过程有统一上界次调和存活证书的二维矩阵乘积排除定理双语数学短文。",
+      "summary_en": "Bilingual mathematical note excluding two-dimensional matrix-product survival certificates for the 1D contact process, with pinned finite-dimensional supplement snapshots.",
       "metadata_source": "seed_catalog",
       "url": "https://github.com/SHIN09-git/contact-process-matrix-obstruction",
       "default_branch": "main",
@@ -484,7 +563,9 @@
         "python-exact"
       ],
       "entry": "README.md",
+      "entry_en": "README.md",
       "summary_zh": "接续 unsolved-science PR #3406（PHYS-0005），证明弱二次惩罚与逐点梯度上限下 Alcubierre 曲速壁负能量降幅的渐近阶与保留率。",
+      "summary_en": "Follow-up to unsolved-science PR #3406 (PHYS-0005): matching asymptotic orders for weak quadratic gradient penalties and exact leading coefficient for pointwise gradient caps on a fixed-sphere Alcubierre wall.",
       "metadata_source": "seed_catalog",
       "url": "https://github.com/SHIN09-git/warp-wall-regularization",
       "default_branch": "main",
@@ -515,7 +596,9 @@
         "python-exact"
       ],
       "entry": "START-HERE.md",
+      "entry_en": "README.md",
       "summary_zh": "针对 arXiv:2611.34924v1 第 4.4 节跃迁振幅与第 5.2 节闭粘合有限维论证的独立复现检验。",
+      "summary_en": "Independent numerical and formal reproducibility studies of arXiv:2611.34924v1 Section 4.4 transition amplitudes and Section 5.2 closed gluing / finite-dimensionality arguments.",
       "metadata_source": "seed_catalog",
       "url": "https://github.com/SHIN09-git/null-cone-quantum-gravity-verification",
       "default_branch": "main",
@@ -547,7 +630,9 @@
         "python-exact"
       ],
       "entry": "README.md",
+      "entry_en": "README.en.md",
       "summary_zh": "面向 OpenAI #109 整数乘法下界框架的一份源码绑定二次筛选与精确回退审计。",
+      "summary_en": "Source-bound quadratic screening and exact-fallback timing audit for an integer-multiplication pricing invoice under the OpenAI #109 framework.",
       "metadata_source": "seed_catalog",
       "url": "https://github.com/SHIN09-git/integer-mult-screening-audit",
       "default_branch": "main",
@@ -565,7 +650,7 @@
       "repo": "Context-Diet",
       "id": "sw-context-diet",
       "title_zh": "Context-Diet：可恢复的自主上下文管理运行时与预登记实验",
-      "title_en": "Context-Diet: autonomous context management runtime and preregistered benchmarks",
+      "title_en": "Context-Diet: autonomous context-management runtime and preregistered benchmarks",
       "domain": "software",
       "subfield": "ai-runtime",
       "level": "L1",
@@ -578,7 +663,9 @@
         "empirical-audit"
       ],
       "entry": "README.md",
+      "entry_en": "README.md",
       "summary_zh": "检验模型能否自主管理下一轮上下文的可恢复运行时，含小说工作台、软件工程与账册实验的预登记与复现数据。",
+      "summary_en": "Resumable autonomous context-management runtime testing whether LLMs can budget their own next-turn context, with preregistered experiments and replay data (Chinese docs).",
       "metadata_source": "seed_catalog",
       "url": "https://github.com/SHIN09-git/Context-Diet",
       "default_branch": "main",
@@ -603,7 +690,9 @@
       "promoted": false,
       "verification": [],
       "entry": "README.md",
+      "entry_en": "README.md",
       "summary_zh": "“你在玩这一关，AI 在做下一关”的流式像素 RPG 原型，含本机开玩、离线回放与计时实验。",
+      "summary_en": "Streaming AI-generated pixel RPG prototype where the next level is prepared while the player plays the current one, with offline replays and timing benchmarks (Chinese UI/docs).",
       "metadata_source": "seed_catalog",
       "url": "https://github.com/SHIN09-git/riverside-journal-community",
       "default_branch": "main",
@@ -637,7 +726,9 @@
       "promoted": false,
       "verification": [],
       "entry": "README.md",
+      "entry_en": "README.md",
       "summary_zh": "支持章节、角色、伏笔、审稿与修订管理的本地优先 AI 长篇创作工作台。",
+      "summary_en": "Local-first AI workbench for long-form fiction: chapters, characters, foreshadowing, review, and revision tracking (Chinese UI/docs).",
       "metadata_source": "seed_catalog",
       "url": "https://github.com/SHIN09-git/novel",
       "default_branch": "main",
@@ -662,7 +753,9 @@
       "promoted": false,
       "verification": [],
       "entry": "README.md",
+      "entry_en": "README.md",
       "summary_zh": "本地优先的中文文档管理、AI 起草与可复用写作规范构建工具。",
+      "summary_en": "Local-first Chinese document management, AI drafting, and reusable style-rule workbench (Chinese UI/docs).",
       "metadata_source": "seed_catalog",
       "url": "https://github.com/SHIN09-git/doc-manager",
       "default_branch": "main",
@@ -687,7 +780,9 @@
       "promoted": false,
       "verification": [],
       "entry": "README.md",
+      "entry_en": "README.md",
       "summary_zh": "从多篇同类中文文档中提炼可复用写作规则的 Codex Skill。",
+      "summary_en": "Codex skill that distills reusable writing rules from a corpus of similar Chinese documents (Chinese docs).",
       "metadata_source": "seed_catalog",
       "url": "https://github.com/SHIN09-git/zhibiren-skill-builder",
       "default_branch": "main",
@@ -712,7 +807,9 @@
       "promoted": false,
       "verification": [],
       "entry": "README.md",
+      "entry_en": "README.md",
       "summary_zh": "基于 Next.js、Prisma 与 SQLite 的本地 AI 摄影棚，支持 Mock 与 OpenAI 图像生成。",
+      "summary_en": "Local Next.js + Prisma + SQLite AI photoshoot studio supporting mock and OpenAI image generation (Chinese UI/docs).",
       "metadata_source": "seed_catalog",
       "url": "https://github.com/SHIN09-git/AI-Photoshoots-from-Home",
       "default_branch": "main",
@@ -737,7 +834,9 @@
       "promoted": false,
       "verification": [],
       "entry": "README.md",
+      "entry_en": "README.md",
       "summary_zh": "固定步长模拟、生命周期与自动化测试的 Godot 4.7.1 养蚁观察游戏灰盒。",
+      "summary_en": "Godot 4.7.1 ant-colony observation game graybox with fixed-timestep simulation and automated tests (Chinese docs).",
       "metadata_source": "seed_catalog",
       "url": "https://github.com/SHIN09-git/nut",
       "default_branch": "main",
@@ -750,14 +849,14 @@
     {
       "id": "mat-identifiability-studies-hub",
       "title_zh": "材料微结构表征与多物理场反演可辨识性专题库",
-      "title_en": "Materials Microstructure & Multiphysics Identifiability Studies (L2 Hub)",
+      "title_en": "Materials Microstructure & Multiphysics Identifiability Studies",
       "domain": "materials-science",
       "subfield": "micro-transport",
       "level": "L2-hub",
       "status": "active",
       "date": "2026-12-20",
       "updated": "2026-12-24",
-      "promoted": true,
+      "promoted": false,
       "verification": [
         "python-exact",
         "lean4"
@@ -767,6 +866,8 @@
         "studies"
       ],
       "entry": "README.md",
+      "entry_zh": "README.zh.md",
+      "summary_en": "Lossless L2 research hub organizing multiphysics identifiability and microstructure-inverse studies across porous transport, diffusion/grain boundaries, mechanics/metamaterials, electrochemistry, and thermal/phonon problems.",
       "summary_zh": "持续收录材料微结构表征与多物理场反演专题研究（多孔 Stokes/Knudsen、扩散/晶界/CT、力学超材料/断裂、电化学/电池、热/声子/热电），原样保留全部内部互链与溯源信息。",
       "metadata_source": "STUDY.yml",
       "repo": "materials-identifiability-studies",
@@ -789,30 +890,35 @@
       "hub_subfields": [
         {
           "id": "diffusion-microstructure-inverse",
+          "title_en": "Diffusion, Grain Boundaries, Arrhenius & Microstructure Inverse",
           "title_zh": "扩散、晶界、Arrhenius、微结构 CT 与深度反演",
           "count": 307,
           "index_path": "index/diffusion-microstructure-inverse.md"
         },
         {
           "id": "mechanics-metamaterials-fracture",
+          "title_en": "Mechanics, Metamaterials, Fracture & Indentation",
           "title_zh": "力学超材料（拉胀/五模）、断裂、压痕与粘弹性",
           "count": 147,
           "index_path": "index/mechanics-metamaterials-fracture.md"
         },
         {
           "id": "electrochemistry-batteries",
+          "title_en": "Electrochemistry, Batteries, Impedance & Separators",
           "title_zh": "电池、电化学阻抗（MIEC/PITT/DVA/DRT）与隔膜/电解液",
           "count": 105,
           "index_path": "index/electrochemistry-batteries.md"
         },
         {
           "id": "porous-stokes-knudsen",
+          "title_en": "Porous Media, Stokes Permeability, TPMS & Knudsen Transport",
           "title_zh": "多孔介质、Stokes 渗透率、TPMS 与 Knudsen 气体输运",
           "count": 98,
           "index_path": "index/porous-stokes-knudsen.md"
         },
         {
           "id": "thermal-phonon-thermoelectric",
+          "title_en": "Thermal Transport, Phonon MFP, Thermoelectrics & Spectral Inverse",
           "title_zh": "热输运、声子平均自由程、热电与谱反演",
           "count": 98,
           "index_path": "index/thermal-phonon-thermoelectric.md"

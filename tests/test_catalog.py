@@ -25,15 +25,23 @@ class TestValidateStudy(unittest.TestCase):
         self.assertEqual(study["domain"], "materials-science")
         self.assertEqual(study["verification"], ["python-exact"])
         self.assertIs(study["promoted"], False)
+        self.assertTrue(study.get("title_en"))
+        self.assertTrue(study.get("summary_en"))
 
     def test_seed_catalog_is_valid(self) -> None:
-        errors = validate_study.validate_seed_catalog(ROOT / "data" / "seed_catalog.json")
+        seed_path = ROOT / "data" / "seed_catalog.json"
+        errors = validate_study.validate_seed_catalog(seed_path)
         self.assertEqual(errors, [])
+        seed = json.loads(seed_path.read_text(encoding="utf-8"))
+        for item in seed["repositories"]:
+            self.assertTrue(item.get("title_en"), f"Missing title_en in {item['repo']}")
+            self.assertTrue(item.get("summary_en"), f"Missing summary_en in {item['repo']}")
 
     def test_block_list_and_quotes(self) -> None:
         raw = """
 # comment line
 id: test-2026-demo
+title_en: "Title with: colon and # hash"
 title_zh: "带冒号: 和 # 井号的标题"
 domain: biology
 subfield: systems-biology
@@ -45,13 +53,16 @@ authors: [JIN HANZHE, Antigravity]
 verification:
   - lean4
   - python-exact
+summary_en: 'Single-quoted summary # not truncated'
 summary_zh: '单引号说明 # 不应被截断'
 """
         parsed = validate_study.parse_study_yaml(raw)
         self.assertEqual(validate_study.validate_study_dict(parsed), [])
         self.assertEqual(parsed["domain"], "biology")
         self.assertEqual(parsed["authors"], ["JIN HANZHE", "Antigravity"])
+        self.assertEqual(parsed["title_en"], "Title with: colon and # hash")
         self.assertEqual(parsed["title_zh"], "带冒号: 和 # 井号的标题")
+        self.assertEqual(parsed["summary_en"], "Single-quoted summary # not truncated")
         self.assertEqual(parsed["summary_zh"], "单引号说明 # 不应被截断")
         self.assertEqual(parsed["verification"], ["lean4", "python-exact"])
         self.assertIs(parsed["promoted"], True)
@@ -59,9 +70,11 @@ summary_zh: '单引号说明 # 不应被截断'
     def test_extra_domain_renders_dedicated_section(self) -> None:
         extra_repo = {
             "repo": "demo-bio-study",
+            "title_en": "Demo systems biology study",
             "title_zh": "示例生物系统研究",
             "domain": "biology",
             "subfield": "systems-biology",
+            "summary_en": "Auto-generated extra domain section test.",
             "summary_zh": "自动生成新领域分区测试。",
             "verification": ["python-exact"],
             "date": "2026-12-24",
@@ -69,9 +82,13 @@ summary_zh: '单引号说明 # 不应被截断'
             "latest_release": None,
             "status": "frozen",
         }
-        rendered = build_catalog.render_unclassified_section([extra_repo], [])
-        self.assertIn("## 其他方向 · `biology`", rendered)
-        self.assertIn("已冻结（未打 Release）", rendered)
+        rendered_en = build_catalog.render_unclassified_section([extra_repo], [], lang="en")
+        self.assertIn("## Other Domain · `biology`", rendered_en)
+        self.assertIn("Frozen (no release)", rendered_en)
+
+        rendered_zh = build_catalog.render_unclassified_section([extra_repo], [], lang="zh")
+        self.assertIn("## 其他方向 · `biology`", rendered_zh)
+        self.assertIn("已冻结（未打 Release）", rendered_zh)
 
     def test_rejects_invalid_fields(self) -> None:
         bad = {
@@ -126,17 +143,26 @@ class TestOfflineParityAndSafety(unittest.TestCase):
             shutil.copytree(ROOT / "data", dst / "data")
             shutil.copytree(ROOT / "docs", dst / "docs")
             shutil.copy2(ROOT / "README.md", dst / "README.md")
+            shutil.copy2(ROOT / "README.zh.md", dst / "README.zh.md")
 
             cat1 = build_catalog.build_all(mode="offline", root=dst)
             readme1 = (dst / "README.md").read_text(encoding="utf-8")
+            readme_zh1 = (dst / "README.zh.md").read_text(encoding="utf-8")
             mat1 = (dst / "docs" / "MATERIALS_BRANCH_MAP.md").read_text(encoding="utf-8")
             all1 = (dst / "docs" / "ALL_RESEARCH_BRANCHES.md").read_text(encoding="utf-8")
 
             cat2 = build_catalog.build_all(mode="offline", root=dst)
             self.assertEqual(cat1, cat2)
             self.assertEqual(readme1, (dst / "README.md").read_text(encoding="utf-8"))
+            self.assertEqual(readme_zh1, (dst / "README.zh.md").read_text(encoding="utf-8"))
             self.assertEqual(mat1, (dst / "docs" / "MATERIALS_BRANCH_MAP.md").read_text(encoding="utf-8"))
             self.assertEqual(all1, (dst / "docs" / "ALL_RESEARCH_BRANCHES.md").read_text(encoding="utf-8"))
+
+            # Language checks on both generated READMEs
+            self.assertIn("## Selected Highlights", readme1)
+            self.assertIn("Auto-indexed:", readme1)
+            self.assertIn("## 代表成果 / Selected Highlights", readme_zh1)
+            self.assertIn("当前自动收录：", readme_zh1)
 
             # Strict online vs offline parity check
             self.assertEqual(cat1["counts"], live_catalog["counts"])
@@ -145,16 +171,13 @@ class TestOfflineParityAndSafety(unittest.TestCase):
             self.assertGreaterEqual(cat1["counts"]["materials_science"], 7)
             self.assertGreaterEqual(cat1["counts"]["l2_hub_studies"], 755)
 
-    def test_featured_section_has_exact_five_items_and_preserved_urls(self) -> None:
+    def test_featured_section_has_exact_five_items_and_preserved_urls_in_both_languages(self) -> None:
         seed = json.loads((ROOT / "data" / "seed_catalog.json").read_text(encoding="utf-8"))
         repos, _, _, _ = build_catalog.load_offline_state(
             seed,
             ROOT / "data" / "live_repos_snapshot.json",
             ROOT / "data" / "branches_snapshot.json",
         )
-        rendered = build_catalog.render_featured_section(repos)
-        rows = [ln for ln in rendered.splitlines()[2:] if ln.startswith("|")]
-        self.assertEqual(len(rows), 5)
         expected_order = [
             "microstructure-transport-limits",
             "lj-two-site-phase-diagram",
@@ -162,36 +185,45 @@ class TestOfflineParityAndSafety(unittest.TestCase):
             "contact-process-matrix-obstruction",
             "obelix-error-floor-audit",
         ]
-        for row, expected_repo in zip(rows, expected_order):
-            self.assertIn(f"[**{expected_repo}**]", row)
-        self.assertNotIn("hubbard-pair-correlated-disorder", rendered)
-        # Ensure full external URLs are preserved verbatim (not wrapped under /blob/main/)
-        self.assertIn(
-            "(https://github.com/SHIN09-git/prime-error-moment-oscillation#proof-and-verification)",
-            rendered,
-        )
-        self.assertIn(
-            "(https://github.com/SHIN09-git/contact-process-matrix-obstruction/tree/b498df6813ced28896fa2ff883e8dbec24cf5f11/supplements/finite-state-exclusion)",
-            rendered,
-        )
-        self.assertNotIn("/blob/main/https://", rendered)
+        for lang, expected_pdf in (("en", "paper-english.pdf"), ("zh", "paper-chinese.pdf")):
+            rendered = build_catalog.render_featured_section(repos, lang=lang)
+            rows = [ln for ln in rendered.splitlines()[2:] if ln.startswith("|")]
+            self.assertEqual(len(rows), 5, f"Expected 5 featured rows in {lang}")
+            for row, expected_repo in zip(rows, expected_order):
+                self.assertIn(f"[**{expected_repo}**]", row)
+            self.assertNotIn("hubbard-pair-correlated-disorder", rendered)
+            self.assertIn(expected_pdf, rendered)
+            # Ensure full external URLs are preserved verbatim (not wrapped under /blob/main/)
+            self.assertIn(
+                "(https://github.com/SHIN09-git/prime-error-moment-oscillation#proof-and-verification)",
+                rendered,
+            )
+            self.assertIn(
+                "(https://github.com/SHIN09-git/contact-process-matrix-obstruction/tree/b498df6813ced28896fa2ff883e8dbec24cf5f11/supplements/finite-state-exclusion)",
+                rendered,
+            )
+            self.assertNotIn("/blob/main/https://", rendered)
 
-    def test_missing_live_snapshot_writes_to_preview_without_overwriting_readme(self) -> None:
+    def test_missing_live_snapshot_writes_to_preview_without_overwriting_readmes(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             dst = Path(tmp) / "repo"
             shutil.copytree(ROOT / "data", dst / "data")
             shutil.copytree(ROOT / "docs", dst / "docs")
             shutil.copy2(ROOT / "README.md", dst / "README.md")
+            shutil.copy2(ROOT / "README.zh.md", dst / "README.zh.md")
             snap = dst / "data" / "live_repos_snapshot.json"
             if snap.exists():
                 snap.unlink()
-            sentinel = (dst / "README.md").read_text(encoding="utf-8")
+            sentinel_en = (dst / "README.md").read_text(encoding="utf-8")
+            sentinel_zh = (dst / "README.zh.md").read_text(encoding="utf-8")
 
             cat = build_catalog.build_all(mode="offline", root=dst)
             self.assertFalse(cat["used_live_snapshot"])
-            # Production README must remain untouched; preview/README.md receives output
-            self.assertEqual((dst / "README.md").read_text(encoding="utf-8"), sentinel)
+            # Production READMEs must remain untouched; preview/ receives output
+            self.assertEqual((dst / "README.md").read_text(encoding="utf-8"), sentinel_en)
+            self.assertEqual((dst / "README.zh.md").read_text(encoding="utf-8"), sentinel_zh)
             self.assertTrue((dst / "preview" / "README.md").is_file())
+            self.assertTrue((dst / "preview" / "README.zh.md").is_file())
 
 
 if __name__ == "__main__":

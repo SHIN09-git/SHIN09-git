@@ -1,14 +1,15 @@
 # 成果元数据（放在独立仓根目录，或 L2 合集仓各专题子目录）
 id: example-2026-topic-slug
-title_zh: "一句话中文标题（不超过 36 字）"
 title_en: "Concise English title"
-domain: materials-science          # 开放不限，支持任意小写标签（如 materials-science / math-physics / biology / economics / software 等）
+title_zh: "一句话中文标题（不超过 36 字）"
+domain: materials-science          # 开放不限，支持任意小写标签（materials-science / math-physics / biology / economics / software 等）
 subfield: micro-transport          # 自由填写细分方向标签
 level: L1                          # L1 (独立旗舰仓) | L2 (专题子研究) | L2-hub (专题合集仓)
 status: frozen                     # frozen | active | archived
 date: 2026-12-24                   # YYYY-MM-DD（核心成果定稿或首发布日期）
 authors: [JIN HANZHE]              # 可选：支持按实际贡献列入人类与 AI 共同署名
 verification: [python-exact]       # 可选：lean4 | interval-certificate | integer-certificate | python-exact | empirical-audit | simulation
-promoted: false                    # true 时自动出现在个人主页精选/宣传栏
-entry: README.md                   # 主阅读入口相对路径
+promoted: false                    # true 时自动出现在个人主页精选栏
+entry: README.md                   # 主阅读入口相对路径（英文优先；中文入口可另设 entry_zh）
+summary_en: "One-sentence main result and scope boundary in English."
 summary_zh: "一句话核心结论与适用边界（不超过 80 字）。"

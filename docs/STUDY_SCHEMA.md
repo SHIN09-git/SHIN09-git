@@ -29,8 +29,10 @@
 | `authors` | 否 | 字符串列表 | 可选，按实际贡献记录署名（**支持人类与 AI 共同署名**） |
 | `verification` | 否 | 字符串列表 | 可选：`lean4`、`interval-certificate`、`integer-certificate`、`python-exact`、`empirical-audit`、`simulation` |
 | `promoted` | 否 | 布尔值（默认 `false`） | 设为 `true` 时自动高亮进入主页精选/宣传区 |
-| `entry` | 否 | 相对路径（默认 `README.md`） | 读者主阅读入口 |
-| `summary_zh` | 是 | 字符串 | 一句话结论与边界说明 |
+| `entry` | 否 | 相对路径（默认 `README.md`） | 读者主阅读入口（建议优先指向英文入口） |
+| `entry_en` / `entry_zh` | 否 | 相对路径 | 可选双语阅读入口（如仓库默认 `README.md` 为中文时可设 `entry_en: README.en.md`，英文主仓可设 `entry_zh: README.zh.md`） |
+| `summary_en` | 否（推荐） | 字符串 | 英文一句话核心结论与适用边界（缺省时自动回退至 `summary_zh`） |
+| `summary_zh` | 是 | 字符串 | 中文一句话结论与边界说明 |
 | `studies_dirs` | 仅 `L2-hub` | 字符串列表（默认 `[studies]`） | 告诉自动抓取脚本扫描哪些目录下的子研究 `STUDY.yml` |
 
 ### 常见 `subfield` 参考（可自由扩展）
@@ -40,7 +42,9 @@
 - **软件与 AI 工具 (`software`)**：`ai-runtime`、`writing-tools`、`games`、`media-apps`
 - **其他任意新领域**：直接使用清晰的英文小写短横线标签即可（如 `domain: biology`、`subfield: systems-biology`）
 
-## 三、本地校验与目录重建
+## 三、本地校验与双语目录重建
+
+`scripts/build_catalog.py` 会基于同一份元数据同步生成英文主页 [`README.md`](../README.md) 与完整中文主页 [`README.zh.md`](../README.zh.md)（若某项仅提供单语摘要或标题，另一语言自动优雅回退）。
 
 ```bash
 python3 scripts/validate_study.py templates/STUDY.yml data/seed_catalog.json
@@ -49,4 +53,4 @@ python3 scripts/build_catalog.py --offline --output-dir preview # 写入预览�
 python3 scripts/build_catalog.py --live                        # 需配置 GITHUB_TOKEN 或已登录 gh CLI，并同步刷新快照
 ```
 
-> 若本地缺少 `data/live_repos_snapshot.json`，`--offline` 会自动输出到 `preview/` 而不是覆盖正式 `README.md`，避免漏掉在线发现的新仓库与 L2 专题库。
+> 若本地缺少 `data/live_repos_snapshot.json`，`--offline` 会自动输出到 `preview/` 而不是覆盖正式 `README.md` 与 `README.zh.md`，避免漏掉在线发现的新仓库与 L2 专题库。

@@ -1,89 +1,91 @@
 # JIN HANZHE · SHIN09-git
 
-独立研究者（Independent Researcher, Chongqing, China）。本页索引已公开的研究手稿、可复现审计、形式化证明与软件项目，目前涵盖材料科学、数学、物理及 AI 工具等方向。
+[中文主页 / Chinese](https://github.com/SHIN09-git/SHIN09-git/blob/main/README.zh.md) · [L2 Materials Hub](https://github.com/SHIN09-git/materials-identifiability-studies) · [All Research Branches](https://github.com/SHIN09-git/SHIN09-git/blob/main/docs/ALL_RESEARCH_BRANCHES.md) · [`catalog.json`](https://github.com/SHIN09-git/SHIN09-git/blob/main/catalog.json)
+
+Independent Researcher (Chongqing, China). Public index of open research manuscripts, reproducible audits, formal proofs, and software projects currently spanning materials science, mathematics, physics, and AI tools.
 
 <!-- AUTO-STATS:START -->
-> 当前自动收录：材料学 **7** 仓 · 数学与物理 **9** 仓 · 软件与 AI 工具 **7** 仓 · L2 专题 **755** 项 · [全账号研究分支 **107** 条](https://github.com/SHIN09-git/SHIN09-git/blob/main/docs/ALL_RESEARCH_BRANCHES.md)
+> Auto-indexed: Materials Science **7** · Mathematics & Physics **9** · Software & AI **7** · L2 hub studies **755** · [All research branches **107**](https://github.com/SHIN09-git/SHIN09-git/blob/main/docs/ALL_RESEARCH_BRANCHES.md)
 <!-- AUTO-STATS:END -->
 
 <!-- AUTO-HUBS:START -->
-> **专题库直达**：[**materials-identifiability-studies**](https://github.com/SHIN09-git/materials-identifiability-studies)（当前 **755** 项专题，含 5 分区中文入门导读） — 持续收录材料微结构表征与多物理场反演专题研究（多孔 Stokes/Knudsen、扩散/晶界/CT、力学超材料/断裂、电化学/电池、热/声子/热电），原样保留全部内部互链与溯源信息。
+> **L2 Research Hub**: [**materials-identifiability-studies**](https://github.com/SHIN09-git/materials-identifiability-studies) (**755** studies across 5 subfields with bilingual guides) — Lossless L2 research hub organizing multiphysics identifiability and microstructure-inverse studies across porous transport, diffusion/grain boundaries, mechanics/metamaterials, electrochemistry, and thermal/phonon problems.
 <!-- AUTO-HUBS:END -->
 
-> **说明**：除特别注明外，科研仓库均为公开研究稿或审计报告（附离线复现入口与适用边界），尚未经过期刊同行评审。支持透明的人机共同署名，各项目如实记录参与模型与贡献分工。
+> **Note**: Unless stated otherwise, research repositories are public preprints or reproducible audits (with offline reproduction entry points and explicit scope limits), not peer-reviewed journal articles. Transparent human–AI co-authorship is supported; participating models and contributions are documented per project.
 
 ---
 
-## 代表成果 / Selected Highlights
+## Selected Highlights
 
 <!-- AUTO-FEATURED:START -->
-| 方向 | 代表成果（一句话结论） | 论文 / 核验入口 | 状态与日期 |
+| Field | Highlight (One-Line Takeaway) | Paper / Verification | Status & Date |
 | :--- | :--- | :--- | :--- |
-| 微结构—输运极限 | [**microstructure-transport-limits**](https://github.com/SHIN09-git/microstructure-transport-limits)<br>在两相电导率相差 100 万倍的周期模型中，两个 256³ 样本仅有 24 个体素不同，有效电导率之比却超过 54.83。 | [中文导读](https://github.com/SHIN09-git/microstructure-transport-limits/blob/main/transport/zh.md) · [复算说明](https://github.com/SHIN09-git/microstructure-transport-limits/blob/main/transport/REPRODUCE.md) | [`v1.0.0`](https://github.com/SHIN09-git/microstructure-transport-limits/releases/tag/v1.0.0)<br>2026-12-16 |
-| 晶体相图与滑移力学 | [**lj-two-site-phase-diagram**](https://github.com/SHIN09-git/lj-two-site-phase-diagram)<br>对任意给定的二维晶胞形状，同时优化胞内两个原子的相对位置和晶胞整体尺度，给出零温基态的全局相图。 | [英文预印本](https://github.com/SHIN09-git/lj-two-site-phase-diagram/blob/main/output/pdf/two-site-landscape.pdf) · [复算说明](https://github.com/SHIN09-git/lj-two-site-phase-diagram/blob/main/REPRODUCE.md) | [`v1.0.0`](https://github.com/SHIN09-git/lj-two-site-phase-diagram/releases/tag/v1.0.0)<br>2026-12-13 |
-| 解析数论 | [**prime-error-moment-oscillation**](https://github.com/SHIN09-git/prime-error-moment-oscillation)<br>以黎曼 ζ 函数的非平凡零点均在临界线上为前提，对任意 p > 0 和固定 r > 1，当 X → ∞ 时，ψ(x)−x 在 [X, rX] 上的归一化 p 阶绝对矩的极限点构成一个非退化闭区间（零点性质为外部输入，Lean 核验部分论证）。 | [中文论文](https://github.com/SHIN09-git/prime-error-moment-oscillation/blob/main/paper-chinese.pdf) · [核验范围及复算说明](https://github.com/SHIN09-git/prime-error-moment-oscillation#proof-and-verification) | 已冻结（未打 Release）<br>2026-11-21 |
-| 概率论 | [**contact-process-matrix-obstruction**](https://github.com/SHIN09-git/contact-process-matrix-obstruction)<br>对采用固定填充边界和两个固定矩阵的一类存活证书，原稿排除了二维情形，续稿将排除结果推广到任意有限维（仅排除此类证书，不能据此断言接触过程灭绝）。 | [二维原稿](https://github.com/SHIN09-git/contact-process-matrix-obstruction/blob/main/two_state_obstruction.pdf) · [有限维续稿（研究快照）](https://github.com/SHIN09-git/contact-process-matrix-obstruction/tree/b498df6813ced28896fa2ff883e8dbec24cf5f11/supplements/finite-state-exclusion) | 已冻结（未打 Release）<br>2026-11-21 |
-| 材料信息学审计 | [**obelix-error-floor-audit**](https://github.com/SHIN09-git/obelix-error-floor-audit)<br>复现 OBELiX 重复记录中相对组内中位数的平均绝对偏差（0.4078 dex），并说明为什么仅凭这个数无法推出通用的预测误差下限。 | [英文短文](https://github.com/SHIN09-git/obelix-error-floor-audit/blob/main/output/pdf/obelix_error_floor_audit.pdf) · [复算说明](https://github.com/SHIN09-git/obelix-error-floor-audit/blob/main/REPRODUCIBILITY.md) | [`v1.0.0`](https://github.com/SHIN09-git/obelix-error-floor-audit/releases/tag/v1.0.0)<br>2026-10-22 |
+| Microstructure–transport | [**microstructure-transport-limits**](https://github.com/SHIN09-git/microstructure-transport-limits)<br>In a periodic two-phase model with 10⁶:1 local phase contrast, two 256³ cells differ at only 24 voxels yet have an effective conductivity ratio strictly above 54.83. | [Overview](https://github.com/SHIN09-git/microstructure-transport-limits) · [Reproduce](https://github.com/SHIN09-git/microstructure-transport-limits/blob/main/transport/REPRODUCE.md) | [`v1.0.0`](https://github.com/SHIN09-git/microstructure-transport-limits/releases/tag/v1.0.0)<br>2026-12-16 |
+| Crystal phases & slip | [**lj-two-site-phase-diagram**](https://github.com/SHIN09-git/lj-two-site-phase-diagram)<br>Global zero-temperature ground-state phase diagram for any planar two-site Lennard–Jones unit cell with both relative atomic shift and overall scale relaxed. | [Preprint (PDF)](https://github.com/SHIN09-git/lj-two-site-phase-diagram/blob/main/output/pdf/two-site-landscape.pdf) · [Reproduce](https://github.com/SHIN09-git/lj-two-site-phase-diagram/blob/main/REPRODUCE.md) | [`v1.0.0`](https://github.com/SHIN09-git/lj-two-site-phase-diagram/releases/tag/v1.0.0)<br>2026-12-13 |
+| Analytic number theory | [**prime-error-moment-oscillation**](https://github.com/SHIN09-git/prime-error-moment-oscillation)<br>Assuming all nontrivial zeros of ζ lie on the critical line, for any p > 0 and fixed r > 1, the limit points of normalized p-th absolute moments of ψ(x) − x on [X, rX] as X → ∞ form a nondegenerate closed interval (zero hypothesis is an external input; Lean verifies part of the argument). | [English Paper](https://github.com/SHIN09-git/prime-error-moment-oscillation/blob/main/paper-english.pdf) · [Proof & Verification](https://github.com/SHIN09-git/prime-error-moment-oscillation#proof-and-verification) | Frozen (no release)<br>2026-11-21 |
+| Probability | [**contact-process-matrix-obstruction**](https://github.com/SHIN09-git/contact-process-matrix-obstruction)<br>For survival certificates built from fixed padding boundaries and two fixed matrices, the original note rules out 2D certificates and the supplement extends the obstruction to arbitrary finite dimension (excludes this certificate class only; does not prove extinction). | [2D Note (PDF)](https://github.com/SHIN09-git/contact-process-matrix-obstruction/blob/main/two_state_obstruction.pdf) · [Finite-Dim Supplement (Snapshot)](https://github.com/SHIN09-git/contact-process-matrix-obstruction/tree/b498df6813ced28896fa2ff883e8dbec24cf5f11/supplements/finite-state-exclusion) | Frozen (no release)<br>2026-11-21 |
+| Materials informatics | [**obelix-error-floor-audit**](https://github.com/SHIN09-git/obelix-error-floor-audit)<br>Reproduces the 0.4078 dex mean absolute deviation around group medians in OBELiX repeated records and explains why that statistic alone does not imply a universal prediction-error floor. | [Paper (PDF)](https://github.com/SHIN09-git/obelix-error-floor-audit/blob/main/output/pdf/obelix_error_floor_audit.pdf) · [Reproduce](https://github.com/SHIN09-git/obelix-error-floor-audit/blob/main/REPRODUCIBILITY.md) | [`v1.0.0`](https://github.com/SHIN09-git/obelix-error-floor-audit/releases/tag/v1.0.0)<br>2026-10-22 |
 <!-- AUTO-FEATURED:END -->
 
 ---
 
-## 一、材料学研究 / Materials Science
+## 1. Materials Science
 
-涵盖计算材料理论极限（微结构均质化电导率、二元合金交换与分相、二维 Lennard–Jones 晶体相图与非仿射滑移）与能源材料数据基准审计（固态锂离子电解质 OBELiX、PEM 水电解 MEA、CO₂RR 电催化剂 OCx24）。
+Computational theory of microstructure–property limits, crystal energy landscapes, and reproducible audits of experimental energy-materials benchmarks (solid-state electrolytes, PEM electrolysis, and CO₂RR electrocatalysts).
 
 <!-- AUTO-MATERIALS-TABLE:START -->
-| 仓库与成果 | 子方向 | 核心内容 | 验证与版本/状态 | 日期 |
+| Repository & Study | Subfield | Core Result | Verification & Status | Date |
 | :--- | :--- | :--- | :--- | :--- |
-| [**microstructure-transport-limits**](https://github.com/SHIN09-git/microstructure-transport-limits)<br>2D/3D 微结构—宏观电导率极限与稀疏探测证书 | 微结构—输运极限 | 256³ 周期复合材料仅改 24 体素、双相双渗流同最小割、8 点统计总变差 0.001144% 却电导率差 >54.83 倍（含容差 >38.48 倍），并给出 <1%/3% 定位稀疏探测证书。 | 精确复算 · 整数证书<br>[`v1.0.0`](https://github.com/SHIN09-git/microstructure-transport-limits/releases/tag/v1.0.0) | 2026-12-16 |
-| [**lj-two-site-phase-diagram**](https://github.com/SHIN09-git/lj-two-site-phase-diagram)<br>二维 Lennard–Jones 二原子晶体相图、驻点与滑移能垒 | 晶体相图与滑移力学 | 两篇完整预印本（23 页 + 26 页）：零温全局相图、4/5 类势能面驻点、非仿射弛豫降剪切能垒 48.60%、任意 N 排滑移精确极限（0.738115…）及小角相变豪斯多夫维数（0.485904）。 | 区间证书 · Lean 4<br>[`v1.0.0`](https://github.com/SHIN09-git/lj-two-site-phase-diagram/releases/tag/v1.0.0) | 2026-12-13 |
-| [**obelix-error-floor-audit**](https://github.com/SHIN09-git/obelix-error-floor-audit)<br>固态锂离子电解质数据库 OBELiX 误差下限审计（MARD-01） | 材料信息学审计 | 复现 0.4078 dex 组内 MAD，以 Lean 4 证明并结合 LATP 文献溯源说明其不能直接作为通用 ML 预测误差下限（全集/测试集组内常数最小 MAE 仅 0.083/0.030）。 | Lean 4 · 数据审计 · 精确复算<br>[`v1.0.0`](https://github.com/SHIN09-git/obelix-error-floor-audit/releases/tag/v1.0.0) | 2026-10-22 |
-| [**square-lattice-seven-site-bound**](https://github.com/SHIN09-git/square-lattice-seven-site-bound)<br>二元方格交换降能概率 5/64 锐界、淬火分相与 1/3 窗口导电率反例 | 微结构—输运极限 | 证明全距离两点 + 7 点统计预测二元方格交换降能概率的锐界为 5/64，含 168 条淬火分相模拟与 2D 三分之一窗口导电率反例（也是微结构输运旗舰仓的上游源研究）。 | 精确复算 · 数值模拟<br>[`v1.3.0`](https://github.com/SHIN09-git/square-lattice-seven-site-bound/releases/tag/v1.3.0) | 2026-11-29 |
-| [**pem-load-transfer-audit**](https://github.com/SHIN09-git/pem-load-transfer-audit)<br>PEM 水电解跨负载氢渗透预测与再校准审计（GRC_LoadTransfer_01） | 电化学与能源材料 | 基于 2,376 万行长期运行数据（Pt/C、PtBlack、PtNano、Reference）揭示高载仿射映射随漂移持续低估、弱于时间基线，并延伸至 EIS-DRT 双频可辨识性认证。 | 数据审计 · 精确复算<br>[`v1.0.0`](https://github.com/SHIN09-git/pem-load-transfer-audit/releases/tag/v1.0.0) | 2026-10-22 |
-| [**ocx24-her-co-selectivity**](https://github.com/SHIN09-git/ocx24-her-co-selectivity)<br>CO₂RR 电催化剂 OCx24：HER 前测对 CO 选择性预测的增量审计 | 电化学与能源材料 | 在 441 电极/48 元素组合上执行防泄漏分组验证与置换对照，以可复现负结果证伪“HER 前测可稳定改善 CO 法拉第效率预测与筛选”。 | 数据审计 · 精确复算<br>[`v1.0.0`](https://github.com/SHIN09-git/ocx24-her-co-selectivity/releases/tag/v1.0.0) | 2026-10-22 |
-| [**materials-identifiability-studies**](https://github.com/SHIN09-git/materials-identifiability-studies)<br>材料微结构表征与多物理场反演可辨识性专题库（755 项） | 微结构—输运极限 | 持续收录材料微结构表征与多物理场反演专题研究（多孔 Stokes/Knudsen、扩散/晶界/CT、力学超材料/断裂、电化学/电池、热/声子/热电），原样保留全部内部互链与溯源信息。 | 精确复算 · Lean 4<br>L2 合集 · 755 项 | 2026-12-20 |
+| [**microstructure-transport-limits**](https://github.com/SHIN09-git/microstructure-transport-limits)<br>Continuum conductivity limits from microstructure data | Microstructure–transport | Two 256³ bipercolating periodic cells with matched volume fraction, winding cuts, and 8-point TV distance 3/262144 still differ by >54.83× in effective conductivity at 10⁶ contrast (>38.48× under perturbation), with <1%/3% registered sparse-probe certificates. | Exact replay · Integer cert.<br>[`v1.0.0`](https://github.com/SHIN09-git/microstructure-transport-limits/releases/tag/v1.0.0) | 2026-12-16 |
+| [**lj-two-site-phase-diagram**](https://github.com/SHIN09-git/lj-two-site-phase-diagram) · [PDF](https://github.com/SHIN09-git/lj-two-site-phase-diagram/blob/main/output/pdf/two-site-landscape.pdf)<br>Scale-relaxed planar two-site Lennard–Jones ground states | Crystal phases & slip | Two full English preprints (23 pp + 26 pp) with interval certificates: global ground-state phase diagram, stationary-point classification, 48.60% non-affine shear-barrier drop, exact N-row slip limit (0.738115…), and small-angle switching Hausdorff dimension (0.485904). | Interval cert. · Lean 4<br>[`v1.0.0`](https://github.com/SHIN09-git/lj-two-site-phase-diagram/releases/tag/v1.0.0) | 2026-12-13 |
+| [**obelix-error-floor-audit**](https://github.com/SHIN09-git/obelix-error-floor-audit) · [EN docs](https://github.com/SHIN09-git/obelix-error-floor-audit/blob/main/README.en.md)<br>Reproducible audit of repeated-composition dispersion in OBELiX | Materials informatics | Reproduces the 0.4078 dex within-group MAD in OBELiX, proves via Lean 4 and a LATP source case why it does not identify a universal ML error floor (exact group-constant min MAE is 0.083 overall / 0.030 on test). | Lean 4 · Data audit · Exact replay<br>[`v1.0.0`](https://github.com/SHIN09-git/obelix-error-floor-audit/releases/tag/v1.0.0) | 2026-10-22 |
+| [**square-lattice-seven-site-bound**](https://github.com/SHIN09-git/square-lattice-seven-site-bound)<br>Sharp 5/64 minimax bound for downhill nearest-neighbor exchange on the square lattice | Microstructure–transport | Proves a sharp 5/64 minimax absolute error bound for predicting downhill nearest-neighbor exchange from all-distance pair and 7-site local statistics, with 168 quench trajectories and 2D one-third-window conductivity counterexamples. | Exact replay · Simulation<br>[`v1.3.0`](https://github.com/SHIN09-git/square-lattice-seven-site-bound/releases/tag/v1.3.0) | 2026-11-29 |
+| [**pem-load-transfer-audit**](https://github.com/SHIN09-git/pem-load-transfer-audit) · [EN docs](https://github.com/SHIN09-git/pem-load-transfer-audit/blob/main/README.en.md)<br>Reproducible audit of high-to-low-load prediction in PEM water electrolysis | Electrochemistry & energy | Audits 23.76M-row PEM electrolysis trajectories (Pt/C, PtBlack, PtNano, Reference): fixed high-load affine maps systematically underpredict late low-load H₂ crossover and underperform simple time baselines; evaluates sparse recalibration limits. | Data audit · Exact replay<br>[`v1.0.0`](https://github.com/SHIN09-git/pem-load-transfer-audit/releases/tag/v1.0.0) | 2026-10-22 |
+| [**ocx24-her-co-selectivity**](https://github.com/SHIN09-git/ocx24-her-co-selectivity) · [EN docs](https://github.com/SHIN09-git/ocx24-her-co-selectivity/blob/main/README.en.md)<br>Reproducible grouped evaluation of HER premeasurement in OCx24 | Electrochemistry & energy | Leakage-controlled grouped evaluation across 441 electrode pairs (48 elemental families) in OCx24; reproducible negative result showing HER premeasurement does not reliably improve CO Faradaic efficiency prediction. | Data audit · Exact replay<br>[`v1.0.0`](https://github.com/SHIN09-git/ocx24-her-co-selectivity/releases/tag/v1.0.0) | 2026-10-22 |
+| [**materials-identifiability-studies**](https://github.com/SHIN09-git/materials-identifiability-studies)<br>Materials Microstructure & Multiphysics Identifiability Studies (755 studies) | Microstructure–transport | Lossless L2 research hub organizing multiphysics identifiability and microstructure-inverse studies across porous transport, diffusion/grain boundaries, mechanics/metamaterials, electrochemistry, and thermal/phonon problems. | Exact replay · Lean 4<br>L2 Hub · 755 studies | 2026-12-20 |
 <!-- AUTO-MATERIALS-TABLE:END -->
 
 <!-- AUTO-MATERIALS-LINKS:START -->
-- **L2 专题合集仓**：[**materials-identifiability-studies**](https://github.com/SHIN09-git/materials-identifiability-studies)（当前收录 **755** 项多物理场专题，按 5 个子方向提供目录与中文入门导读）。
-- **材料学 5 仓源分支地图**：[`docs/MATERIALS_BRANCH_MAP.md`](https://github.com/SHIN09-git/SHIN09-git/blob/main/docs/MATERIALS_BRANCH_MAP.md)（已跟踪 5 个材料/凝聚态仓共 **100** 条 `research/*` 分支）。
-- **全账号研究分支总索引**：[`docs/ALL_RESEARCH_BRANCHES.md`](https://github.com/SHIN09-git/SHIN09-git/blob/main/docs/ALL_RESEARCH_BRANCHES.md)（覆盖全部公开非派生仓共 **107** 条 `research/*` 分支）。
+- **L2 Research Hub**: [**materials-identifiability-studies**](https://github.com/SHIN09-git/materials-identifiability-studies) (currently **755** multiphysics studies organized across 5 subfields with bilingual starter guides).
+- **5-Repo Materials Source Branch Map**: [`docs/MATERIALS_BRANCH_MAP.md`](https://github.com/SHIN09-git/SHIN09-git/blob/main/docs/MATERIALS_BRANCH_MAP.md) (5 tracked materials / condensed-matter repos, **100** `research/*` branches).
+- **Full-Account Research Branches Index**: [`docs/ALL_RESEARCH_BRANCHES.md`](https://github.com/SHIN09-git/SHIN09-git/blob/main/docs/ALL_RESEARCH_BRANCHES.md) (all public non-fork repos, **107** `research/*` branches).
 <!-- AUTO-MATERIALS-LINKS:END -->
 
 ---
 
-## 二、数学与理论物理 / Mathematics & Theoretical Physics
+## 2. Mathematics & Theoretical Physics
 
-包括强关联无序晶格（Bose–Hubbard）、三维 Lorentz 镜无序输运、素数定理误差（Lean 4）、接触过程、固定球舱曲速壁正则化与量子引力/整数乘法独立审计。
+Correlated-disorder lattice dynamics (Bose–Hubbard), 3D Lorentz mirror transport, prime-number-theorem error bounds (Lean 4), 1D contact-process obstructions, warp-wall regularization, and independent reproducibility audits.
 
 <!-- AUTO-MATH-PHYSICS-TABLE:START -->
-| 仓库与成果 | 子方向 | 核心内容 | 验证与版本/状态 | 日期 |
+| Repository & Study | Subfield | Core Result | Verification & Status | Date |
 | :--- | :--- | :--- | :--- | :--- |
-| [**hubbard-pair-correlated-disorder**](https://github.com/SHIN09-git/hubbard-pair-correlated-disorder)<br>空间关联无序晶格中 Hubbard 束缚对的二阶解离（Zenodo 预印本） | 凝聚态多体 | 18 页 Zenodo 预印本（DOI 10.5281/zenodo.23552352）+ Lean 4 证明：推导二阶解离核闭式表达、高通无序关闭窗口与端点幂律。 | Lean 4 · 精确复算<br>[`v1.0.0`](https://github.com/SHIN09-git/hubbard-pair-correlated-disorder/releases/tag/v1.0.0) | 2026-10-22 |
-| [**mirror3d-partial-ports**](https://github.com/SHIN09-git/mirror3d-partial-ports)<br>三维 Lorentz 镜模型的纯后向反射约化与部分端口穿越涨落 | 统计物理与无序输运 | 给出纯后向反射到全开参考图的精确约化、三维多端扩散计数条纹公式，并以 367 万无序样本与 Lean 证明核验。 | Lean 4 · 数值模拟<br>[`v1.0.0`](https://github.com/SHIN09-git/mirror3d-partial-ports/releases/tag/v1.0.0) | 2026-11-03 |
-| [**dyadic-prime-mean-square**](https://github.com/SHIN09-git/dyadic-prime-mean-square)<br>素数定理误差的二进均方界（Lean 4 证书） | 解析数论 | 素数定理误差的二进均方界，附 Lean 4 形式化证书与可复现区间计算。 | Lean 4 · 区间证书<br>已冻结（未打 Release） | 2026-11-21 |
-| [**prime-error-moment-oscillation**](https://github.com/SHIN09-git/prime-error-moment-oscillation)<br>素数定理误差的高阶矩与振荡（双语预印本 + Lean 证明） | 解析数论 | 素数定理误差高阶矩的双语预印本、Lean 证明与可复现四阶矩证书。 | Lean 4 · 区间证书<br>已冻结（未打 Release） | 2026-11-21 |
-| [**prime-sign-correlations**](https://github.com/SHIN09-git/prime-sign-correlations)<br>从短区间素数计数符号关联恢复素数幂 | 解析数论 | 短区间素数计数符号关联的双语预印本、Lean 证明与严格数值核验。 | Lean 4 · 精确复算<br>已冻结（未打 Release） | 2026-11-21 |
-| [**contact-process-matrix-obstruction**](https://github.com/SHIN09-git/contact-process-matrix-obstruction)<br>一维接触过程存活证书的二维矩阵乘积排除定理 | 概率论 | 关于一维接触过程有统一上界次调和存活证书的二维矩阵乘积排除定理双语数学短文。 | 精确复算<br>已冻结（未打 Release） | 2026-11-21 |
-| [**warp-wall-regularization**](https://github.com/SHIN09-git/warp-wall-regularization)<br>固定球舱曲速壁的极点奇性与梯度正则化代价 | 引力与相对论 | 接续 unsolved-science PR #3406（PHYS-0005），证明弱二次惩罚与逐点梯度上限下 Alcubierre 曲速壁负能量降幅的渐近阶与保留率。 | 精确复算<br>已冻结（未打 Release） | 2026-12-06 |
-| [**null-cone-quantum-gravity-verification**](https://github.com/SHIN09-git/null-cone-quantum-gravity-verification)<br>arXiv:2611.34924v1 独立复现审计（跃迁振幅与闭粘合） | 引力与相对论 | 针对 arXiv:2611.34924v1 第 4.4 节跃迁振幅与第 5.2 节闭粘合有限维论证的独立复现检验。 | 精确复算<br>[`v0.3.0-rc.1`](https://github.com/SHIN09-git/null-cone-quantum-gravity-verification/releases/tag/v0.3.0-rc.1) | 2026-11-26 |
-| [**integer-mult-screening-audit**](https://github.com/SHIN09-git/integer-mult-screening-audit)<br>整数乘法定价发票的二次筛选与精确回退审计 | 算法复杂度 | 面向 OpenAI #109 整数乘法下界框架的一份源码绑定二次筛选与精确回退审计。 | 精确复算<br>[`v1.0.0`](https://github.com/SHIN09-git/integer-mult-screening-audit/releases/tag/v1.0.0) | 2026-10-22 |
+| [**hubbard-pair-correlated-disorder**](https://github.com/SHIN09-git/hubbard-pair-correlated-disorder)<br>Second-order dissociation of a Hubbard bound pair in a correlated lattice potential | Condensed matter | 18-page Zenodo preprint (DOI 10.5281/zenodo.23552352) with Lean 4 proofs: closed-form second-order dissociation kernel, high-pass disorder closure windows, and endpoint power laws in a 1D Bose–Hubbard chain. | Lean 4 · Exact replay<br>[`v1.0.0`](https://github.com/SHIN09-git/hubbard-pair-correlated-disorder/releases/tag/v1.0.0) | 2026-10-22 |
+| [**mirror3d-partial-ports**](https://github.com/SHIN09-git/mirror3d-partial-ports)<br>Pure retroreflection and partial-port crossing fluctuations in the 3D Lorentz mirror model | Statistical physics | Exact pathwise reduction for pure retroreflection (verified in Lean 4), 3D multiterminal diffusive stripe formulas, and locally preregistered numerical checks across 3.67M disorder environments. | Lean 4 · Simulation<br>[`v1.0.0`](https://github.com/SHIN09-git/mirror3d-partial-ports/releases/tag/v1.0.0) | 2026-11-03 |
+| [**dyadic-prime-mean-square**](https://github.com/SHIN09-git/dyadic-prime-mean-square) · [PDF](https://github.com/SHIN09-git/dyadic-prime-mean-square/blob/main/dyadic-mean-square-english.pdf)<br>A dyadic mean-square bound in the prime number theorem | Analytic number theory | Bilingual preprint establishing a dyadic mean-square bound for the prime-counting error, with Lean 4 certificates and reproducible interval computations. | Lean 4 · Interval cert.<br>Frozen (no release) | 2026-11-21 |
+| [**prime-error-moment-oscillation**](https://github.com/SHIN09-git/prime-error-moment-oscillation) · [PDF](https://github.com/SHIN09-git/prime-error-moment-oscillation/blob/main/paper-english.pdf)<br>Higher moments of the prime number theorem error | Analytic number theory | Bilingual preprint on subsequential limits and oscillation of normalized higher moments of the prime-counting error, with Lean 4 proofs and fourth-moment certificates. | Lean 4 · Interval cert.<br>Frozen (no release) | 2026-11-21 |
+| [**prime-sign-correlations**](https://github.com/SHIN09-git/prime-sign-correlations) · [PDF](https://github.com/SHIN09-git/prime-sign-correlations/blob/main/paper-english.pdf)<br>Recovering prime powers from sign correlations in short prime-counting intervals | Analytic number theory | Bilingual preprint on short-interval prime-counting sign correlations and first reversals, with Lean 4 proofs and rigorous numerical checks. | Lean 4 · Exact replay<br>Frozen (no release) | 2026-11-21 |
+| [**contact-process-matrix-obstruction**](https://github.com/SHIN09-git/contact-process-matrix-obstruction) · [PDF](https://github.com/SHIN09-git/contact-process-matrix-obstruction/blob/main/two_state_obstruction.pdf)<br>Matrix-product survival certificate obstructions for the 1D contact process | Probability | Bilingual mathematical note excluding two-dimensional matrix-product survival certificates for the 1D contact process, with pinned finite-dimensional supplement snapshots. | Exact replay<br>Frozen (no release) | 2026-11-21 |
+| [**warp-wall-regularization**](https://github.com/SHIN09-git/warp-wall-regularization)<br>Polar singularity and gradient regularization of a fixed-sphere Alcubierre wall | Gravity & relativity | Follow-up to unsolved-science PR #3406 (PHYS-0005): matching asymptotic orders for weak quadratic gradient penalties and exact leading coefficient for pointwise gradient caps on a fixed-sphere Alcubierre wall. | Exact replay<br>Frozen (no release) | 2026-12-06 |
+| [**null-cone-quantum-gravity-verification**](https://github.com/SHIN09-git/null-cone-quantum-gravity-verification)<br>Independent reproducibility studies of arXiv:2611.34924v1 | Gravity & relativity | Independent numerical and formal reproducibility studies of arXiv:2611.34924v1 Section 4.4 transition amplitudes and Section 5.2 closed gluing / finite-dimensionality arguments. | Exact replay<br>[`v0.3.0-rc.1`](https://github.com/SHIN09-git/null-cone-quantum-gravity-verification/releases/tag/v0.3.0-rc.1) | 2026-11-26 |
+| [**integer-mult-screening-audit**](https://github.com/SHIN09-git/integer-mult-screening-audit) · [EN docs](https://github.com/SHIN09-git/integer-mult-screening-audit/blob/main/README.en.md)<br>Source-bound quadratic screening and exact-fallback audit for integer multiplication | Algorithms | Source-bound quadratic screening and exact-fallback timing audit for an integer-multiplication pricing invoice under the OpenAI #109 framework. | Exact replay<br>[`v1.0.0`](https://github.com/SHIN09-git/integer-mult-screening-audit/releases/tag/v1.0.0) | 2026-10-22 |
 <!-- AUTO-MATH-PHYSICS-TABLE:END -->
 
 ---
 
-## 三、AI 运行时、创作工具与游戏 / Software & Interactive Tools
+## 3. Software, AI Runtimes & Interactive Tools
 
 <!-- AUTO-SOFTWARE-TABLE:START -->
-| 仓库 | 类型 | 简介 | 版本 / 状态 | 最近更新 |
+| Repository | Category | Overview | Release / Status | Updated |
 | :--- | :--- | :--- | :--- | :--- |
-| [**Context-Diet**](https://github.com/SHIN09-git/Context-Diet) | AI 运行时与评测 | 检验模型能否自主管理下一轮上下文的可恢复运行时，含小说工作台、软件工程与账册实验的预登记与复现数据。 | 持续更新 | 2026-12-17 |
-| [**riverside-journal-community**](https://github.com/SHIN09-git/riverside-journal-community) | 游戏开发 | “你在玩这一关，AI 在做下一关”的流式像素 RPG 原型，含本机开玩、离线回放与计时实验。 | [`v0.13.0`](https://github.com/SHIN09-git/riverside-journal-community/releases/tag/v0.13.0) | 2026-12-22 |
-| [**novel**](https://github.com/SHIN09-git/novel) | 写作与文档工作台 | 支持章节、角色、伏笔、审稿与修订管理的本地优先 AI 长篇创作工作台。 | [`v0.1.6-preview.25`](https://github.com/SHIN09-git/novel/releases/tag/v0.1.6-preview.25) | 2026-12-21 |
-| [**doc-manager**](https://github.com/SHIN09-git/doc-manager) | 写作与文档工作台 | 本地优先的中文文档管理、AI 起草与可复用写作规范构建工具。 | [`v0.1.0-20261031`](https://github.com/SHIN09-git/doc-manager/releases/tag/v0.1.0-20261031) | 2026-12-18 |
-| [**zhibiren-skill-builder**](https://github.com/SHIN09-git/zhibiren-skill-builder) | 写作与文档工作台 | 从多篇同类中文文档中提炼可复用写作规则的 Codex Skill。 | 持续更新 | 2026-12-18 |
-| [**AI-Photoshoots-from-Home**](https://github.com/SHIN09-git/AI-Photoshoots-from-Home) | 创意应用 | 基于 Next.js、Prisma 与 SQLite 的本地 AI 摄影棚，支持 Mock 与 OpenAI 图像生成。 | 持续更新 | 2026-12-21 |
-| [**nut**](https://github.com/SHIN09-git/nut) | 游戏开发 | 固定步长模拟、生命周期与自动化测试的 Godot 4.7.1 养蚁观察游戏灰盒。 | 持续更新 | 2026-10-05 |
+| [**Context-Diet**](https://github.com/SHIN09-git/Context-Diet) | AI runtime & evals | Resumable autonomous context-management runtime testing whether LLMs can budget their own next-turn context, with preregistered experiments and replay data (Chinese docs). | Active | 2026-12-17 |
+| [**riverside-journal-community**](https://github.com/SHIN09-git/riverside-journal-community) | Games | Streaming AI-generated pixel RPG prototype where the next level is prepared while the player plays the current one, with offline replays and timing benchmarks (Chinese UI/docs). | [`v0.13.0`](https://github.com/SHIN09-git/riverside-journal-community/releases/tag/v0.13.0) | 2026-12-22 |
+| [**novel**](https://github.com/SHIN09-git/novel) | Writing & docs | Local-first AI workbench for long-form fiction: chapters, characters, foreshadowing, review, and revision tracking (Chinese UI/docs). | [`v0.1.6-preview.25`](https://github.com/SHIN09-git/novel/releases/tag/v0.1.6-preview.25) | 2026-12-21 |
+| [**doc-manager**](https://github.com/SHIN09-git/doc-manager) | Writing & docs | Local-first Chinese document management, AI drafting, and reusable style-rule workbench (Chinese UI/docs). | [`v0.1.0-20261031`](https://github.com/SHIN09-git/doc-manager/releases/tag/v0.1.0-20261031) | 2026-12-18 |
+| [**zhibiren-skill-builder**](https://github.com/SHIN09-git/zhibiren-skill-builder) | Writing & docs | Codex skill that distills reusable writing rules from a corpus of similar Chinese documents (Chinese docs). | Active | 2026-12-18 |
+| [**AI-Photoshoots-from-Home**](https://github.com/SHIN09-git/AI-Photoshoots-from-Home) | Creative apps | Local Next.js + Prisma + SQLite AI photoshoot studio supporting mock and OpenAI image generation (Chinese UI/docs). | Active | 2026-12-21 |
+| [**nut**](https://github.com/SHIN09-git/nut) | Games | Godot 4.7.1 ant-colony observation game graybox with fixed-timestep simulation and automated tests (Chinese docs). | Active | 2026-10-05 |
 <!-- AUTO-SOFTWARE-TABLE:END -->
 
 <!-- AUTO-UNCLASSIFIED:START -->
@@ -92,11 +94,10 @@
 
 ---
 
-## 索引维护 / Catalog Automation
+## Catalog Automation
 
-本页目录与机器可读索引 [`catalog.json`](https://github.com/SHIN09-git/SHIN09-git/blob/main/catalog.json) 由 Python 标准库脚本与 GitHub Actions 自动同步。新增仓库或专题子目录附带 `STUDY.yml` 即可自动收录并按领域归档：
+This English homepage, its synchronized Chinese mirror [`README.zh.md`](https://github.com/SHIN09-git/SHIN09-git/blob/main/README.zh.md), and [`catalog.json`](https://github.com/SHIN09-git/SHIN09-git/blob/main/catalog.json) are maintained automatically by Python stdlib scripts and GitHub Actions. Any new public repository or hub subdirectory with a `STUDY.yml` file is indexed automatically:
 
-- [归档规范与 `STUDY.yml` 字段说明](https://github.com/SHIN09-git/SHIN09-git/blob/main/docs/STUDY_SCHEMA.md) · [`templates/STUDY.yml`](https://github.com/SHIN09-git/SHIN09-git/blob/main/templates/STUDY.yml)
-- [对外发布前检查清单](https://github.com/SHIN09-git/SHIN09-git/blob/main/docs/PROMOTION_CHECKLIST.md)
-- [AI 协作归档规则](https://github.com/SHIN09-git/SHIN09-git/blob/main/docs/AGENT_WORKFLOW_RULE.md)
-- [全账号研究分支总索引](https://github.com/SHIN09-git/SHIN09-git/blob/main/docs/ALL_RESEARCH_BRANCHES.md) · [材料学 5 仓源分支地图](https://github.com/SHIN09-git/SHIN09-git/blob/main/docs/MATERIALS_BRANCH_MAP.md)
+- [Archiving schema & `STUDY.yml` spec](https://github.com/SHIN09-git/SHIN09-git/blob/main/docs/STUDY_SCHEMA.md) · [`templates/STUDY.yml`](https://github.com/SHIN09-git/SHIN09-git/blob/main/templates/STUDY.yml)
+- [Pre-promotion checklist](https://github.com/SHIN09-git/SHIN09-git/blob/main/docs/PROMOTION_CHECKLIST.md) · [Agent workflow rules](https://github.com/SHIN09-git/SHIN09-git/blob/main/docs/AGENT_WORKFLOW_RULE.md)
+- [All research branches index](https://github.com/SHIN09-git/SHIN09-git/blob/main/docs/ALL_RESEARCH_BRANCHES.md) · [5-repo materials branch map](https://github.com/SHIN09-git/SHIN09-git/blob/main/docs/MATERIALS_BRANCH_MAP.md)

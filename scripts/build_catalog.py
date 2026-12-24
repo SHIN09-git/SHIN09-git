@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build catalog.json, branch maps, and auto-managed sections of README.md.
+"""Build catalog.json, branch maps, and auto-managed sections of README.md (EN) & README.zh.md (ZH).
 
 Uses Python 3.10+ standard library only.
 Modes:
@@ -41,10 +41,25 @@ VERIFICATION_LABELS = {
     "simulation": "数值模拟",
 }
 
+VERIFICATION_LABELS_EN = {
+    "lean4": "Lean 4",
+    "interval-certificate": "Interval cert.",
+    "integer-certificate": "Integer cert.",
+    "python-exact": "Exact replay",
+    "empirical-audit": "Data audit",
+    "simulation": "Simulation",
+}
+
 DOMAIN_LABELS = {
     "materials-science": "材料科学",
     "math-physics": "数学与理论物理",
     "software": "软件与 AI 工具",
+}
+
+DOMAIN_LABELS_EN = {
+    "materials-science": "Materials Science",
+    "math-physics": "Mathematics & Physics",
+    "software": "Software & AI Tools",
 }
 
 SUBFIELD_LABELS = {
@@ -67,6 +82,26 @@ SUBFIELD_LABELS = {
     "media-apps": "创意应用",
 }
 
+SUBFIELD_LABELS_EN = {
+    "micro-transport": "Microstructure–transport",
+    "crystallography": "Crystal phases & slip",
+    "materials-informatics": "Materials informatics",
+    "electrochemistry": "Electrochemistry & energy",
+    "porous-stokes-knudsen": "Porous / Stokes / Knudsen",
+    "mechanics-metamaterials": "Metamaterials & fracture",
+    "thermal-defects": "Thermal / grain boundaries",
+    "condensed-matter": "Condensed matter",
+    "statistical-physics": "Statistical physics",
+    "number-theory": "Analytic number theory",
+    "probability": "Probability",
+    "relativity-gravity": "Gravity & relativity",
+    "algorithms": "Algorithms",
+    "ai-runtime": "AI runtime & evals",
+    "writing-tools": "Writing & docs",
+    "games": "Games",
+    "media-apps": "Creative apps",
+}
+
 BRANCH_BUCKET_ORDER = [
     ("porous-stokes-knudsen", "多孔介质、Stokes 渗透率、TPMS 与 Knudsen 气体输运"),
     ("diffusion-microstructure-inverse", "扩散、晶界、Arrhenius、微结构 CT 与深度反演"),
@@ -74,6 +109,15 @@ BRANCH_BUCKET_ORDER = [
     ("electrochemistry-batteries", "电池、电化学阻抗（MIEC/PITT/DVA/DRT）与隔膜/电解液"),
     ("thermal-phonon-thermoelectric", "热输运、声子平均自由程、热电与谱反演"),
     ("other-materials", "其他材料研究分支"),
+]
+
+BRANCH_BUCKET_ORDER_EN = [
+    ("porous-stokes-knudsen", "Porous Media, Stokes Permeability, TPMS & Knudsen Gas Transport"),
+    ("diffusion-microstructure-inverse", "Diffusion, Grain Boundaries, Arrhenius, Microstructure CT & Depth Inversion"),
+    ("mechanics-metamaterials-fracture", "Mechanical Metamaterials (Auxetic / Pentamode), Fracture, Indentation & Viscoelasticity"),
+    ("electrochemistry-batteries", "Batteries, Electrochemical Impedance (MIEC / PITT / DVA / DRT) & Separators / Electrolytes"),
+    ("thermal-phonon-thermoelectric", "Thermal Transport, Phonon MFP, Thermoelectrics & Spectral Inversion"),
+    ("other-materials", "Other Materials Research Branches"),
 ]
 
 
@@ -306,6 +350,7 @@ def fetch_live_state(seed: dict[str, Any]) -> tuple[list[dict[str, Any]], list[d
                 "promoted": False,
                 "verification": [],
                 "entry": "README.md",
+                "summary_en": raw.get("description") or "(No STUDY.yml or repository description yet)",
                 "summary_zh": raw.get("description") or "（尚未添加 STUDY.yml 或仓库描述）",
                 "metadata_source": "github-discovery",
             }
@@ -350,8 +395,10 @@ def fetch_live_state(seed: dict[str, Any]) -> tuple[list[dict[str, Any]], list[d
                             l2_studies.append(
                                 {
                                     "id": s.get("id") or f"{name}-{s.get('slug', '')}",
+                                    "title_en": s.get("title") or s.get("slug", ""),
                                     "title_zh": s.get("title") or s.get("slug", ""),
                                     "subfield": s.get("subfield", ""),
+                                    "summary_en": s.get("summary_en") or s.get("title", ""),
                                     "summary_zh": s.get("summary_zh") or s.get("title", ""),
                                     "verification": s.get("artifacts", []),
                                     "date": s.get("date", ""),
@@ -500,14 +547,28 @@ def load_offline_state(
                     "promoted",
                     "verification",
                     "entry",
+                    "entry_en",
+                    "entry_zh",
                     "reproduce_entry",
                     "featured_links",
+                    "featured_links_en",
                     "featured_pitch_zh",
+                    "featured_pitch_en",
                     "summary_zh",
+                    "summary_en",
                 ):
                     if key in s:
                         merged[key] = s[key]
-                    elif key in ("featured_priority", "featured_links", "featured_pitch_zh", "reproduce_entry"):
+                    elif key in (
+                        "featured_priority",
+                        "featured_links",
+                        "featured_links_en",
+                        "featured_pitch_zh",
+                        "featured_pitch_en",
+                        "reproduce_entry",
+                        "entry_en",
+                        "entry_zh",
+                    ):
                         merged.pop(key, None)
             repos.append(merged)
         return repos, list(snap.get("l2_studies", [])), branches_snapshot, True
@@ -525,10 +586,11 @@ def load_offline_state(
     return repos, [], branches_snapshot, False
 
 
-def _verif_badges(tags: list[str]) -> str:
+def _verif_badges(tags: list[str], lang: str = "en") -> str:
     if not tags:
         return "—"
-    return " · ".join(VERIFICATION_LABELS.get(t, t) for t in tags)
+    labels = VERIFICATION_LABELS_EN if lang == "en" else VERIFICATION_LABELS
+    return " · ".join(labels.get(t, t) for t in tags)
 
 
 def _blob_link(repo_entry: dict[str, Any], rel_path: str) -> str:
@@ -541,33 +603,40 @@ def _blob_link(repo_entry: dict[str, Any], rel_path: str) -> str:
     return f"{url}/blob/{branch}/{rel_path.lstrip('/')}"
 
 
-def _status_release_badge(repo_entry: dict[str, Any]) -> str:
+def _status_release_badge(repo_entry: dict[str, Any], lang: str = "en") -> str:
     rel = repo_entry.get("latest_release")
     if rel:
         return f"[`{rel}`]({repo_entry['url']}/releases/tag/{urllib.parse.quote(rel, safe='')})"
     if repo_entry.get("level") == "L2-hub":
         n = repo_entry.get("hub_study_count")
+        if lang == "en":
+            return f"L2 Hub · {n} studies" if n else "L2 Hub"
         return f"L2 合集 · {n} 项" if n else "L2 合集"
     if repo_entry.get("status") == "frozen":
-        return "已冻结（未打 Release）"
-    return "持续更新"
+        return "Frozen (no release)" if lang == "en" else "已冻结（未打 Release）"
+    return "Active" if lang == "en" else "持续更新"
 
 
-def render_hubs_callout(repos: list[dict[str, Any]]) -> str:
+def render_hubs_callout(repos: list[dict[str, Any]], lang: str = "en") -> str:
     hubs = [r for r in repos if r.get("level") == "L2-hub"]
     if not hubs:
         return "<!-- no L2 hubs registered yet -->"
     lines: list[str] = []
     for h in hubs:
         n = h.get("hub_study_count")
-        count_txt = f"（当前 **{n}** 项专题，含 5 分区中文入门导读）" if n else ""
-        lines.append(
-            f"> **专题库直达**：[**{h['repo']}**]({h['url']}){count_txt} — {h['summary_zh']}"
-        )
+        if lang == "en":
+            count_txt = f" (**{n}** studies across 5 subfields with bilingual guides)" if n else ""
+            summary = h.get("summary_en") or h.get("summary_zh") or ""
+            lines.append(f"> **L2 Research Hub**: [**{h['repo']}**]({h['url']}){count_txt} — {summary}")
+        else:
+            count_txt = f"（当前 **{n}** 项专题，含 5 分区中英双语导读）" if n else ""
+            hub_url = _blob_link(h, h["entry_zh"]) if h.get("entry_zh") else h["url"]
+            summary = h.get("summary_zh") or h.get("summary_en") or ""
+            lines.append(f"> **专题库直达**：[**{h['repo']}**]({hub_url}){count_txt} — {summary}")
     return "\n".join(lines)
 
 
-def render_featured_section(repos: list[dict[str, Any]]) -> str:
+def render_featured_section(repos: list[dict[str, Any]], lang: str = "en") -> str:
     featured = [r for r in repos if r.get("promoted") and r.get("level") != "L2-hub"]
     featured.sort(
         key=lambda r: (
@@ -576,64 +645,114 @@ def render_featured_section(repos: list[dict[str, Any]]) -> str:
             r.get("repo", ""),
         )
     )
-    lines = [
-        "| 方向 | 代表成果（一句话结论） | 论文 / 核验入口 | 状态与日期 |",
-        "| :--- | :--- | :--- | :--- |",
-    ]
+    if lang == "en":
+        lines = [
+            "| Field | Highlight (One-Line Takeaway) | Paper / Verification | Status & Date |",
+            "| :--- | :--- | :--- | :--- |",
+        ]
+    else:
+        lines = [
+            "| 方向 | 代表成果（一句话结论） | 论文 / 核验入口 | 状态与日期 |",
+            "| :--- | :--- | :--- | :--- |",
+        ]
+    sub_labels = SUBFIELD_LABELS_EN if lang == "en" else SUBFIELD_LABELS
     for r in featured:
-        sub = SUBFIELD_LABELS.get(r.get("subfield", ""), r.get("subfield", ""))
-        pitch = r.get("featured_pitch_zh") or r["summary_zh"]
-        raw_links = r.get("featured_links")
+        sub = sub_labels.get(r.get("subfield", ""), r.get("subfield", ""))
+        if lang == "en":
+            pitch = r.get("featured_pitch_en") or r.get("summary_en") or r.get("featured_pitch_zh") or r.get("summary_zh", "")
+            raw_links = r.get("featured_links_en") or r.get("featured_links")
+        else:
+            pitch = r.get("featured_pitch_zh") or r.get("summary_zh") or r.get("summary_en", "")
+            raw_links = r.get("featured_links")
         if isinstance(raw_links, list) and raw_links:
             entry_links = [
                 f"[{item['label']}]({_blob_link(r, item['url'])})"
                 for item in raw_links
                 if isinstance(item, dict) and item.get("label") and item.get("url")
             ]
+        elif lang == "en":
+            entry_links = [f"[Overview]({_blob_link(r, r.get('entry_en') or r.get('entry', 'README.md'))})"]
+            if r.get("reproduce_entry"):
+                entry_links.append(f"[Reproduce]({_blob_link(r, r['reproduce_entry'])})")
         else:
             entry_links = [f"[报告/导读]({_blob_link(r, r.get('entry', 'README.md'))})"]
             if r.get("reproduce_entry"):
                 entry_links.append(f"[复算说明]({_blob_link(r, r['reproduce_entry'])})")
-        status_str = f"{_status_release_badge(r)}<br>{r.get('date', '')}"
+        status_str = f"{_status_release_badge(r, lang=lang)}<br>{r.get('date', '')}"
         lines.append(
             f"| {sub} | [**{r['repo']}**]({r['url']})<br>{pitch} | {' · '.join(entry_links)} | {status_str} |"
         )
     return "\n".join(lines)
 
 
-def render_domain_table(repos: list[dict[str, Any]], domain: str, include_verif: bool = True) -> str:
+def render_domain_table(
+    repos: list[dict[str, Any]], domain: str, include_verif: bool = True, lang: str = "en"
+) -> str:
     subset = [r for r in repos if r.get("domain") == domain]
     subset.sort(key=lambda r: (r.get("priority", 500), r.get("date", ""), r.get("repo", "")))
+    sub_labels = SUBFIELD_LABELS_EN if lang == "en" else SUBFIELD_LABELS
     if include_verif:
-        lines = [
-            "| 仓库与成果 | 子方向 | 核心内容 | 验证与版本/状态 | 日期 |",
-            "| :--- | :--- | :--- | :--- | :--- |",
-        ]
+        if lang == "en":
+            lines = [
+                "| Repository & Study | Subfield | Core Result | Verification & Status | Date |",
+                "| :--- | :--- | :--- | :--- | :--- |",
+            ]
+        else:
+            lines = [
+                "| 仓库与成果 | 子方向 | 核心内容 | 验证与版本/状态 | 日期 |",
+                "| :--- | :--- | :--- | :--- | :--- |",
+            ]
         for r in subset:
-            sub = SUBFIELD_LABELS.get(r.get("subfield", ""), r.get("subfield", ""))
-            verif = _verif_badges(r.get("verification", []))
-            sr = _status_release_badge(r)
+            sub = sub_labels.get(r.get("subfield", ""), r.get("subfield", ""))
+            verif = _verif_badges(r.get("verification", []), lang=lang)
+            sr = _status_release_badge(r, lang=lang)
             vr = sr if verif == "—" else f"{verif}<br>{sr}"
-            title = r["title_zh"]
-            if r.get("level") == "L2-hub" and r.get("hub_study_count"):
-                title = f"{title}（{r['hub_study_count']} 项）"
-            lines.append(
-                f"| [**{r['repo']}**]({r['url']})<br>{title} | {sub} | {r['summary_zh']} | {vr} | {r.get('date', '')} |"
-            )
+            repo_cell = f"[**{r['repo']}**]({r['url']})"
+            if lang == "en":
+                title = r.get("title_en") or r.get("title_zh", r["repo"])
+                if r.get("level") == "L2-hub" and r.get("hub_study_count"):
+                    title = f"{title} ({r['hub_study_count']} studies)"
+                summary = r.get("summary_en") or r.get("summary_zh", "")
+                entry_en = r.get("entry_en")
+                if isinstance(entry_en, str) and entry_en and entry_en != "README.md":
+                    tag = "PDF" if entry_en.lower().endswith(".pdf") else "EN docs"
+                    repo_cell = f"{repo_cell} · [{tag}]({_blob_link(r, entry_en)})"
+            else:
+                title = r.get("title_zh") or r.get("title_en", r["repo"])
+                if r.get("level") == "L2-hub" and r.get("hub_study_count"):
+                    title = f"{title}（{r['hub_study_count']} 项）"
+                summary = r.get("summary_zh") or r.get("summary_en", "")
+                entry_zh = r.get("entry_zh")
+                if isinstance(entry_zh, str) and entry_zh and entry_zh != "README.md":
+                    repo_cell = f"{repo_cell} · [中文]({_blob_link(r, entry_zh)})"
+            lines.append(f"| {repo_cell}<br>{title} | {sub} | {summary} | {vr} | {r.get('date', '')} |")
     else:
-        lines = [
-            "| 仓库 | 类型 | 简介 | 版本 / 状态 | 最近更新 |",
-            "| :--- | :--- | :--- | :--- | :--- |",
-        ]
+        if lang == "en":
+            lines = [
+                "| Repository | Category | Overview | Release / Status | Updated |",
+                "| :--- | :--- | :--- | :--- | :--- |",
+            ]
+        else:
+            lines = [
+                "| 仓库 | 类型 | 简介 | 版本 / 状态 | 最近更新 |",
+                "| :--- | :--- | :--- | :--- | :--- |",
+            ]
         for r in subset:
-            sub = SUBFIELD_LABELS.get(r.get("subfield", ""), r.get("subfield", ""))
+            sub = sub_labels.get(r.get("subfield", ""), r.get("subfield", ""))
+            summary = (
+                (r.get("summary_en") or r.get("summary_zh", ""))
+                if lang == "en"
+                else (r.get("summary_zh") or r.get("summary_en", ""))
+            )
             lines.append(
-                f"| [**{r['repo']}**]({r['url']}) | {sub} | {r['summary_zh']} | {_status_release_badge(r)} | {r.get('updated', r.get('date', ''))} |"
+                f"| [**{r['repo']}**]({r['url']}) | {sub} | {summary} | {_status_release_badge(r, lang=lang)} | {r.get('updated', r.get('date', ''))} |"
             )
     return "\n".join(lines)
 
 
-def render_materials_links(repos: list[dict[str, Any]], branches_snapshot: dict[str, Any]) -> str:
+def render_materials_links(
+    repos: list[dict[str, Any]], branches_snapshot: dict[str, Any], lang: str = "en"
+) -> str:
     owner = branches_snapshot.get("owner", "SHIN09-git")
     mat_repos = set(branches_snapshot.get("materials_branch_repos") or [])
     repos_map = branches_snapshot.get("repos") or {}
@@ -641,42 +760,74 @@ def render_materials_links(repos: list[dict[str, Any]], branches_snapshot: dict[
     all_branch_count = sum(len(v) for v in repos_map.values())
     hub = next((r for r in repos if r.get("repo") == "materials-identifiability-studies"), None)
     lines: list[str] = []
-    if hub:
-        n = hub.get("hub_study_count")
-        cnt = f"**{n}** 项" if n else "全部"
+    if lang == "en":
+        if hub:
+            n = hub.get("hub_study_count")
+            cnt = f"**{n}**" if n else "all"
+            lines.append(
+                f"- **L2 Research Hub**: [**materials-identifiability-studies**]({hub['url']}) (currently {cnt} multiphysics studies organized across 5 subfields with bilingual starter guides)."
+            )
         lines.append(
-            f"- **L2 专题合集仓**：[**materials-identifiability-studies**]({hub['url']})（当前收录 {cnt}多物理场专题，按 5 个子方向提供目录与中文入门导读）。"
+            f"- **5-Repo Materials Source Branch Map**: [`docs/MATERIALS_BRANCH_MAP.md`](https://github.com/{owner}/{owner}/blob/main/docs/MATERIALS_BRANCH_MAP.md) ({len(mat_repos)} tracked materials / condensed-matter repos, **{mat_branch_count}** `research/*` branches)."
         )
-    lines.append(
-        f"- **材料学 5 仓源分支地图**：[`docs/MATERIALS_BRANCH_MAP.md`](https://github.com/{owner}/{owner}/blob/main/docs/MATERIALS_BRANCH_MAP.md)（已跟踪 {len(mat_repos)} 个材料/凝聚态仓共 **{mat_branch_count}** 条 `research/*` 分支）。"
-    )
-    lines.append(
-        f"- **全账号研究分支总索引**：[`docs/ALL_RESEARCH_BRANCHES.md`](https://github.com/{owner}/{owner}/blob/main/docs/ALL_RESEARCH_BRANCHES.md)（覆盖全部公开非派生仓共 **{all_branch_count}** 条 `research/*` 分支）。"
-    )
+        lines.append(
+            f"- **Full-Account Research Branches Index**: [`docs/ALL_RESEARCH_BRANCHES.md`](https://github.com/{owner}/{owner}/blob/main/docs/ALL_RESEARCH_BRANCHES.md) (all public non-fork repos, **{all_branch_count}** `research/*` branches)."
+        )
+    else:
+        if hub:
+            n = hub.get("hub_study_count")
+            cnt = f"**{n}** 项" if n else "全部"
+            hub_url = _blob_link(hub, hub["entry_zh"]) if hub.get("entry_zh") else hub["url"]
+            lines.append(
+                f"- **L2 专题合集仓**：[**materials-identifiability-studies**]({hub_url})（当前收录 {cnt}多物理场专题，按 5 个子方向提供目录与中英双语入门导读）。"
+            )
+        lines.append(
+            f"- **材料学 5 仓源分支地图**：[`docs/MATERIALS_BRANCH_MAP.md`](https://github.com/{owner}/{owner}/blob/main/docs/MATERIALS_BRANCH_MAP.md)（已跟踪 {len(mat_repos)} 个材料/凝聚态仓共 **{mat_branch_count}** 条 `research/*` 分支）。"
+        )
+        lines.append(
+            f"- **全账号研究分支总索引**：[`docs/ALL_RESEARCH_BRANCHES.md`](https://github.com/{owner}/{owner}/blob/main/docs/ALL_RESEARCH_BRANCHES.md)（覆盖全部公开非派生仓共 **{all_branch_count}** 条 `research/*` 分支）。"
+        )
     return "\n".join(lines)
 
 
-def render_unclassified_section(repos: list[dict[str, Any]], l2_studies: list[dict[str, Any]]) -> str:
+def render_unclassified_section(
+    repos: list[dict[str, Any]], l2_studies: list[dict[str, Any]], lang: str = "en"
+) -> str:
     parts: list[str] = []
     builtin = {"materials-science", "math-physics", "software", "unclassified"}
     extra_domains = sorted({r.get("domain", "") for r in repos if r.get("domain") and r.get("domain") not in builtin})
+    sub_labels = SUBFIELD_LABELS_EN if lang == "en" else SUBFIELD_LABELS
     for dom in extra_domains:
-        parts.append(f"\n---\n\n## 其他方向 · `{dom}`\n")
-        parts.append(render_domain_table(repos, dom, include_verif=True))
+        heading = f"## Other Domain · `{dom}`" if lang == "en" else f"## 其他方向 · `{dom}`"
+        parts.append(f"\n---\n\n{heading}\n")
+        parts.append(render_domain_table(repos, dom, include_verif=True, lang=lang))
     if l2_studies:
-        parts.append("\n### 精选专题子研究（自动发现）\n")
-        parts.append("| 成果 | 所属合集仓 | 子方向 | 验证 | 日期 |")
+        if lang == "en":
+            parts.append("\n### Selected Sub-Studies (Auto-Discovered)\n")
+            parts.append("| Study | Hub Repo | Subfield | Verification | Date |")
+        else:
+            parts.append("\n### 精选专题子研究（自动发现）\n")
+            parts.append("| 成果 | 所属合集仓 | 子方向 | 验证 | 日期 |")
         parts.append("| :--- | :--- | :--- | :--- | :--- |")
         for s in l2_studies:
-            sub = SUBFIELD_LABELS.get(s.get("subfield", ""), s.get("subfield", ""))
+            sub = sub_labels.get(s.get("subfield", ""), s.get("subfield", ""))
+            title = (s.get("title_en") or s.get("title_zh", "")) if lang == "en" else (s.get("title_zh") or s.get("title_en", ""))
+            summary = (s.get("summary_en") or s.get("summary_zh", "")) if lang == "en" else (s.get("summary_zh") or s.get("summary_en", ""))
             parts.append(
-                f"| [{s['title_zh']}]({s['url']}) — {s['summary_zh']} | `{s['repo']}` | {sub} | {_verif_badges(s.get('verification', []))} | {s.get('date', '')} |"
+                f"| [{title}]({s['url']}) — {summary} | `{s['repo']}` | {sub} | {_verif_badges(s.get('verification', []), lang=lang)} | {s.get('date', '')} |"
             )
     unclassified = [r for r in repos if r.get("domain") == "unclassified"]
     if unclassified:
-        parts.append("\n### 新发现待归类仓库（可补充 `STUDY.yml`）\n")
-        for r in unclassified:
-            parts.append(f"- [**{r['repo']}**]({r['url']})（{r.get('date', '')}）：{r['summary_zh']}")
+        if lang == "en":
+            parts.append("\n### Newly Discovered Unclassified Repositories (Add `STUDY.yml`)\n")
+            for r in unclassified:
+                summary = r.get("summary_en") or r.get("summary_zh", "")
+                parts.append(f"- [**{r['repo']}**]({r['url']}) ({r.get('date', '')}): {summary}")
+        else:
+            parts.append("\n### 新发现待归类仓库（可补充 `STUDY.yml`）\n")
+            for r in unclassified:
+                summary = r.get("summary_zh") or r.get("summary_en", "")
+                parts.append(f"- [**{r['repo']}**]({r['url']})（{r.get('date', '')}）：{summary}")
     return "\n".join(parts).strip() if parts else "<!-- no extra domains, unclassified repos, or promoted L2 studies yet -->"
 
 
@@ -686,38 +837,42 @@ def render_materials_branch_map(branches_snapshot: dict[str, Any]) -> str:
     all_repos_map: dict[str, list[dict[str, Any]]] = branches_snapshot.get("repos", {})
     repos_map = {r: all_repos_map[r] for r in mat_repo_order if all_repos_map.get(r)}
     mtl_branches = repos_map.get("microstructure-transport-limits", [])
+    pem_branches = repos_map.get("pem-load-transfer-audit", [])
+    consolidated_branches = len(mtl_branches) + len(pem_branches)
     total_mat = sum(len(v) for v in repos_map.values())
     total_all = sum(len(v) for v in all_repos_map.values())
 
     lines: list[str] = [
-        "# 材料学与凝聚态 5 仓源分支地图（自动索引）",
+        "# Materials & Condensed-Matter 5-Repo Source Branch Map",
         "",
-        f"本页由 [`scripts/build_catalog.py`](../scripts/build_catalog.py) 自动生成，索引已跟踪的 **{len(repos_map)} 个材料/凝聚态仓库**中尚未合入 `main` 的 **{total_mat} 条 `research/*` 源分支**。全账号全部公开项目的 **{total_all} 条**研究分支见 [`docs/ALL_RESEARCH_BRANCHES.md`](ALL_RESEARCH_BRANCHES.md)。",
+        "[Profile (EN)](../README.md) · [中文主页](../README.zh.md) · [All Research Branches](ALL_RESEARCH_BRANCHES.md) · [L2 Materials Hub](https://github.com/SHIN09-git/materials-identifiability-studies)",
         "",
-        "> **说明**：`microstructure-transport-limits`（93 条）与 `pem-load-transfer-audit`（1 条）的 94 条分支内容已无损汇总至 L2 合集仓 [materials-identifiability-studies](https://github.com/SHIN09-git/materials-identifiability-studies)。本页保留全部原始分支直达入口与跨仓对照。",
+        f"Auto-generated by [`scripts/build_catalog.py`](../scripts/build_catalog.py). Indexes **{total_mat} `research/*` source branches** across **{len(repos_map)} tracked materials / condensed-matter repositories** that live outside each repo's frozen `main` branch. See [`docs/ALL_RESEARCH_BRANCHES.md`](ALL_RESEARCH_BRANCHES.md) for all **{total_all}** public research branches across the account.",
         "",
-        "## 一、5 仓总览",
+        f"> **Note**: All {consolidated_branches} branches from `microstructure-transport-limits` ({len(mtl_branches)}) and `pem-load-transfer-audit` ({len(pem_branches)}) have been losslessly consolidated into the L2 hub [materials-identifiability-studies](https://github.com/SHIN09-git/materials-identifiability-studies). This map preserves direct links to every original branch.",
         "",
-        "| 仓库 | `research/*` 分支数 | 主线主题 |",
+        "## 1. Repository Overview",
+        "",
+        "| Repository | `research/*` Branches | Main Research Line |",
         "| :--- | :---: | :--- |",
     ]
     repo_notes = {
-        "microstructure-transport-limits": "多物理场微结构表征与反演可辨识性集群（已无损汇总至 L2 合集仓）",
-        "lj-two-site-phase-diagram": "二维三角晶格声子稳定性（Lean 证书）与六势阱壁度量",
-        "square-lattice-seven-site-bound": "导电率前沿上游源分支（已汇总至 microstructure-transport-limits）与次半窗口",
-        "pem-load-transfer-audit": "电化学阻抗谱弛豫时间分布（DRT）双频带可辨识性认证（已无损汇总至 L2 合集仓）",
-        "hubbard-pair-correlated-disorder": "高阶微扰与周期超晶格有限原子读出 Lean 形式化",
+        "microstructure-transport-limits": "Multiphysics microstructure characterization & inverse identifiability cluster (losslessly consolidated into L2 hub)",
+        "lj-two-site-phase-diagram": "2D triangular-lattice phonon stability (Lean certificates) & six-well wall metric",
+        "square-lattice-seven-site-bound": "Upstream conductivity-frontier source branch (consolidated into microstructure-transport-limits) & sub-half windows",
+        "pem-load-transfer-audit": "EIS distribution of relaxation times (DRT) dual-band identifiability certificate (losslessly consolidated into L2 hub)",
+        "hubbard-pair-correlated-disorder": "Higher-order perturbation & periodic-superlattice finite-atom readout Lean formalizations",
     }
     for rname, blist in repos_map.items():
         lines.append(
-            f"| [`{rname}`](https://github.com/{owner}/{rname}/branches/all) | **{len(blist)}** | {repo_notes.get(rname, '延伸研究分支')} |"
+            f"| [`{rname}`](https://github.com/{owner}/{rname}/branches/all) | **{len(blist)}** | {repo_notes.get(rname, 'Extension research branches')} |"
         )
 
     if mtl_branches:
         lines.extend(
             [
                 "",
-                f"## 二、`microstructure-transport-limits` 多物理场专题分支（共 {len(mtl_branches)} 条）",
+                f"## 2. `microstructure-transport-limits` Multiphysics Topic Branches ({len(mtl_branches)} total)",
                 "",
             ]
         )
@@ -726,14 +881,14 @@ def render_materials_branch_map(branches_snapshot: dict[str, Any]) -> str:
             bucket = b.get("bucket") or classify_materials_branch(b["name"])
             by_bucket.setdefault(bucket, []).append(b)
 
-        for bucket_key, bucket_title in BRANCH_BUCKET_ORDER:
+        for bucket_key, bucket_title in BRANCH_BUCKET_ORDER_EN:
             items = by_bucket.get(bucket_key, [])
             if not items:
                 continue
             items_sorted = sorted(items, key=lambda x: (x.get("date", ""), x["name"]), reverse=True)
-            lines.append(f"### {bucket_title}（{len(items_sorted)}）")
+            lines.append(f"### {bucket_title} ({len(items_sorted)})")
             lines.append("")
-            lines.append("| 分支 | 提交日期 | 核心成果摘要 |")
+            lines.append("| Branch | Commit Date | Latest Commit Headline |")
             lines.append("| :--- | :--- | :--- |")
             for item in items_sorted:
                 short_name = item["name"].removeprefix("research/")
@@ -743,9 +898,9 @@ def render_materials_branch_map(branches_snapshot: dict[str, Any]) -> str:
 
     other_mat = [(r, bl) for r, bl in repos_map.items() if r != "microstructure-transport-limits" and bl]
     if other_mat:
-        lines.append("## 三、其余 4 仓的延伸分支")
+        lines.append("## 3. Extension Branches Across the Other 4 Repositories")
         lines.append("")
-        lines.append("| 仓库 | 分支 | 提交日期 | 核心成果摘要 |")
+        lines.append("| Repository | Branch | Commit Date | Latest Commit Headline |")
         lines.append("| :--- | :--- | :--- | :--- |")
         for rname, blist in other_mat:
             for item in sorted(blist, key=lambda x: (x.get("date", ""), x["name"]), reverse=True):
@@ -766,6 +921,8 @@ def render_all_research_branches(repos: list[dict[str, Any]], branches_snapshot:
     repos_map: dict[str, list[dict[str, Any]]] = branches_snapshot.get("repos", {})
     repo_domain = {r["repo"]: r.get("domain", "unclassified") for r in repos}
     total_all = sum(len(v) for v in repos_map.values())
+    mtl_count = len(repos_map.get("microstructure-transport-limits", []))
+    pem_count = len(repos_map.get("pem-load-transfer-audit", []))
     non_mat_entries: list[tuple[str, dict[str, Any]]] = []
     for rname, blist in sorted(repos_map.items()):
         if rname not in mat_set:
@@ -773,13 +930,15 @@ def render_all_research_branches(repos: list[dict[str, Any]], branches_snapshot:
                 non_mat_entries.append((rname, b))
 
     lines: list[str] = [
-        f"# 全账号公开研究分支总索引（共 {total_all} 条）",
+        f"# Full-Account Public Research Branches Index ({total_all} total)",
         "",
-        f"本页由 [`scripts/build_catalog.py`](../scripts/build_catalog.py) 自动扫描 `SHIN09-git` 下**全部公开非派生仓库**的 `research/*` 分支生成（共覆盖 **{len(repos_map)} 个仓库、{total_all} 条分支**）。注：分支数不直接等同于独立论文或结论数；各分支独立于各自仓库的冻结 `main` 版本。",
+        "[Profile (EN)](../README.md) · [中文主页](../README.zh.md) · [5-Repo Materials Map](MATERIALS_BRANCH_MAP.md) · [L2 Materials Hub](https://github.com/SHIN09-git/materials-identifiability-studies)",
         "",
-        "## 一、各仓库分支汇总",
+        f"Auto-generated by [`scripts/build_catalog.py`](../scripts/build_catalog.py) by scanning `research/*` refs across **all public non-fork repositories** under `SHIN09-git` (**{len(repos_map)} repositories, {total_all} branches**). Note: branch count does not equal independent paper count; each branch sits outside its repository's frozen `main` release.",
         "",
-        "| 领域 | 仓库 | `research/*` 分支数 | 详细入口 |",
+        "## 1. Per-Repository Branch Summary",
+        "",
+        "| Domain | Repository | `research/*` Branches | Details |",
         "| :--- | :--- | :---: | :--- |",
     ]
 
@@ -793,8 +952,8 @@ def render_all_research_branches(repos: list[dict[str, Any]], branches_snapshot:
         ),
     )
     for rname in ordered_repos:
-        dom = DOMAIN_LABELS.get(repo_domain.get(rname, ""), repo_domain.get(rname, "未分类"))
-        detail = "[材料 5 仓地图](MATERIALS_BRANCH_MAP.md)" if rname in mat_set else "见下方第二节"
+        dom = DOMAIN_LABELS_EN.get(repo_domain.get(rname, ""), repo_domain.get(rname, "Unclassified"))
+        detail = "[5-repo materials map](MATERIALS_BRANCH_MAP.md)" if rname in mat_set else "See Section 2 below"
         lines.append(
             f"| {dom} | [`{rname}`](https://github.com/{owner}/{rname}/branches/all) | **{len(repos_map[rname])}** | {detail} |"
         )
@@ -802,15 +961,15 @@ def render_all_research_branches(repos: list[dict[str, Any]], branches_snapshot:
     lines.extend(
         [
             "",
-            f"## 二、材料 5 仓之外的数理与软件研究分支（共 {len(non_mat_entries)} 条）",
+            f"## 2. Math, Physics & Software Research Branches Outside the 5 Materials Repos ({len(non_mat_entries)} total)",
             "",
-            "| 领域 | 仓库 | 分支 | 领先 `main` 提交数 | 提交日期 | 最新提交摘要 |",
+            "| Domain | Repository | Branch | Commits Ahead of `main` | Commit Date | Latest Commit Headline |",
             "| :--- | :--- | :--- | :---: | :--- | :--- |",
         ]
     )
     non_mat_entries.sort(key=lambda pair: (-(pair[1].get("ahead_by") or 0), pair[0], pair[1]["name"]))
     for rname, item in non_mat_entries:
-        dom = DOMAIN_LABELS.get(repo_domain.get(rname, ""), repo_domain.get(rname, "未分类"))
+        dom = DOMAIN_LABELS_EN.get(repo_domain.get(rname, ""), repo_domain.get(rname, "Unclassified"))
         short_name = item["name"].removeprefix("research/")
         ahead = str(item["ahead_by"]) if item.get("ahead_by") is not None else "—"
         headline = item.get("headline", "").replace("|", "\\|")
@@ -821,25 +980,30 @@ def render_all_research_branches(repos: list[dict[str, Any]], branches_snapshot:
     lines.extend(
         [
             "",
-            "## 三、材料与凝聚态 5 仓研究分支",
+            "## 3. Materials & Condensed-Matter 5-Repo Branches",
             "",
-            "- 完整分类清单见 [`docs/MATERIALS_BRANCH_MAP.md`](MATERIALS_BRANCH_MAP.md)；其中 `microstructure-transport-limits`（93 条）与 `pem-load-transfer-audit`（1 条）的全部专题已无损归档至 [materials-identifiability-studies](https://github.com/SHIN09-git/materials-identifiability-studies)。",
+            f"- See [`docs/MATERIALS_BRANCH_MAP.md`](MATERIALS_BRANCH_MAP.md) for the full bucketed table. All studies from `microstructure-transport-limits` ({mtl_count} branches) and `pem-load-transfer-audit` ({pem_count} branch) are losslessly consolidated in [materials-identifiability-studies](https://github.com/SHIN09-git/materials-identifiability-studies).",
             "",
         ]
     )
     return "\n".join(lines).rstrip() + "\n"
 
 
-def replace_marker(text: str, name: str, replacement: str) -> str:
+def replace_marker(text: str, name: str, replacement: str, filename: str = "README.md") -> str:
     start_tag = f"<!-- AUTO-{name}:START -->"
     end_tag = f"<!-- AUTO-{name}:END -->"
     pattern = re.compile(rf"({re.escape(start_tag)})(.*?)({re.escape(end_tag)})", re.DOTALL)
     if not pattern.search(text):
-        raise ValueError(f"Missing marker pair {start_tag} ... {end_tag} in README.md")
+        raise ValueError(f"Missing marker pair {start_tag} ... {end_tag} in {filename}")
     return pattern.sub(rf"\1\n{replacement}\n\3", text, count=1)
 
 
-def render_stats_line(repos: list[dict[str, Any]], l2_studies: list[dict[str, Any]], branches_snapshot: dict[str, Any]) -> str:
+def render_stats_line(
+    repos: list[dict[str, Any]],
+    l2_studies: list[dict[str, Any]],
+    branches_snapshot: dict[str, Any],
+    lang: str = "en",
+) -> str:
     owner = branches_snapshot.get("owner", "SHIN09-git")
     mat_count = sum(1 for r in repos if r.get("domain") == "materials-science")
     mp_count = sum(1 for r in repos if r.get("domain") == "math-physics")
@@ -850,13 +1014,47 @@ def render_stats_line(repos: list[dict[str, Any]], l2_studies: list[dict[str, An
     hub_study_total = sum(int(r.get("hub_study_count", 0)) for r in repos)
     total_l2 = hub_study_total if hub_study_total > 0 else len(l2_studies)
     total_all_branches = sum(len(v) for v in branches_snapshot.get("repos", {}).values())
+    all_br_url = f"https://github.com/{owner}/{owner}/blob/main/docs/ALL_RESEARCH_BRANCHES.md"
+    if lang == "en":
+        other_part = f" · Other domains **{other_count}**" if other_count else ""
+        l2_part = f" · L2 hub studies **{total_l2}**" if total_l2 else ""
+        return (
+            f"> Auto-indexed: Materials Science **{mat_count}** · Mathematics & Physics **{mp_count}** · "
+            f"Software & AI **{sw_count}**{other_part}{l2_part} · "
+            f"[All research branches **{total_all_branches}**]({all_br_url})"
+        )
     other_part = f" · 其他方向 **{other_count}** 个" if other_count else ""
     l2_part = f" · L2 专题 **{total_l2}** 项" if total_l2 else ""
-    all_br_url = f"https://github.com/{owner}/{owner}/blob/main/docs/ALL_RESEARCH_BRANCHES.md"
     return (
         f"> 当前自动收录：材料学 **{mat_count}** 仓 · 数学与物理 **{mp_count}** 仓 · "
         f"软件与 AI 工具 **{sw_count}** 仓{other_part}{l2_part} · [全账号研究分支 **{total_all_branches}** 条]({all_br_url})"
     )
+
+
+def _render_readme_template(
+    template_text: str,
+    repos: list[dict[str, Any]],
+    l2_studies: list[dict[str, Any]],
+    branches_snapshot: dict[str, Any],
+    lang: str,
+    filename: str,
+) -> str:
+    out = template_text
+    out = replace_marker(out, "STATS", render_stats_line(repos, l2_studies, branches_snapshot, lang=lang), filename=filename)
+    out = replace_marker(out, "HUBS", render_hubs_callout(repos, lang=lang), filename=filename)
+    out = replace_marker(out, "FEATURED", render_featured_section(repos, lang=lang), filename=filename)
+    out = replace_marker(
+        out, "MATERIALS-TABLE", render_domain_table(repos, "materials-science", include_verif=True, lang=lang), filename=filename
+    )
+    out = replace_marker(out, "MATERIALS-LINKS", render_materials_links(repos, branches_snapshot, lang=lang), filename=filename)
+    out = replace_marker(
+        out, "MATH-PHYSICS-TABLE", render_domain_table(repos, "math-physics", include_verif=True, lang=lang), filename=filename
+    )
+    out = replace_marker(
+        out, "SOFTWARE-TABLE", render_domain_table(repos, "software", include_verif=False, lang=lang), filename=filename
+    )
+    out = replace_marker(out, "UNCLASSIFIED", render_unclassified_section(repos, l2_studies, lang=lang), filename=filename)
+    return out
 
 
 def build_all(mode: str, root: Path = ROOT_DIR, output_dir: Path | None = None) -> dict[str, Any]:
@@ -864,6 +1062,7 @@ def build_all(mode: str, root: Path = ROOT_DIR, output_dir: Path | None = None) 
     live_snapshot_path = root / "data" / "live_repos_snapshot.json"
     branches_snapshot_path = root / "data" / "branches_snapshot.json"
     readme_src = root / "README.md"
+    readme_zh_src = root / "README.zh.md"
 
     seed = json.loads(seed_path.read_text(encoding="utf-8"))
     used_live_snapshot = True
@@ -895,12 +1094,13 @@ def build_all(mode: str, root: Path = ROOT_DIR, output_dir: Path | None = None) 
         target_root = root / "preview"
         print(
             f"WARN: {live_snapshot_path} not found; writing offline seed preview to {target_root} "
-            "instead of overwriting production README.md.",
+            "instead of overwriting production README.md / README.zh.md.",
             file=sys.stderr,
         )
 
     (target_root / "docs").mkdir(parents=True, exist_ok=True)
     readme_dst = target_root / "README.md"
+    readme_zh_dst = target_root / "README.zh.md"
     mat_branch_map_dst = target_root / "docs" / "MATERIALS_BRANCH_MAP.md"
     all_branch_map_dst = target_root / "docs" / "ALL_RESEARCH_BRANCHES.md"
     catalog_dst = target_root / "catalog.json"
@@ -937,16 +1137,20 @@ def build_all(mode: str, root: Path = ROOT_DIR, output_dir: Path | None = None) 
     mat_branch_map_dst.write_text(render_materials_branch_map(branches_snapshot), encoding="utf-8")
     all_branch_map_dst.write_text(render_all_research_branches(repos, branches_snapshot), encoding="utf-8")
 
-    readme = readme_src.read_text(encoding="utf-8")
-    readme = replace_marker(readme, "STATS", render_stats_line(repos, l2_studies, branches_snapshot))
-    readme = replace_marker(readme, "HUBS", render_hubs_callout(repos))
-    readme = replace_marker(readme, "FEATURED", render_featured_section(repos))
-    readme = replace_marker(readme, "MATERIALS-TABLE", render_domain_table(repos, "materials-science", include_verif=True))
-    readme = replace_marker(readme, "MATERIALS-LINKS", render_materials_links(repos, branches_snapshot))
-    readme = replace_marker(readme, "MATH-PHYSICS-TABLE", render_domain_table(repos, "math-physics", include_verif=True))
-    readme = replace_marker(readme, "SOFTWARE-TABLE", render_domain_table(repos, "software", include_verif=False))
-    readme = replace_marker(readme, "UNCLASSIFIED", render_unclassified_section(repos, l2_studies))
-    readme_dst.write_text(readme, encoding="utf-8")
+    readme_en = _render_readme_template(
+        readme_src.read_text(encoding="utf-8"), repos, l2_studies, branches_snapshot, lang="en", filename="README.md"
+    )
+    readme_dst.write_text(readme_en, encoding="utf-8")
+    if readme_zh_src.exists():
+        readme_zh = _render_readme_template(
+            readme_zh_src.read_text(encoding="utf-8"),
+            repos,
+            l2_studies,
+            branches_snapshot,
+            lang="zh",
+            filename="README.zh.md",
+        )
+        readme_zh_dst.write_text(readme_zh, encoding="utf-8")
     return catalog
 
 
