@@ -32,8 +32,8 @@
 <!-- AUTO-MATERIALS-TABLE:START -->
 | 仓库与成果 | 子方向 | 核心内容 | 验证与版本 | 日期 |
 | :--- | :--- | :--- | :--- | :--- |
-| [**microstructure-transport-limits**](https://github.com/SHIN09-git/microstructure-transport-limits)<br>2D/3D 微结构—宏观电导率极限与稀疏探测证书 | 微结构—输运极限 | 256³ 周期复合材料仅改 24 体素、双相双渗流同最小割、8 点统计总变差 0.001144% 却电导率差 >54.83 倍（含容差 >38.48 倍），并给出 <1%/3% 定位稀疏探测证书。 | 精确复算 · 整数证书 | 2026-12-16 |
-| [**lj-two-site-phase-diagram**](https://github.com/SHIN09-git/lj-two-site-phase-diagram)<br>二维 Lennard–Jones 二原子晶体相图、驻点与滑移能垒 | 晶体相图与滑移力学 | 两篇完整预印本（23 页 + 26 页）：零温全局相图、4/5 类势能面驻点、非仿射弛豫降剪切能垒 48.60%、任意 N 排滑移精确极限（0.738115…）及小角相变豪斯多夫维数（0.485904）。 | 区间证书 · Lean 4 | 2026-12-13 |
+| [**microstructure-transport-limits**](https://github.com/SHIN09-git/microstructure-transport-limits)<br>2D/3D 微结构—宏观电导率极限与稀疏探测证书 | 微结构—输运极限 | 256³ 周期复合材料仅改 24 体素、双相双渗流同最小割、8 点统计总变差 0.001144% 却电导率差 >54.83 倍（含容差 >38.48 倍），并给出 <1%/3% 定位稀疏探测证书。 | 精确复算 · 整数证书 · `v1.0.0` | 2026-12-16 |
+| [**lj-two-site-phase-diagram**](https://github.com/SHIN09-git/lj-two-site-phase-diagram)<br>二维 Lennard–Jones 二原子晶体相图、驻点与滑移能垒 | 晶体相图与滑移力学 | 两篇完整预印本（23 页 + 26 页）：零温全局相图、4/5 类势能面驻点、非仿射弛豫降剪切能垒 48.60%、任意 N 排滑移精确极限（0.738115…）及小角相变豪斯多夫维数（0.485904）。 | 区间证书 · Lean 4 · `v1.0.0` | 2026-12-13 |
 | [**obelix-error-floor-audit**](https://github.com/SHIN09-git/obelix-error-floor-audit)<br>固态锂离子电解质数据库 OBELiX 误差下限审计（MARD-01） | 材料信息学审计 | 复现 0.4078 dex 组内 MAD，以 Lean 4 证明并结合 LATP 文献溯源说明其不能直接作为通用 ML 预测误差下限（全集/测试集组内常数最小 MAE 仅 0.083/0.030）。 | Lean 4 · 数据审计 · 精确复算 · `v1.0.0` | 2026-10-22 |
 | [**square-lattice-seven-site-bound**](https://github.com/SHIN09-git/square-lattice-seven-site-bound)<br>二元方格交换降能概率 5/64 锐界、淬火分相与 1/3 窗口导电率反例 | 微结构—输运极限 | 证明全距离两点 + 7 点统计预测二元方格交换降能概率的锐界为 5/64，含 168 条淬火分相模拟与 2D 三分之一窗口导电率反例（也是微结构输运旗舰仓的上游源研究）。 | 精确复算 · 数值模拟 · `v1.3.0` | 2026-11-29 |
 | [**pem-load-transfer-audit**](https://github.com/SHIN09-git/pem-load-transfer-audit)<br>PEM 水电解跨负载氢渗透预测与再校准审计（GRC_LoadTransfer_01） | 电化学与能源材料 | 基于 2,376 万行长期运行数据（Pt/C、PtBlack、PtNano、Reference）揭示高载仿射映射随漂移持续低估、弱于时间基线，并延伸至 EIS-DRT 双频可辨识性认证。 | 数据审计 · 精确复算 · `v1.0.0` | 2026-10-22 |
@@ -79,7 +79,7 @@
 <!-- AUTO-SOFTWARE-TABLE:END -->
 
 <!-- AUTO-UNCLASSIFIED:START -->
-<!-- no unclassified repos or external L2 studies yet -->
+<!-- no extra domains, unclassified repos, or external L2 studies yet -->
 <!-- AUTO-UNCLASSIFIED:END -->
 
 ---
