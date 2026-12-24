@@ -1,12 +1,12 @@
 # JIN HANZHE · SHIN09-git
 
-独立研究者（Independent Researcher, Chongqing, China）。研究方向自由开放，不框定于某一固定学科——目前已公开的仓库涵盖材料科学、数学、物理、AI 系统以及写作与游戏工具，未来也会随兴趣与具体问题持续拓展到其他领域。
+独立研究者（Independent Researcher, Chongqing, China）。本页索引已公开的研究手稿、可复现审计、形式化证明与软件项目，目前涵盖材料科学、数学、物理及 AI 工具等方向。
 
 <!-- AUTO-STATS:START -->
 > 当前自动收录：材料学 **6** 个 · 数学与物理 **9** 个 · 软件与 AI 工具 **7** 个 · [延伸研究分支 **100** 条](https://github.com/SHIN09-git/SHIN09-git/blob/main/docs/MATERIALS_BRANCH_MAP.md)
 <!-- AUTO-STATS:END -->
 
-> **关于复现与 AI 署名**：所有研究仓库尽量保留可离线复现的代码、数据、证明与适用边界；除特别注明外均为公开研究稿或审计报告，尚未经过期刊同行评审。**本人支持 AI 署名与人机共同创作**，鼓励如实记录参与模型与协作贡献（较早部分仓库因当时投稿或归档惯例保留了历史说明，不代表反对 AI 署名）。
+> **说明**：除特别注明外，科研仓库均为公开研究稿或审计报告（附离线复现入口与适用边界），尚未经过期刊同行评审。支持透明的人机共同署名，各项目如实记录参与模型与贡献分工。
 
 ---
 
@@ -84,11 +84,11 @@
 
 ---
 
-## 目录维护与后续成果接入 / How This Index Stays Updated
+## 索引维护 / Catalog Automation
 
-本主页由纯 Python 标准库脚本与 GitHub Actions 自动同步。**不限制学科分类**：任何新增公开仓库或专题合集子目录只需附带 15 行的 `STUDY.yml`（可使用既有 `domain` 或任意新领域标签，亦可选填 `authors` 记录人机共同署名），即可自动归入主页与机器可读总表 [`catalog.json`](https://github.com/SHIN09-git/SHIN09-git/blob/main/catalog.json)：
+本页目录与机器可读索引 [`catalog.json`](https://github.com/SHIN09-git/SHIN09-git/blob/main/catalog.json) 由 Python 标准库脚本与 GitHub Actions 自动同步。新增仓库或专题子目录附带 `STUDY.yml` 即可自动收录并按领域归档：
 
-- [成果三层归档制度与 `STUDY.yml` 规范](https://github.com/SHIN09-git/SHIN09-git/blob/main/docs/STUDY_SCHEMA.md) · [`templates/STUDY.yml`](https://github.com/SHIN09-git/SHIN09-git/blob/main/templates/STUDY.yml)
-- [成果对外宣传前 5 分钟检查清单](https://github.com/SHIN09-git/SHIN09-git/blob/main/docs/PROMOTION_CHECKLIST.md)
-- [AI Agent 协作归档规则（可直接复制到 Codex / Agent 指令）](https://github.com/SHIN09-git/SHIN09-git/blob/main/docs/AGENT_WORKFLOW_RULE.md)
+- [归档规范与 `STUDY.yml` 字段说明](https://github.com/SHIN09-git/SHIN09-git/blob/main/docs/STUDY_SCHEMA.md) · [`templates/STUDY.yml`](https://github.com/SHIN09-git/SHIN09-git/blob/main/templates/STUDY.yml)
+- [对外发布前检查清单](https://github.com/SHIN09-git/SHIN09-git/blob/main/docs/PROMOTION_CHECKLIST.md)
+- [AI 协作归档规则](https://github.com/SHIN09-git/SHIN09-git/blob/main/docs/AGENT_WORKFLOW_RULE.md)
 - [材料学延伸分支总地图](https://github.com/SHIN09-git/SHIN09-git/blob/main/docs/MATERIALS_BRANCH_MAP.md)
