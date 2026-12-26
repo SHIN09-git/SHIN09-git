@@ -23,6 +23,17 @@
     ],
     "contact-process-matrix-obstruction": [
       {
+        "name": "research/tournament-poisson-20261226",
+        "sha": "99c5e3e",
+        "date": "2026-12-26",
+        "headline": "Lift the finite tournament skeleton to Poisson time and certify condi…",
+        "domain": "math-physics",
+        "in_materials_map": false,
+        "bucket": "repo-extension",
+        "url": "https://github.com/SHIN09-git/contact-process-matrix-obstruction/tree/research/tournament-poisson-20261226",
+        "ahead_by": 106
+      },
+      {
         "name": "research/beyond-two-states-20261218",
         "sha": "b498df6",
         "date": "2026-12-18",

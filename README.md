@@ -5,7 +5,7 @@
 Independent Researcher (Chongqing, China). Public index of open research manuscripts, reproducible audits, formal proofs, and software projects currently spanning materials science, mathematics, physics, and AI tools.
 
 <!-- AUTO-STATS:START -->
-> Auto-indexed: Materials Science **7** · Mathematics & Physics **9** · Software & AI **7** · L2 hub studies **755** · [All research branches **107**](https://github.com/SHIN09-git/SHIN09-git/blob/main/docs/ALL_RESEARCH_BRANCHES.md)
+> Auto-indexed: Materials Science **7** · Mathematics & Physics **9** · Software & AI **7** · L2 hub studies **755** · [All research branches **108**](https://github.com/SHIN09-git/SHIN09-git/blob/main/docs/ALL_RESEARCH_BRANCHES.md)
 <!-- AUTO-STATS:END -->
 
 <!-- AUTO-HUBS:START -->
@@ -49,7 +49,7 @@ Computational theory of microstructure–property limits, crystal energy landsca
 <!-- AUTO-MATERIALS-LINKS:START -->
 - **L2 Research Hub**: [**materials-identifiability-studies**](https://github.com/SHIN09-git/materials-identifiability-studies) (currently **755** multiphysics studies organized across 5 subfields with bilingual starter guides).
 - **5-Repo Materials Source Branch Map**: [`docs/MATERIALS_BRANCH_MAP.md`](https://github.com/SHIN09-git/SHIN09-git/blob/main/docs/MATERIALS_BRANCH_MAP.md) (5 tracked materials / condensed-matter repos, **100** `research/*` branches).
-- **Full-Account Research Branches Index**: [`docs/ALL_RESEARCH_BRANCHES.md`](https://github.com/SHIN09-git/SHIN09-git/blob/main/docs/ALL_RESEARCH_BRANCHES.md) (all public non-fork repos, **107** `research/*` branches).
+- **Full-Account Research Branches Index**: [`docs/ALL_RESEARCH_BRANCHES.md`](https://github.com/SHIN09-git/SHIN09-git/blob/main/docs/ALL_RESEARCH_BRANCHES.md) (all public non-fork repos, **108** `research/*` branches).
 <!-- AUTO-MATERIALS-LINKS:END -->
 
 ---

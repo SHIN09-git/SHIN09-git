@@ -5,7 +5,7 @@
 独立研究者（Independent Researcher, Chongqing, China）。本页索引已公开的研究手稿、可复现审计、形式化证明与软件项目，目前涵盖材料科学、数学、物理及 AI 工具等方向。
 
 <!-- AUTO-STATS:START -->
-> 当前自动收录：材料学 **7** 仓 · 数学与物理 **9** 仓 · 软件与 AI 工具 **7** 仓 · L2 专题 **755** 项 · [全账号研究分支 **107** 条](https://github.com/SHIN09-git/SHIN09-git/blob/main/docs/ALL_RESEARCH_BRANCHES.md)
+> 当前自动收录：材料学 **7** 仓 · 数学与物理 **9** 仓 · 软件与 AI 工具 **7** 仓 · L2 专题 **755** 项 · [全账号研究分支 **108** 条](https://github.com/SHIN09-git/SHIN09-git/blob/main/docs/ALL_RESEARCH_BRANCHES.md)
 <!-- AUTO-STATS:END -->
 
 <!-- AUTO-HUBS:START -->
@@ -49,7 +49,7 @@
 <!-- AUTO-MATERIALS-LINKS:START -->
 - **L2 专题合集仓**：[**materials-identifiability-studies**](https://github.com/SHIN09-git/materials-identifiability-studies/blob/main/README.zh.md)（当前收录 **755** 项多物理场专题，按 5 个子方向提供目录与中英双语入门导读）。
 - **材料学 5 仓源分支地图**：[`docs/MATERIALS_BRANCH_MAP.md`](https://github.com/SHIN09-git/SHIN09-git/blob/main/docs/MATERIALS_BRANCH_MAP.md)（已跟踪 5 个材料/凝聚态仓共 **100** 条 `research/*` 分支）。
-- **全账号研究分支总索引**：[`docs/ALL_RESEARCH_BRANCHES.md`](https://github.com/SHIN09-git/SHIN09-git/blob/main/docs/ALL_RESEARCH_BRANCHES.md)（覆盖全部公开非派生仓共 **107** 条 `research/*` 分支）。
+- **全账号研究分支总索引**：[`docs/ALL_RESEARCH_BRANCHES.md`](https://github.com/SHIN09-git/SHIN09-git/blob/main/docs/ALL_RESEARCH_BRANCHES.md)（覆盖全部公开非派生仓共 **108** 条 `research/*` 分支）。
 <!-- AUTO-MATERIALS-LINKS:END -->
 
 ---

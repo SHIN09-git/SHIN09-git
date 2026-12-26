@@ -12,7 +12,7 @@
     "l2_hub_studies": 755,
     "promoted_l2_studies": 0,
     "materials_tracked_branches": 100,
-    "all_research_branches": 107
+    "all_research_branches": 108
   },
   "repositories": [
     {
@@ -548,7 +548,7 @@
       "metadata_source": "seed_catalog",
       "url": "https://github.com/SHIN09-git/contact-process-matrix-obstruction",
       "default_branch": "main",
-      "pushed_at": "2026-12-24",
+      "pushed_at": "2026-12-26",
       "created_at": "2026-11-21",
       "topics": [
         "contact-process",
@@ -955,6 +955,17 @@
       }
     ],
     "contact-process-matrix-obstruction": [
+      {
+        "name": "research/tournament-poisson-20261226",
+        "sha": "99c5e3e",
+        "date": "2026-12-26",
+        "headline": "Lift the finite tournament skeleton to Poisson time and certify condi…",
+        "domain": "math-physics",
+        "in_materials_map": false,
+        "bucket": "repo-extension",
+        "url": "https://github.com/SHIN09-git/contact-process-matrix-obstruction/tree/research/tournament-poisson-20261226",
+        "ahead_by": 106
+      },
       {
         "name": "research/beyond-two-states-20261218",
         "sha": "b498df6",
