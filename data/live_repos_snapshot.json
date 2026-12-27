@@ -50,7 +50,7 @@
       "metadata_source": "seed_catalog",
       "url": "https://github.com/SHIN09-git/microstructure-transport-limits",
       "default_branch": "main",
-      "pushed_at": "2026-12-24",
+      "pushed_at": "2026-12-26",
       "created_at": "2026-12-16",
       "topics": [
         "conductivity",
@@ -110,7 +110,7 @@
       "metadata_source": "seed_catalog",
       "url": "https://github.com/SHIN09-git/lj-two-site-phase-diagram",
       "default_branch": "main",
-      "pushed_at": "2026-12-24",
+      "pushed_at": "2026-12-26",
       "created_at": "2026-12-11",
       "topics": [
         "crystallography",
@@ -171,7 +171,7 @@
       "metadata_source": "seed_catalog",
       "url": "https://github.com/SHIN09-git/obelix-error-floor-audit",
       "default_branch": "main",
-      "pushed_at": "2026-11-07",
+      "pushed_at": "2026-12-26",
       "created_at": "2026-10-22",
       "topics": [
         "lean4",
@@ -180,7 +180,7 @@
         "reproducible-research",
         "solid-state-electrolytes"
       ],
-      "latest_release": "v1.0.0",
+      "latest_release": "v1.0.1",
       "stars": 1
     },
     {
@@ -207,7 +207,7 @@
       "metadata_source": "seed_catalog",
       "url": "https://github.com/SHIN09-git/square-lattice-seven-site-bound",
       "default_branch": "main",
-      "pushed_at": "2026-12-16",
+      "pushed_at": "2026-12-26",
       "created_at": "2026-11-29",
       "topics": [
         "materials-science",
@@ -243,7 +243,7 @@
       "metadata_source": "seed_catalog",
       "url": "https://github.com/SHIN09-git/pem-load-transfer-audit",
       "default_branch": "main",
-      "pushed_at": "2026-12-19",
+      "pushed_at": "2026-12-26",
       "created_at": "2026-10-22",
       "topics": [
         "electrochemistry",
@@ -251,7 +251,7 @@
         "pem-electrolysis",
         "reproducible-research"
       ],
-      "latest_release": "v1.0.0",
+      "latest_release": "v1.0.1",
       "stars": 0
     },
     {
@@ -278,7 +278,7 @@
       "metadata_source": "seed_catalog",
       "url": "https://github.com/SHIN09-git/ocx24-her-co-selectivity",
       "default_branch": "main",
-      "pushed_at": "2026-10-22",
+      "pushed_at": "2026-12-26",
       "created_at": "2026-10-22",
       "topics": [
         "co2-reduction",
@@ -287,7 +287,7 @@
         "ocx24",
         "reproducible-research"
       ],
-      "latest_release": "v1.0.0",
+      "latest_release": "v1.0.1",
       "stars": 0
     },
     {
@@ -315,7 +315,7 @@
       "metadata_source": "seed_catalog",
       "url": "https://github.com/SHIN09-git/hubbard-pair-correlated-disorder",
       "default_branch": "main",
-      "pushed_at": "2026-12-24",
+      "pushed_at": "2026-12-26",
       "created_at": "2026-10-22",
       "topics": [
         "bose-hubbard",
@@ -323,7 +323,7 @@
         "lean4",
         "reproducible-research"
       ],
-      "latest_release": "v1.0.0",
+      "latest_release": "v1.0.1",
       "stars": 0
     },
     {
@@ -350,7 +350,7 @@
       "metadata_source": "seed_catalog",
       "url": "https://github.com/SHIN09-git/mirror3d-partial-ports",
       "default_branch": "main",
-      "pushed_at": "2026-11-10",
+      "pushed_at": "2026-12-26",
       "created_at": "2026-11-03",
       "topics": [
         "disordered-systems",
@@ -358,7 +358,7 @@
         "reproducible-research",
         "statistical-physics"
       ],
-      "latest_release": "v1.0.0",
+      "latest_release": "v1.0.1",
       "stars": 0
     },
     {
@@ -385,7 +385,7 @@
       "metadata_source": "seed_catalog",
       "url": "https://github.com/SHIN09-git/dyadic-prime-mean-square",
       "default_branch": "main",
-      "pushed_at": "2026-12-24",
+      "pushed_at": "2026-12-26",
       "created_at": "2026-11-21",
       "topics": [
         "lean4",
@@ -443,7 +443,7 @@
       "metadata_source": "seed_catalog",
       "url": "https://github.com/SHIN09-git/prime-error-moment-oscillation",
       "default_branch": "main",
-      "pushed_at": "2026-12-24",
+      "pushed_at": "2026-12-26",
       "created_at": "2026-11-21",
       "topics": [
         "lean4",
@@ -478,7 +478,7 @@
       "metadata_source": "seed_catalog",
       "url": "https://github.com/SHIN09-git/prime-sign-correlations",
       "default_branch": "main",
-      "pushed_at": "2026-12-24",
+      "pushed_at": "2026-12-26",
       "created_at": "2026-11-21",
       "topics": [
         "lean4",
@@ -569,7 +569,7 @@
       "metadata_source": "seed_catalog",
       "url": "https://github.com/SHIN09-git/warp-wall-regularization",
       "default_branch": "main",
-      "pushed_at": "2026-12-16",
+      "pushed_at": "2026-12-26",
       "created_at": "2026-12-06",
       "topics": [
         "general-relativity",
@@ -602,7 +602,7 @@
       "metadata_source": "seed_catalog",
       "url": "https://github.com/SHIN09-git/null-cone-quantum-gravity-verification",
       "default_branch": "main",
-      "pushed_at": "2026-12-24",
+      "pushed_at": "2026-12-26",
       "created_at": "2026-11-26",
       "topics": [
         "lean4",
@@ -610,7 +610,7 @@
         "reproducibility",
         "reproducible-research"
       ],
-      "latest_release": "v0.3.0-rc.1",
+      "latest_release": "v0.3.0-rc.2",
       "stars": 0
     },
     {
@@ -636,14 +636,14 @@
       "metadata_source": "seed_catalog",
       "url": "https://github.com/SHIN09-git/integer-mult-screening-audit",
       "default_branch": "main",
-      "pushed_at": "2026-12-24",
+      "pushed_at": "2026-12-26",
       "created_at": "2026-10-22",
       "topics": [
         "algorithms",
         "complexity-theory",
         "reproducible-research"
       ],
-      "latest_release": "v1.0.0",
+      "latest_release": "v1.0.1",
       "stars": 0
     },
     {
@@ -873,7 +873,7 @@
       "repo": "materials-identifiability-studies",
       "url": "https://github.com/SHIN09-git/materials-identifiability-studies",
       "default_branch": "main",
-      "pushed_at": "2026-12-24",
+      "pushed_at": "2026-12-26",
       "created_at": "2026-12-24",
       "topics": [
         "electrochemistry",
@@ -924,6 +924,58 @@
           "index_path": "index/thermal-phonon-thermoelectric.md"
         }
       ]
+    },
+    {
+      "repo": "context-diet-report-pages",
+      "id": "auto-context-diet-report-pages",
+      "title_zh": "context-diet-report-pages",
+      "title_en": "context-diet-report-pages",
+      "domain": "unclassified",
+      "subfield": "unclassified",
+      "level": "L1",
+      "status": "active",
+      "date": "2026-12-26",
+      "updated": "2026-12-26",
+      "priority": 999,
+      "promoted": false,
+      "verification": [],
+      "entry": "README.md",
+      "summary_en": "Context Diet · 研报查页评测集。9 份公开披露文件、36 道中文题、82 个作答字段。Offline scoring for answers and page citations. MITNC-1.1.",
+      "summary_zh": "Context Diet · 研报查页评测集。9 份公开披露文件、36 道中文题、82 个作答字段。Offline scoring for answers and page citations. MITNC-1.1.",
+      "metadata_source": "github-discovery",
+      "url": "https://github.com/SHIN09-git/context-diet-report-pages",
+      "default_branch": "main",
+      "pushed_at": "2026-12-26",
+      "created_at": "2026-12-26",
+      "topics": [],
+      "latest_release": "v2.1.0",
+      "stars": 0
+    },
+    {
+      "repo": "tongxi-zh-reasoning",
+      "id": "auto-tongxi-zh-reasoning",
+      "title_zh": "tongxi-zh-reasoning",
+      "title_en": "tongxi-zh-reasoning",
+      "domain": "unclassified",
+      "subfield": "unclassified",
+      "level": "L1",
+      "status": "active",
+      "date": "2026-12-26",
+      "updated": "2026-12-26",
+      "priority": 999,
+      "promoted": false,
+      "verification": [],
+      "entry": "README.md",
+      "summary_en": "同席 · 中文推理评测集。6 个原创虚构案件、60 道四选一题、证据标注与离线评分器。Chinese reasoning with case-local evidence. MITNC-1.1.",
+      "summary_zh": "同席 · 中文推理评测集。6 个原创虚构案件、60 道四选一题、证据标注与离线评分器。Chinese reasoning with case-local evidence. MITNC-1.1.",
+      "metadata_source": "github-discovery",
+      "url": "https://github.com/SHIN09-git/tongxi-zh-reasoning",
+      "default_branch": "main",
+      "pushed_at": "2026-12-26",
+      "created_at": "2026-12-26",
+      "topics": [],
+      "latest_release": "v2.1.0",
+      "stars": 0
     }
   ],
   "l2_studies": []

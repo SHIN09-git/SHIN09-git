@@ -25,7 +25,7 @@
 | 晶体相图与滑移力学 | [**lj-two-site-phase-diagram**](https://github.com/SHIN09-git/lj-two-site-phase-diagram)<br>对任意给定的二维晶胞形状，同时优化胞内两个原子的相对位置和晶胞整体尺度，给出零温基态的全局相图。 | [英文预印本](https://github.com/SHIN09-git/lj-two-site-phase-diagram/blob/main/output/pdf/two-site-landscape.pdf) · [复算说明](https://github.com/SHIN09-git/lj-two-site-phase-diagram/blob/main/REPRODUCE.md) | [`v1.0.0`](https://github.com/SHIN09-git/lj-two-site-phase-diagram/releases/tag/v1.0.0)<br>2026-12-13 |
 | 解析数论 | [**prime-error-moment-oscillation**](https://github.com/SHIN09-git/prime-error-moment-oscillation)<br>以黎曼 ζ 函数的非平凡零点均在临界线上为前提，对任意 p > 0 和固定 r > 1，当 X → ∞ 时，ψ(x)−x 在 [X, rX] 上的归一化 p 阶绝对矩的极限点构成一个非退化闭区间（零点性质为外部输入，Lean 核验部分论证）。 | [中文论文](https://github.com/SHIN09-git/prime-error-moment-oscillation/blob/main/paper-chinese.pdf) · [核验范围及复算说明](https://github.com/SHIN09-git/prime-error-moment-oscillation#proof-and-verification) | 已冻结（未打 Release）<br>2026-11-21 |
 | 概率论 | [**contact-process-matrix-obstruction**](https://github.com/SHIN09-git/contact-process-matrix-obstruction)<br>对采用固定填充边界和两个固定矩阵的一类存活证书，原稿排除了二维情形，续稿将排除结果推广到任意有限维（仅排除此类证书，不能据此断言接触过程灭绝）。 | [二维原稿](https://github.com/SHIN09-git/contact-process-matrix-obstruction/blob/main/two_state_obstruction.pdf) · [有限维续稿（研究快照）](https://github.com/SHIN09-git/contact-process-matrix-obstruction/tree/b498df6813ced28896fa2ff883e8dbec24cf5f11/supplements/finite-state-exclusion) | 已冻结（未打 Release）<br>2026-11-21 |
-| 材料信息学审计 | [**obelix-error-floor-audit**](https://github.com/SHIN09-git/obelix-error-floor-audit)<br>复现 OBELiX 重复记录中相对组内中位数的平均绝对偏差（0.4078 dex），并说明为什么仅凭这个数无法推出通用的预测误差下限。 | [英文短文](https://github.com/SHIN09-git/obelix-error-floor-audit/blob/main/output/pdf/obelix_error_floor_audit.pdf) · [复算说明](https://github.com/SHIN09-git/obelix-error-floor-audit/blob/main/REPRODUCIBILITY.md) | [`v1.0.0`](https://github.com/SHIN09-git/obelix-error-floor-audit/releases/tag/v1.0.0)<br>2026-10-22 |
+| 材料信息学审计 | [**obelix-error-floor-audit**](https://github.com/SHIN09-git/obelix-error-floor-audit)<br>复现 OBELiX 重复记录中相对组内中位数的平均绝对偏差（0.4078 dex），并说明为什么仅凭这个数无法推出通用的预测误差下限。 | [英文短文](https://github.com/SHIN09-git/obelix-error-floor-audit/blob/main/output/pdf/obelix_error_floor_audit.pdf) · [复算说明](https://github.com/SHIN09-git/obelix-error-floor-audit/blob/main/REPRODUCIBILITY.md) | [`v1.0.1`](https://github.com/SHIN09-git/obelix-error-floor-audit/releases/tag/v1.0.1)<br>2026-10-22 |
 <!-- AUTO-FEATURED:END -->
 
 ---
@@ -39,10 +39,10 @@
 | :--- | :--- | :--- | :--- | :--- |
 | [**microstructure-transport-limits**](https://github.com/SHIN09-git/microstructure-transport-limits)<br>2D/3D 微结构—宏观电导率极限与稀疏探测证书 | 微结构—输运极限 | 256³ 周期复合材料仅改 24 体素、双相双渗流同最小割、8 点统计总变差 0.001144% 却电导率差 >54.83 倍（含容差 >38.48 倍），并给出 <1%/3% 定位稀疏探测证书。 | 精确复算 · 整数证书<br>[`v1.0.0`](https://github.com/SHIN09-git/microstructure-transport-limits/releases/tag/v1.0.0) | 2026-12-16 |
 | [**lj-two-site-phase-diagram**](https://github.com/SHIN09-git/lj-two-site-phase-diagram)<br>二维 Lennard–Jones 二原子晶体相图、驻点与滑移能垒 | 晶体相图与滑移力学 | 两篇完整预印本（23 页 + 26 页）：零温全局相图、4/5 类势能面驻点、非仿射弛豫降剪切能垒 48.60%、任意 N 排滑移精确极限（0.738115…）及小角相变豪斯多夫维数（0.485904）。 | 区间证书 · Lean 4<br>[`v1.0.0`](https://github.com/SHIN09-git/lj-two-site-phase-diagram/releases/tag/v1.0.0) | 2026-12-13 |
-| [**obelix-error-floor-audit**](https://github.com/SHIN09-git/obelix-error-floor-audit)<br>固态锂离子电解质数据库 OBELiX 误差下限审计（MARD-01） | 材料信息学审计 | 复现 0.4078 dex 组内 MAD，以 Lean 4 证明并结合 LATP 文献溯源说明其不能直接作为通用 ML 预测误差下限（全集/测试集组内常数最小 MAE 仅 0.083/0.030）。 | Lean 4 · 数据审计 · 精确复算<br>[`v1.0.0`](https://github.com/SHIN09-git/obelix-error-floor-audit/releases/tag/v1.0.0) | 2026-10-22 |
+| [**obelix-error-floor-audit**](https://github.com/SHIN09-git/obelix-error-floor-audit)<br>固态锂离子电解质数据库 OBELiX 误差下限审计（MARD-01） | 材料信息学审计 | 复现 0.4078 dex 组内 MAD，以 Lean 4 证明并结合 LATP 文献溯源说明其不能直接作为通用 ML 预测误差下限（全集/测试集组内常数最小 MAE 仅 0.083/0.030）。 | Lean 4 · 数据审计 · 精确复算<br>[`v1.0.1`](https://github.com/SHIN09-git/obelix-error-floor-audit/releases/tag/v1.0.1) | 2026-10-22 |
 | [**square-lattice-seven-site-bound**](https://github.com/SHIN09-git/square-lattice-seven-site-bound)<br>二元方格交换降能概率 5/64 锐界、淬火分相与 1/3 窗口导电率反例 | 微结构—输运极限 | 证明全距离两点 + 7 点统计预测二元方格交换降能概率的锐界为 5/64，含 168 条淬火分相模拟与 2D 三分之一窗口导电率反例（也是微结构输运旗舰仓的上游源研究）。 | 精确复算 · 数值模拟<br>[`v1.3.0`](https://github.com/SHIN09-git/square-lattice-seven-site-bound/releases/tag/v1.3.0) | 2026-11-29 |
-| [**pem-load-transfer-audit**](https://github.com/SHIN09-git/pem-load-transfer-audit)<br>PEM 水电解跨负载氢渗透预测与再校准审计（GRC_LoadTransfer_01） | 电化学与能源材料 | 基于 2,376 万行长期运行数据（Pt/C、PtBlack、PtNano、Reference）揭示高载仿射映射随漂移持续低估、弱于时间基线，并延伸至 EIS-DRT 双频可辨识性认证。 | 数据审计 · 精确复算<br>[`v1.0.0`](https://github.com/SHIN09-git/pem-load-transfer-audit/releases/tag/v1.0.0) | 2026-10-22 |
-| [**ocx24-her-co-selectivity**](https://github.com/SHIN09-git/ocx24-her-co-selectivity)<br>CO₂RR 电催化剂 OCx24：HER 前测对 CO 选择性预测的增量审计 | 电化学与能源材料 | 在 441 电极/48 元素组合上执行防泄漏分组验证与置换对照，以可复现负结果证伪“HER 前测可稳定改善 CO 法拉第效率预测与筛选”。 | 数据审计 · 精确复算<br>[`v1.0.0`](https://github.com/SHIN09-git/ocx24-her-co-selectivity/releases/tag/v1.0.0) | 2026-10-22 |
+| [**pem-load-transfer-audit**](https://github.com/SHIN09-git/pem-load-transfer-audit)<br>PEM 水电解跨负载氢渗透预测与再校准审计（GRC_LoadTransfer_01） | 电化学与能源材料 | 基于 2,376 万行长期运行数据（Pt/C、PtBlack、PtNano、Reference）揭示高载仿射映射随漂移持续低估、弱于时间基线，并延伸至 EIS-DRT 双频可辨识性认证。 | 数据审计 · 精确复算<br>[`v1.0.1`](https://github.com/SHIN09-git/pem-load-transfer-audit/releases/tag/v1.0.1) | 2026-10-22 |
+| [**ocx24-her-co-selectivity**](https://github.com/SHIN09-git/ocx24-her-co-selectivity)<br>CO₂RR 电催化剂 OCx24：HER 前测对 CO 选择性预测的增量审计 | 电化学与能源材料 | 在 441 电极/48 元素组合上执行防泄漏分组验证与置换对照，以可复现负结果证伪“HER 前测可稳定改善 CO 法拉第效率预测与筛选”。 | 数据审计 · 精确复算<br>[`v1.0.1`](https://github.com/SHIN09-git/ocx24-her-co-selectivity/releases/tag/v1.0.1) | 2026-10-22 |
 | [**materials-identifiability-studies**](https://github.com/SHIN09-git/materials-identifiability-studies) · [中文](https://github.com/SHIN09-git/materials-identifiability-studies/blob/main/README.zh.md)<br>材料微结构表征与多物理场反演可辨识性专题库（755 项） | 微结构—输运极限 | 持续收录材料微结构表征与多物理场反演专题研究（多孔 Stokes/Knudsen、扩散/晶界/CT、力学超材料/断裂、电化学/电池、热/声子/热电），原样保留全部内部互链与溯源信息。 | 精确复算 · Lean 4<br>L2 合集 · 755 项 | 2026-12-20 |
 <!-- AUTO-MATERIALS-TABLE:END -->
 
@@ -61,15 +61,15 @@
 <!-- AUTO-MATH-PHYSICS-TABLE:START -->
 | 仓库与成果 | 子方向 | 核心内容 | 验证与版本/状态 | 日期 |
 | :--- | :--- | :--- | :--- | :--- |
-| [**hubbard-pair-correlated-disorder**](https://github.com/SHIN09-git/hubbard-pair-correlated-disorder)<br>空间关联无序晶格中 Hubbard 束缚对的二阶解离（Zenodo 预印本） | 凝聚态多体 | 18 页 Zenodo 预印本（DOI 10.5281/zenodo.23552352）+ Lean 4 证明：推导二阶解离核闭式表达、高通无序关闭窗口与端点幂律。 | Lean 4 · 精确复算<br>[`v1.0.0`](https://github.com/SHIN09-git/hubbard-pair-correlated-disorder/releases/tag/v1.0.0) | 2026-10-22 |
-| [**mirror3d-partial-ports**](https://github.com/SHIN09-git/mirror3d-partial-ports)<br>三维 Lorentz 镜模型的纯后向反射约化与部分端口穿越涨落 | 统计物理与无序输运 | 给出纯后向反射到全开参考图的精确约化、三维多端扩散计数条纹公式，并以 367 万无序样本与 Lean 证明核验。 | Lean 4 · 数值模拟<br>[`v1.0.0`](https://github.com/SHIN09-git/mirror3d-partial-ports/releases/tag/v1.0.0) | 2026-11-03 |
+| [**hubbard-pair-correlated-disorder**](https://github.com/SHIN09-git/hubbard-pair-correlated-disorder)<br>空间关联无序晶格中 Hubbard 束缚对的二阶解离（Zenodo 预印本） | 凝聚态多体 | 18 页 Zenodo 预印本（DOI 10.5281/zenodo.23552352）+ Lean 4 证明：推导二阶解离核闭式表达、高通无序关闭窗口与端点幂律。 | Lean 4 · 精确复算<br>[`v1.0.1`](https://github.com/SHIN09-git/hubbard-pair-correlated-disorder/releases/tag/v1.0.1) | 2026-10-22 |
+| [**mirror3d-partial-ports**](https://github.com/SHIN09-git/mirror3d-partial-ports)<br>三维 Lorentz 镜模型的纯后向反射约化与部分端口穿越涨落 | 统计物理与无序输运 | 给出纯后向反射到全开参考图的精确约化、三维多端扩散计数条纹公式，并以 367 万无序样本与 Lean 证明核验。 | Lean 4 · 数值模拟<br>[`v1.0.1`](https://github.com/SHIN09-git/mirror3d-partial-ports/releases/tag/v1.0.1) | 2026-11-03 |
 | [**dyadic-prime-mean-square**](https://github.com/SHIN09-git/dyadic-prime-mean-square)<br>素数定理误差的二进均方界（Lean 4 证书） | 解析数论 | 素数定理误差的二进均方界，附 Lean 4 形式化证书与可复现区间计算。 | Lean 4 · 区间证书<br>已冻结（未打 Release） | 2026-11-21 |
 | [**prime-error-moment-oscillation**](https://github.com/SHIN09-git/prime-error-moment-oscillation)<br>素数定理误差的高阶矩与振荡（双语预印本 + Lean 证明） | 解析数论 | 素数定理误差高阶矩的双语预印本、Lean 证明与可复现四阶矩证书。 | Lean 4 · 区间证书<br>已冻结（未打 Release） | 2026-11-21 |
 | [**prime-sign-correlations**](https://github.com/SHIN09-git/prime-sign-correlations)<br>从短区间素数计数符号关联恢复素数幂 | 解析数论 | 短区间素数计数符号关联的双语预印本、Lean 证明与严格数值核验。 | Lean 4 · 精确复算<br>已冻结（未打 Release） | 2026-11-21 |
 | [**contact-process-matrix-obstruction**](https://github.com/SHIN09-git/contact-process-matrix-obstruction)<br>一维接触过程存活证书的二维矩阵乘积排除定理 | 概率论 | 关于一维接触过程有统一上界次调和存活证书的二维矩阵乘积排除定理双语数学短文。 | 精确复算<br>已冻结（未打 Release） | 2026-11-21 |
 | [**warp-wall-regularization**](https://github.com/SHIN09-git/warp-wall-regularization)<br>固定球舱曲速壁的极点奇性与梯度正则化代价 | 引力与相对论 | 接续 unsolved-science PR #3406（PHYS-0005），证明弱二次惩罚与逐点梯度上限下 Alcubierre 曲速壁负能量降幅的渐近阶与保留率。 | 精确复算<br>已冻结（未打 Release） | 2026-12-06 |
-| [**null-cone-quantum-gravity-verification**](https://github.com/SHIN09-git/null-cone-quantum-gravity-verification)<br>arXiv:2611.34924v1 独立复现审计（跃迁振幅与闭粘合） | 引力与相对论 | 针对 arXiv:2611.34924v1 第 4.4 节跃迁振幅与第 5.2 节闭粘合有限维论证的独立复现检验。 | 精确复算<br>[`v0.3.0-rc.1`](https://github.com/SHIN09-git/null-cone-quantum-gravity-verification/releases/tag/v0.3.0-rc.1) | 2026-11-26 |
-| [**integer-mult-screening-audit**](https://github.com/SHIN09-git/integer-mult-screening-audit)<br>整数乘法定价发票的二次筛选与精确回退审计 | 算法复杂度 | 面向 OpenAI #109 整数乘法下界框架的一份源码绑定二次筛选与精确回退审计。 | 精确复算<br>[`v1.0.0`](https://github.com/SHIN09-git/integer-mult-screening-audit/releases/tag/v1.0.0) | 2026-10-22 |
+| [**null-cone-quantum-gravity-verification**](https://github.com/SHIN09-git/null-cone-quantum-gravity-verification)<br>arXiv:2611.34924v1 独立复现审计（跃迁振幅与闭粘合） | 引力与相对论 | 针对 arXiv:2611.34924v1 第 4.4 节跃迁振幅与第 5.2 节闭粘合有限维论证的独立复现检验。 | 精确复算<br>[`v0.3.0-rc.2`](https://github.com/SHIN09-git/null-cone-quantum-gravity-verification/releases/tag/v0.3.0-rc.2) | 2026-11-26 |
+| [**integer-mult-screening-audit**](https://github.com/SHIN09-git/integer-mult-screening-audit)<br>整数乘法定价发票的二次筛选与精确回退审计 | 算法复杂度 | 面向 OpenAI #109 整数乘法下界框架的一份源码绑定二次筛选与精确回退审计。 | 精确复算<br>[`v1.0.1`](https://github.com/SHIN09-git/integer-mult-screening-audit/releases/tag/v1.0.1) | 2026-10-22 |
 <!-- AUTO-MATH-PHYSICS-TABLE:END -->
 
 ---
@@ -89,7 +89,10 @@
 <!-- AUTO-SOFTWARE-TABLE:END -->
 
 <!-- AUTO-UNCLASSIFIED:START -->
-<!-- no extra domains, unclassified repos, or promoted L2 studies yet -->
+### 新发现待归类仓库（可补充 `STUDY.yml`）
+
+- [**context-diet-report-pages**](https://github.com/SHIN09-git/context-diet-report-pages)（2026-12-26）：Context Diet · 研报查页评测集。9 份公开披露文件、36 道中文题、82 个作答字段。Offline scoring for answers and page citations. MITNC-1.1.
+- [**tongxi-zh-reasoning**](https://github.com/SHIN09-git/tongxi-zh-reasoning)（2026-12-26）：同席 · 中文推理评测集。6 个原创虚构案件、60 道四选一题、证据标注与离线评分器。Chinese reasoning with case-local evidence. MITNC-1.1.
 <!-- AUTO-UNCLASSIFIED:END -->
 
 ---
